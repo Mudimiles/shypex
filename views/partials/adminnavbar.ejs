@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navbar</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Stick+No+Bills&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Merriweather&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Kanit:wght@600&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Anton&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@500&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&display=swap');
+    </style>
+    <!-- CSS only -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.0-beta1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-0evHe/X+R7YkIZDRvuzKMRqM+OrBnVFBL6DOitfPri4tjfHxaWutUpFmBp4vmVor" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css" integrity="sha512-KfkfwYDsLkIlwQp6LFnl8zNdLGxu9YAA1QvwINks4PhcElQSvqcyVLLD9aMhXd13uQjoXtEKNosOWaZqXgel0g==" crossorigin="anonymous" referrerpolicy="no-referrer" />    
+<link rel="stylesheet" href="/stylesheets/adminnavbar.css">
+</head>
+<body>
+    <div id="navbarcontainer">
+        <div class="logobox">
+            <img src="/img/logo.png" id="logo" alt="Logo">
+        </div>
+
+        <div id="navinner">
+            <span class="navcontrolbox">
+                <i class="fa fa-bars navtoggle" aria-hidden="true"></i>
+                 <%- partial('../partials/darkmode')%>
+                
+            </span>
+            
+
+            <div class="dropdown profiledropdown">
+                <button class="btn btn-secondary dropdown-toggle dropdownBtn" type="button" id="dropdownMenuButton2" data-bs-toggle="dropdown" aria-expanded="false">
+                <% if (admin.profilepicture.length === 0) { %> 
+                    <img src="/images/user.png" alt="" class="profilepic">
+                <% } else { %> 
+                    <img src="<%= admin.profilepicture[0].url %> " class="profilepic" alt="">
+                <% } %> 
+                <small class="profilename"><%= admin.firstname %></small>
+                </button>
+                
+                <ul class="dropdown-menu dropdown-menu-dark dropdownMenu" aria-labelledby="dropdownMenuButton2">
+                    <li><a class="dropdown-item" href="/admin/admin.profile"><i class="fas fa-cog"></i> Profile</a></li>
+
+                    <li><a class="dropdown-item" data-bs-toggle="modal" data-bs-target="#logout"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                </ul>
+            </div>
+            
+
+        </div>
+        
+    </div>
+
+    <div class="modal fade transbg" id="logout" tabindex="-1" aria-labelledby="logoutLabel" aria-hidden="true">
+        <div class="modal-dialog transbg">
+        <div class="modal-content transbg">
+            <div class="modal-body transbg">
+                <form action="/admin.logout" class="" method="get" id="logoutform">
+                    <button type="submit" class="btn btn-danger mt-2">Proceed to Logout <i class="fas fa-sign-out-alt"></i></button>
+                </form>
+            </div>
+        </div>
+        </div>
+    </div>
+
+
+    <div class="navbar">
+        <div class="navcontent">
+            <div class="sidebarlogobox">
+                <img src="/images/logo.png" id="sidebarlogo" class="logo" alt="Logo">
+
+                <i class="fa-solid fa-times navtoggle sidebartoggle"></i>
+            </div>
+            <div class="navcontentlinks">
+              <a href="/admin/admin.dashboard" class="navlinks activedashboardlink" title="Dashboard"> <span class="linkiconbox"><i class="fas fa-project-diagram links-icons"></i></span> <span>Dashboard</span></a>
+              <a href="/admin/admin.clients"  class="navlinks activeclientlink" title="Clients"><span class="linkiconbox"><i class="fas fa-users links-icons"></i></span> <span>Clients</span></a>
+              <a href="/admin/admin.verificationrequests"  class="navlinks activeverifylink" title="Verify Accounts"><span class="linkiconbox"><i class="fas fa-check-circle links-icons"></i></span> <span>Verify Accounts</span></a>
+              <span class="accordionlinkgroup">
+                    <button class="accordionlinksbtn"><span class="linkiconbox"><i class="fas fa-truck links-icons"></i></span> <span>Shipments</span> <i class="fas fa-chevron-right accordionarrow ms-2"></i></button>
+                    <div class="panel">
+                        <a href="/admin/admin.newshipment"  class="accordionlinks activenewshipmentlink" title="New Shipment"><span class="linkiconbox"><i class="fas fa-chevron-circle-up links-icons"></i></span> <span>New Shipment</span></a>
+                        <a href="/admin/admin.shipments"  class="accordionlinks activeshipmentslink" title="All Shipments"><span class="linkiconbox"><i class="fas fa-chevron-circle-up links-icons"></i></span> <span>All Shipments</span></a>
+                    </div>
+                </span>
+              <a href="/admin/admin.quotes"  class="navlinks activequotelink" title="Quotes"><span class="linkiconbox"><i class="fas fa-box links-icons"></i></span> <span>Quotes</span></a>
+              <a href="/admin/admin.bills"  class="navlinks activebillinglink" title="Bills"><span class="linkiconbox"><i class="fas fa-receipt links-icons"></i></span> <span>Billings</span></a>
+                <span class="accordionlinkgroup">
+                    <button class="accordionlinksbtn"><span class="linkiconbox"><i class="fa-solid fa-money-bill-transfer links-icons"></i></span> <span>Shipments</span> <i class="fas fa-chevron-right accordionarrow ms-2"></i></button>
+                    <div class="panel">
+                        <a href="/admin/admin.deposit-req"  class="accordionlinks activedepositreqlink" title="Payment Requests"><span class="linkiconbox"><i class="fas fa-chevron-circle-up links-icons"></i></span> <span>Payment Requests</span></a>
+                        <a href="/admin/admin.deposit-history"  class="accordionlinks activedeposithistorylink" title="Payment History"><span class="linkiconbox"><i class="fas fa-chevron-circle-up links-icons"></i></span> <span>Payment History</span></a>
+                        <a href="/admin/admin.depositmethods"  class="accordionlinks activedepositmethodslink" title="Payment Methods"><span class="linkiconbox"><i class="fas fa-chevron-circle-up links-icons"></i></span> <span>Payment Methods</span></a>
+                    </div>
+                </span>
+            </div>
+        </div>
+    </div>
+
+  
+
+    
+    <script>
+        var acc = document.getElementsByClassName("accordionlinksbtn");
+
+        for (let i = 0; i < acc.length; i++) {
+            acc[i].addEventListener("click", function () {
+            this.classList.toggle("navactive");
+
+            // find the arrow inside the clicked button
+            const accordionarrow = this.querySelector(".accordionarrow");
+
+            if (accordionarrow) {
+                accordionarrow.classList.toggle("fa-chevron-right");
+                accordionarrow.classList.toggle("fa-chevron-down");
+            }
+
+            // toggle the panel
+            var panel = this.nextElementSibling;
+            if (panel.style.maxHeight) {
+                panel.style.maxHeight = null;
+            } else {
+                panel.style.maxHeight = panel.scrollHeight + "px";
+            }
+            });
+        }
+    </script>
+    <script>
+        document.getElementById('toggleButton').addEventListener('click', function() {
+          var icon = document.getElementById('toggleIcon');
+          var container = document.getElementById('iconContainer');
+          if (icon.classList.contains('fa-chevron-down')) {
+            icon.classList.remove('fa-chevron-down');
+            icon.classList.add('fa-chevron-up');
+            container.style.display = 'flex';
+          } else {
+            icon.classList.remove('fa-chevron-up');
+            icon.classList.add('fa-chevron-down');
+            container.style.display = 'none';
+          }
+        });
+      </script>
+
+        
+      
+    <!-- JavaScript Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.0-beta1/dist/js/bootstrap.bundle.min.js" integrity="sha384-pprn3073KE6tl6bjs2QrFaJGz5/SUsLqktiwsUTF55Jfv3qYSDhgCecCxMW52nD2" crossorigin="anonymous"></script>
+</body>
+</html>

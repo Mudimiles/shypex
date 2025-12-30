@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings</title>
+    <style>
+        .activesettingslink {
+            color: var(--activenavLinksColor) !important;
+        }
+    </style>
+    <link rel="stylesheet" href="/stylesheets/user/settings.css">
+</head>
+<body>
+    <%- include('../partials/usernav')%>
+    
+    <div class="contentbox">
+        <div id="pageintrobox">
+            <div id="innerpageintrobox">
+                <h5>Account Settings</h5>
+            </div>
+        </div>
+        
+        <div class="flashbox">
+            <% if(success && success.length) { %>
+                   <div class="flashboxsuccess-alert">
+                       <%= success %> 
+                       <span class="flashboxsuccess-closebtn" onclick="this.parentElement.style.display='none';">&times;</span>
+                       
+                   </div>
+               <% } %> 
+           
+               <% if(error && error.length) { %>
+                       <div class="flashboxerror-alert">
+                           <%= error %> 
+                           <span class="flashboxerror-closebtn" onclick="this.parentElement.style.display='none';">&times;</span>
+                           
+                       </div>
+               <% } %> 
+               
+        </div>
+
+        <div id="profile1box">
+            <div class="innerprofile1box">
+                <div class="profile1imgbox">
+                    <% if (user.profilepicture.length === 0) { %> 
+                        <img src="/images/user.png" alt="" class="profile1img">
+                    <% } else { %> 
+                        <img src="<%= user.profilepicture[0].url %> " class="profile1img" alt="">
+                    <% } %> 
+                </div>
+                <div class="profile1info">
+                    <!-- <span>
+                        <p><%= user.email %></p>
+                    </span> -->
+                    <span>
+                        <p class="titletext">UID:</p>
+                        <p><%= user.uid %></p>
+                        
+                    </span>
+                    <span>
+                        <p class="titletext">Account Status:</p>
+                        <p><%= user.acctstatus %></p>
+                        
+                    </span>
+                    <span>
+                        <p class="titletext">KYC:</p>
+                        <p><%= user.verificationstatus %></p>
+                        
+                    </span>
+                </div>
+            </div>
+
+            <div class="innerprofilebtnbox">
+                <button type="button" class="btn3" data-bs-toggle="modal" data-bs-target="#uploadPP">
+                    Upload Image
+                </button>
+
+                <button type="button" class="btn4" data-bs-toggle="modal" data-bs-target="#deletePP">
+                    Delete Image
+                </button>
+            </div>
+
+            <!-- Modal -->
+            <div class="modal fade" id="uploadPP" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-body">
+                            <form action="/upload-profile-picture?_method=PUT" method="post" enctype="multipart/form-data">
+                                <div class="input-group">
+                                    <input type="file" class="form-control" name="profilepicture" id="inputGroupFile04" aria-describedby="inputGroupFileAddon04" aria-label="Upload">
+                                    <button class="btn btn-success" type="submit" id="inputGroupFileAddon04">Submit</button>
+                                </div>
+                            </form>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal -->
+            <div class="modal fade" id="deletePP" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-body">
+                            <form action="/delete-profile-picture?_method=PUT" method="post" enctype="multipart/form-data">
+                                <button class="btn btn-danger">Confirm Delete</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="settingslinkbox">
+            <div class="innersettingslinkbox">
+                <a href="/user/profile" class="settingslinks"><span><i class="fas fa-id-badge"></i> <p>Profile</p></span></a>
+
+                <a href="/user/address" class="settingslinks"><span><i class="fas fa-map"></i> <p>Address</p></span></a>
+
+                <a href="/user/security" class="settingslinks"><span><i class="fas fa-shield-alt"></i> <p>Security</p></span></a>
+
+                <a href="/user/kyc" class="settingslinks"><span><i class="fas fa-id-badge"></i> <p>KYC</p></span></a>
+
+                <!-- <a href="/user/upgrade-account" class="settingslinks"><span><i class="fas fa-arrow-up"></i> <p>Upgrade</p></span></a> -->
+            </div>
+        </div>
+    
+
+        <div id="imgbox">
+            <div id="innerimgbox">
+                <img src="/images/secured.png" alt="">
+            </div>
+        </div>
+        
+    
+
+
+
+
+
+
+    </div>
+    
+
+
+    <script>
+        const userprofilebtn = document.getElementById('userprofilebtn');
+        const usersecuritybtn = document.getElementById('usersecuritybtn');
+        const usertfcodebtn = document.getElementById('usertfcodebtn');
+        const userprofilebox = document.getElementById('userprofilebox');
+        const usersecuritybox = document.getElementById('usersecuritybox');
+        const usertfcodebox = document.getElementById('usertfcodebox');
+
+        usertfcodebtn.addEventListener('click', () => {
+            usertfcodebox.style.display = 'block';
+            userprofilebox.style.display = 'none';
+            usersecuritybox.style.display = 'none';
+    
+            usertfcodebtn.classList.add('active');
+            userprofilebtn.classList.remove('active');
+            usersecuritybtn.classList.remove('active');
+        });
+    
+        userprofilebtn.addEventListener('click', () => {
+            usertfcodebox.style.display = 'none';
+            userprofilebox.style.display = 'block';
+            usersecuritybox.style.display = 'none';
+    
+            usertfcodebtn.classList.remove('active');
+            userprofilebtn.classList.add('active');
+            usersecuritybtn.classList.remove('active');
+        });
+    
+        usersecuritybtn.addEventListener('click', () => {
+            usertfcodebox.style.display = 'none';
+            userprofilebox.style.display = 'none';
+            usersecuritybox.style.display = 'block';
+    
+            usertfcodebtn.classList.remove('active');
+            userprofilebtn.classList.remove('active');
+            usersecuritybtn.classList.add('active');
+        });
+    </script>
+    <script src="/script/app.js"></script>
+</body>
+</html>

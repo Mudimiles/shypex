@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verification Requests</title>
+    <link rel="stylesheet" href="/stylesheets/table.css">
+    <style>
+        .activeverifylink {
+            color: var(--activenavLinksColor) !important;
+        }
+    </style>
+</head>
+<body>
+    <%- include('../partials/adminnavbar')%>
+
+    <div class="contentbox">
+      <div id="pageintrobox">
+            <div id="innerpageintrobox">
+                <h5>Verification Requests</h5>
+                <p>View all user accounts verification requests here.</p>
+                
+            </div>
+        </div>
+
+        <div class="flashbox">
+          <% if(success && success.length) { %>
+                 <div class="flashboxsuccess-alert">
+                     <%= success %> 
+                     <span class="flashboxsuccess-closebtn" onclick="this.parentElement.style.display='none';">&times;</span>
+                     
+                 </div>
+             <% } %> 
+         
+             <% if(error && error.length) { %>
+                     <div class="flashboxerror-alert">
+                         <%= error %> 
+                         <span class="flashboxerror-closebtn" onclick="this.parentElement.style.display='none';">&times;</span>
+                         
+                     </div>
+             <% } %> 
+      </div>
+
+      <div class="tablebox">
+        <div class="txn-container">
+          <!-- Header -->
+          <div class="txn-header">
+            <b>Verification Requests</b>
+          </div>
+
+          <!-- Table -->
+          <div class="txn-table-wrapper">
+            <table class="txn-table">
+              <thead>
+                <tr>
+                  <th>S/N</th>
+                  <th>Client Name</th>
+                  <th>Email</th>
+                  <th>Document Type</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                <% 
+                  const pendingClients = clients.filter(u => u.verificationstatus === 'Pending');
+                  if (pendingClients.length === 0) { 
+                %>
+                  <tr class="no-data-row">
+                    <td colspan="5" class="no-data-message">
+                      <i class="fa-solid fa-file-circle-xmark"></i>
+                      <span>No pending verification requests</span>
+                    </td>
+                  </tr>
+                <% } else { %>
+                  <% pendingClients.forEach((user, index) => { %>
+                    <tr data-status="pending">
+                      <!-- Serial Number -->
+                      <td data-label="S/N"><%= index + 1 %></td>
+
+                      <td data-label="Client Name">
+                        <div class="txn-transaction">
+                          <span class="txn-icon">
+                            <i class="fa-solid fa-user txn-icon-grey"></i>
+                          </span>
+                          <div class="txn-details">
+                            <span><%= user.firstname %> <%= user.lastname %></span>
+                            <span class="txn-id">Client ID: <%= user._id.toString().slice(-6).toUpperCase() %></span>
+                          </div>
+                        </div>
+                      </td>
+
+                      <td data-label="Email"><%= user.email %></td>
+                      <td data-label="Document Type"><%= user.documenttype %></td>
+
+                      <td data-label="Action">
+                        <a href="/admin/admin.view-request/<%= user._id %>" class="txn-action-link">
+                          <i class="fa-solid fa-up-right-from-square"></i> View
+                        </a>
+                      </td>
+                    </tr>
+                  <% }) %>
+                <% } %>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    
+    </div>
+    
+
+    <script src="/script/app.js"></script>
+</body>
+</html>

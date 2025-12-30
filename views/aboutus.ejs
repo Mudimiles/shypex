@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html>
+    
+<head>
+        <title><%= websiteName.toUpperCase() %> - About Us</title>
+        <%- partial('./partials/meta')%>
+
+        <!-- Stylesheets -->
+        <link rel="stylesheet" href="/css/bootstrap.css"/><!-- bootstrap grid -->
+        <link rel="stylesheet" href="/css/animate.css"/><!-- animations -->
+        <link rel='stylesheet' href='/owl-carousel/owl.carousel.css'/><!-- Client carousel -->
+        <link rel="stylesheet" href="/css/style.css"/><!-- template styles -->
+        <link rel="stylesheet" href="/css/color-default.css"/><!-- template main color -->
+        <link rel="stylesheet" href="/css/retina.css"/><!-- retina ready styles -->
+        <link rel="stylesheet" href="/css/responsive.css"/><!-- responsive styles -->
+
+        <!-- Google Web fonts -->
+        <link href='http://fonts.googleapis.com/css?family=Raleway:400,500,600,700,800' rel='stylesheet' type='text/css'>
+        <link href='http://fonts.googleapis.com/css?family=Open+Sans:400italic,600italic,700italic,400,800,700,600' rel='stylesheet' type='text/css'>
+
+        <!-- Font icons -->
+        <link rel="stylesheet" href="/icon-fonts/font-awesome-4.3.0/css/font-awesome.min.css"/><!-- Fontawesome icons css -->
+        
+        <link rel="stylesheet" href="/style-switcher/styleSwitcher.css"/><!-- styleswitcher -->
+    </head>
+    
+    <body>
+		<%- partial('./partials/header')%>
+        <!-- .page-title start -->
+        <div class="page-title-style01 page-title-negative-top pt-bkg01">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-12">
+                        <h1><%= websiteName%> - Global Logistics Solutions</h1>
+
+                        <div class="breadcrumb-container">
+                            <ul class="breadcrumb clearfix">
+                                <li>You are here:</li>
+
+                                <li>
+                                    <a href="/">Home</a>
+                                </li>
+
+                                <li>
+                                    <a href="/about">About Us</a>
+                                </li>
+                            </ul><!-- .breadcrumb end -->
+                        </div><!-- .breadcrumb-container end -->
+                    </div><!-- .col-md-12 end -->
+                </div><!-- .row end -->
+            </div><!-- .container end -->
+        </div><!-- .page-title-style01.page-title-negative-top end -->
+
+        <div class="page-content">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="custom-heading02">
+                            <h2>Who We Are</h2>
+                            <p>
+                                More than just a logistic company
+                            </p>
+                        </div><!-- .custom-heading02 end -->
+                    </div><!-- .col-md-12 end -->
+                </div><!-- .row end -->
+
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="intro-title">
+                            <p>
+                                We are <%= websiteName %>, logistics company operating in 
+                                over 150 countries worldwide, providing great
+                                shipping experience to our clients.
+                            </p>
+                        </div><!-- .intro-title end -->
+                    </div><!-- .col-md-12 end -->
+                </div><!-- .row end -->
+            </div><!-- .container end -->
+        </div><!-- .page-content end -->
+
+        <div class="page-content custom-bkg bkg-grey column-img-bkg">
+            <div class="container-fluid">
+                <div class="row">
+
+                    <div class="col-md-4 col-md-offset-2 custom-col-padding-both">
+                        <div class="custom-heading">
+                            <h3><%= websiteName.toUpperCase() %></h3>
+                        </div><!-- .custom-heading end -->
+
+                        <p>
+                            Welcome to <%= websiteName %>, where we redefine logistics with precision, reliability, 
+                            and a commitment to excellence. With years of industry expertise, we specialize in seamlessly 
+                            managing the complexities of transportation, warehousing, and distribution, delivering tailored 
+                            solutions that exceed expectations. Our dedicated team leverages cutting-edge technology and a 
+                            customer-centric approach to optimize every aspect of the supply chain, ensuring seamless delivery 
+                            and maximum efficiency for our clients. Trust <%= websiteName %> for innovative logistics solutions 
+                            that drive your business forward.
+                        </p>
+
+                        <br />
+
+                        <ul class="fa-ul">
+                            <li>
+                                <i class="fa fa-li fa-long-arrow-right"></i>
+                                Operating Worldwide
+                            </li>
+
+                            <li>
+                                <i class="fa fa-li fa-long-arrow-right"></i>
+                                Professional Personnel
+                            </li>
+
+                            <li>
+                                <i class="fa fa-li fa-long-arrow-right"></i>
+                                End-To-End Solutions
+                            </li>
+
+                            <li>
+                                <i class="fa fa-li fa-long-arrow-right"></i>
+                                Flexible Services
+                            </li>
+                        </ul><!-- .fa-ul end -->
+                    </div><!-- .col-md-6 end -->
+
+                    <div class="col-md-6 img-bkg01">
+
+                    </div><!-- .col-md-6 end -->
+                </div><!-- .row end -->
+            </div><!-- .container end -->
+        </div><!-- .page-content end -->
+
+        <div class="page-content column-img-bkg">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-md-6 img-bkg02"></div>
+
+                    <div class="col-md-4 col-md-offset-2 col-md-pull-2 custom-col-padding-both">
+                        <div class="custom-heading">
+                            <h3>Safety and Security</h3>
+                        </div><!-- .custom-heading end -->
+
+                        <p>
+                            At <%= websiteName%>, our commitment to safety and security is unwavering. 
+                            We recognize that entrusting your goods to a logistics provider requires confidence in their 
+                            ability to safeguard your assets. That's why we go above and beyond industry standards to implement 
+                            comprehensive safety and security measures throughout our operations.
+                        </p>
+
+                        <p>
+                            Our team undergoes rigorous training to ensure they are equipped with the knowledge and skills to 
+                            handle goods safely and securely. We prioritize regular maintenance of our transport fleet to uphold 
+                            the highest standards of vehicle safety and reliability. Additionally, our warehousing facilities are 
+                            equipped with advanced security systems, including surveillance cameras, access controls, and alarm 
+                            systems, to safeguard your inventory around the clock.
+
+                        </p>
+
+                        <p>
+                            We understand that each shipment represents more than just products; it represents your trust in us. 
+                            That's why we treat every shipment with the utmost care and attention to detail. When you partner with 
+                            <%= websiteName%>, you can have confidence that your goods are in safe hands from pick-up to delivery. 
+                            Experience the peace of mind that comes with knowing your logistics needs are handled with precision and 
+                            care.
+ 
+                        </p>
+                    </div><!-- .col-md-6 end -->
+                </div><!-- .row end -->
+            </div><!-- .container end -->
+        </div><!-- .page-content end -->
+
+        <div class="page-content custom-bkg bkg-grey column-img-bkg mb-70">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-md-4 col-md-offset-2 custom-col-padding-both">
+                        <div class="custom-heading">
+                            <h3>WHY CHOOSE US</h3>
+                        </div><!-- .custom-heading end -->
+
+                        <ul class="fa-ul large-icons">
+                            <li>
+                                <div class="icon-container animated triggerAnimation" data-animate="zoomIn">
+                                    <i class="fa fa-check-circle"></i>
+                                </div>
+
+                                <div class="li-content">
+                                    <h3>Fast Worldwide Delivery</h3>
+
+                                    <p>
+                                        Need your goods delivered across the globe with speed and efficiency? Look no further. Our extensive network and strategic partnerships enable us to offer fast worldwide delivery services that get your products where they need to be, when they need to be there. Whether it's across town or across the ocean, you can count on us to deliver with speed and reliability.
+                                    </p>
+                                </div><!-- .li-content end -->
+                            </li>
+
+                            <li>
+                                <div class="icon-container animated triggerAnimation" data-animate="zoomIn">
+                                    <i class="fa fa-check-circle"></i>
+                                </div>
+
+                                <div class="li-content">
+                                    <h3>End-To-End Solution Available</h3>
+
+                                    <p>
+                                        At <%= websiteName%> we pride ourselves on offering comprehensive end-to-end logistics solutions that seamlessly integrate every step of the supply chain. From warehousing and distribution to transportation and fulfillment, we're your trusted partner from start to finish. Our commitment to providing a complete solution means you can streamline your operations and focus on growing your business, knowing that every aspect of your logistics needs is taken care of.
+                                    </p>
+                                </div><!-- .li-content end -->
+                            </li>
+
+                            <li>
+                                <div class="icon-container animated triggerAnimation" data-animate="zoomIn">
+                                    <i class="fa fa-check-circle"></i>
+                                </div>
+
+                                <div class="li-content">
+                                    <h3>Safety & Compliance</h3>
+
+                                    <p>
+                                        Safety and compliance are non-negotiables in the world of logistics, and we take them seriously. Our adherence to industry-leading safety standards and regulatory compliance ensures that your goods are handled with care and in accordance with all applicable regulations. From secure warehousing facilities to meticulously maintained transport vehicles, we prioritize the safety and security of your cargo at every step of the journey.
+                                    </p>
+                                </div><!-- .li-content end -->
+                            </li>
+                        </ul><!-- .fa-ul .fa-ul-large end -->
+                    </div><!-- .col-md-6 end -->
+
+                    <div class="col-md-6 img-bkg03"></div>
+                </div><!-- .row end -->
+            </div><!-- .container end -->
+        </div><!-- .page-content end -->
+
+        <div class="page-content">
+            <div class="container">
+
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="custom-heading02 simple">
+                            <h2>Clients & awards</h2>
+                        </div><!-- .custom-heading02 end -->
+                    </div><!-- .col-md-12 end -->
+                </div><!-- .row end -->
+
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="carousel-container">
+                            <div id="client-carousel" class="owl-carousel owl-carousel-navigation">
+                                <div class="owl-item"><img src="/img/pics/client01.png" alt=""/></div>
+                                <div class="owl-item"><img src="/img/pics/client02.png" alt=""/></div>
+                                <div class="owl-item"><img src="/img/pics/client03.png" alt=""/></div>
+                                <div class="owl-item"><img src="/img/pics/client04.png" alt=""/></div>
+                                <div class="owl-item"><img src="/img/pics/client05.png" alt=""/></div>
+                                <div class="owl-item"><img src="/img/pics/client06.png" alt=""/></div>
+                            </div><!-- .owl-carousel.owl-carousel-navigation end -->
+                        </div><!-- .carousel-container end -->
+                    </div><!-- .col-md-12 end -->
+                </div><!-- .row end -->
+            </div><!-- .container end -->
+        </div><!-- .page-content end -->
+
+		<%- partial('./partials/footer')%>
+
+
+        <script src="/scripts/app.js"></script>
+        <script src="/js/jquery-2.1.4.min.js"></script><!-- jQuery library -->
+        <script src="/js/bootstrap.min.js"></script><!-- .bootstrap script -->
+        <script src="/js/jquery.srcipts.min.js"></script><!-- modernizr, retina, stellar for parallax -->  
+        <script src="/owl-carousel/owl.carousel.min.js"></script><!-- Carousels script -->
+        <script src="/js/jquery.matchHeight-min.js"></script><!-- for columns with background image -->
+        <script src="/js/jquery.dlmenu.min.js"></script><!-- for responsive menu -->
+        <script src="/style-switcher/styleSwitcher.js"></script><!-- styleswitcher script -->
+        <script src="/js/include.js"></script><!-- custom js functions -->
+
+        <script>
+            /* <![CDATA[ */
+            jQuery(document).ready(function ($) {
+                'use strict';
+
+                function equalHeight() {
+                    $('.page-content.column-img-bkg *[class*="custom-col-padding"]').each(function () {
+                        var maxHeight = $(this).outerHeight();
+                        $('.page-content.column-img-bkg *[class*="img-bkg"]').height(maxHeight);
+                    });
+                };
+                
+                $(document).ready(equalHeight);
+                $(window).resize(equalHeight);
+
+                $('#client-carousel').owlCarousel({
+                    items: 6,
+                    loop: true,
+                    margin: 30,
+                    responsiveClass: true,
+                    mouseDrag: true,
+                    dots: false,
+                    responsive: {
+                        0: {
+                            items: 2,
+                            nav: true,
+                            loop: true,
+                            autoplay: true,
+                            autoplayTimeout: 3000,
+                            autoplayHoverPause: true,
+                            responsiveClass: true
+                        },
+                        600: {
+                            items: 3,
+                            nav: true,
+                            loop: true,
+                            autoplay: true,
+                            autoplayTimeout: 3000,
+                            autoplayHoverPause: true,
+                            responsiveClass: true
+                        },
+                        1000: {
+                            items: 6,
+                            nav: true,
+                            loop: true,
+                            autoplay: true,
+                            autoplayTimeout: 3000,
+                            autoplayHoverPause: true,
+                            responsiveClass: true,
+                            mouseDrag: true
+                        }
+                    }
+                });
+            });
+            /* ]]> */
+        </script>
+    </body>
+
+</html>

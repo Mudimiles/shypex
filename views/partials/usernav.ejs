@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navbar</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Stick+No+Bills&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Merriweather&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Kanit:wght@600&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Anton&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@500&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&display=swap');
+    </style>
+    <style>
+      /* .translatorbox {
+          width: 100%;
+          display: flex;
+          flex-direction: row;
+          align-items: center;
+          padding: 10px 15px;
+          border-bottom: 0.5px dotted rgb(124, 123, 123);
+          cursor: pointer;
+      } */
+  
+      #translate-icon {
+          margin-right: 5px;
+          color: var(--foreground);
+          cursor: pointer;
+      }
+      #google_translate_element {
+        display: flex;
+        align-items: center;
+        width: auto; /* Ensure it only takes necessary space */
+      }
+    
+      .goog-te-gadget {
+        width: 100%;
+      }
+    
+      .goog-te-gadget-simple {
+          background: white !important;
+          border-radius: 4px;
+          padding: 5px;
+          cursor: pointer;
+      }
+      img.goog-te-gadget-icon, .goog-te-menu-value span {
+          display: none !important;
+      }
+    
+        /* Style Google Translate Dropdown */
+      .goog-te-combo {
+          width: 100%;
+          padding: 10px;
+          border: 2px solid #ccc;
+          border-radius: 8px;
+          font-size: 16px;
+          outline: none;
+          background-color: #fff;
+          transition: all 0.3s ease-in-out;
+      }
+    
+      /* Glowing Outline Effect with Google Colors */
+      .goog-te-combo:focus {
+          border-color: #4285F4; /* Google Blue */
+          box-shadow: 0 0 10px rgba(66, 133, 244, 0.7), 
+                      0 0 15px rgba(234, 67, 53, 0.7), 
+                      0 0 20px rgba(251, 188, 5, 0.7), 
+                      0 0 25px rgba(52, 168, 83, 0.7); /* Google Colors */
+      }
+      
+    </style>
+    <!-- CSS only -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.0-beta1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-0evHe/X+R7YkIZDRvuzKMRqM+OrBnVFBL6DOitfPri4tjfHxaWutUpFmBp4vmVor" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css" integrity="sha512-KfkfwYDsLkIlwQp6LFnl8zNdLGxu9YAA1QvwINks4PhcElQSvqcyVLLD9aMhXd13uQjoXtEKNosOWaZqXgel0g==" crossorigin="anonymous" referrerpolicy="no-referrer" />    
+<link rel="stylesheet" href="/stylesheets/usernavbar.css">
+
+</head>
+<body>
+    <div id="navbarcontainer">
+        <div class="logobox">
+            <img src="/img/logo.png" id="logo" class="logo" alt="Logo">
+        </div>
+            
+        
+        <div id="navinner">
+
+            <span class="navcontrolbox">
+                <i class="fa fa-bars navtoggle" aria-hidden="true"></i>
+                 <%- partial('../partials/darkmode')%>
+                
+                <a href="/user/notification" class="notificationcounter">
+                    <i class="fas fa-bell"></i>
+                        <% if (unreadmsg.length > 0) { %>
+                            <span class="badge"><%= unreadmsg.length %></span>
+                        <% } %>
+                </a>
+            </span>
+            
+
+            <div class="dropdown profiledropdown">
+                <button class="btn btn-secondary dropdown-toggle dropdownBtn" type="button" id="dropdownMenuButton2" data-bs-toggle="dropdown" aria-expanded="false">
+                <% if (user.profilepicture.length === 0) { %> 
+                    <img src="/images/user.png" alt="" class="profilepic">
+                <% } else { %> 
+                    <img src="<%= user.profilepicture[0].url %> " class="profilepic" alt="">
+                <% } %> 
+                <small class="profilename"><%= user.firstname %></small>
+                </button>
+                
+                <ul class="dropdown-menu dropdown-menu-dark dropdownMenu" aria-labelledby="dropdownMenuButton2">
+                    <span class="dropdownspan">
+                        <span>
+                            <p>KYC:</p>
+                            <% if (user.verificationstatus !== 'Verified') { %> 
+                                <small class="unverifiedstat"><%= user.verificationstatus %></small>
+                            <% } else if (user.verificationstatus === 'Verified'){ %> 
+                                <small class="activestat"><%= user.verificationstatus %></small>
+                            <% } %> 
+                        </span>
+        
+                        <span>
+                            <p>Account Status:</p>
+                            <% if (user.acctstatus !== 'Active') { %> 
+                                <small class="unverifiedstat"><%= user.acctstatus %></small>
+                            <% } else if (user.acctstatus === 'Active'){ %> 
+                                <small class="verifiedstat"><%= user.acctstatus %></small>
+                            <% } %> 
+                        </span>
+                    </span>
+                    <li><a class="dropdown-item" href="/user/settings"><i class="fas fa-cog"></i> Settings</a></li>
+
+                    <li><a class="dropdown-item" data-bs-toggle="modal" data-bs-target="#logout"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="modal fade transbg" id="logout" tabindex="-1" aria-labelledby="logoutLabel" aria-hidden="true">
+        <div class="modal-dialog transbg">
+        <div class="modal-content transbg">
+            <div class="modal-body transbg">
+                <form action="/logout" class="" method="get" id="logoutform">
+                    <button type="submit" class="btn btn-danger mt-2">Proceed to Logout <i class="fas fa-sign-out-alt"></i></button>
+                </form>
+            </div>
+        </div>
+        </div>
+    </div>
+
+    <div class="navbar">
+        <div class="navcontent">
+            <div class="sidebarlogobox">
+                <img src="/images/logo.png" id="sidebarlogo" class="logo" alt="Logo">
+
+                <i class="fa-solid fa-times navtoggle sidebartoggle"></i>
+            </div>
+            
+            <div class="navcontentlinks">
+              <form action="/dashboard/trackshipment" method="post" id="sidebartrackform">
+                  <input type="text" class="form-control" name="trackingnumber" placeholder="Track a shipment..." required>
+              </form>
+              <a href="/dashboard " class="navlinks activedashboardlink" title="Dashboard"> <span class="linkiconbox"><i class="fas fa-home links-icons"></i></span> <span>Dashboard</span></a>
+              <a href="/dashboard/shipments"  class="navlinks activeshipmentlink" title="Shipments"><span class="linkiconbox"><i class="fas fa-truck links-icons"></i></span> <span>Shipments</span></a>
+              <a href="/dashboard/quote"  class="navlinks activequotelink" title="Send Parcel"><span class="linkiconbox"><i class="fas fa-cogs links-icons"></i></span> <span>Send Parcel</span></a>
+              <a href="/dashboard/billings"  class="navlinks activebillinglink" title="Billings"><span class="linkiconbox"><i class="fas fa-usd links-icons"></i></span> <span>Billings</span></a>
+              <a href="/user/settings"  class="navlinks activesettingslink" title="Settings"><span class="linkiconbox"><i class="fas fa-cogs links-icons"></i></span> <span>Settings</span></a>
+              <a href="/dashboard/support"  class="navlinks activesupportlink" title="Help & Support"><span class="linkiconbox"><i class="fas fa-comment links-icons"></i></span> <span>Help & Support</span></a>
+      
+              <a class="navlinks" data-bs-toggle="modal" data-bs-target="#logout"><span class="linkiconbox"><i class="fas fa-sign-out-alt"></i></span> <span>Logout</span></a>
+            </div>
+        </div>
+    </div>
+
+
+
+    <!-- <script src="/script/app.js"></script> -->
+
+    <script>
+        const accordionarrow = document.querySelector(".accordionarrow");
+        var acc = document.getElementsByClassName("accordion");
+        var i;
+
+        for (i = 0; i < acc.length; i++) {
+        acc[i].addEventListener("click", function() {
+            this.classList.toggle("active");
+            accordionarrow.classList.toggle("fa-chevron-right");
+            accordionarrow.classList.toggle("fa-chevron-down");
+            var panel = this.nextElementSibling;
+            if (panel.style.maxHeight) {
+            panel.style.maxHeight = null;
+            } else {
+            panel.style.maxHeight = panel.scrollHeight + "px";
+            }
+        });
+        }
+    </script>
+    
+    <!-- JavaScript Bundle with Popper -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.0-beta1/dist/js/bootstrap.bundle.min.js" integrity="sha384-pprn3073KE6tl6bjs2QrFaJGz5/SUsLqktiwsUTF55Jfv3qYSDhgCecCxMW52nD2" crossorigin="anonymous"></script>
+
+</body>
+</html>

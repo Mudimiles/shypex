@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account Security</title>
+    <style>
+       
+    </style>
+    <link rel="stylesheet" href="/stylesheets/user/profile.css">
+</head>
+<body>
+    <%- include('../partials/usernav')%>
+    
+    <div class="contentbox">
+        <div id="pageintrobox">
+            <div id="innerpageintrobox">
+                <h5>Account Security</h5>
+            </div>
+        </div>
+        
+        <div class="flashbox">
+            <% if(success && success.length) { %>
+                   <div class="flashboxsuccess-alert">
+                       <%= success %> 
+                       <span class="flashboxsuccess-closebtn" onclick="this.parentElement.style.display='none';">&times;</span>
+                       
+                   </div>
+               <% } %> 
+           
+               <% if(error && error.length) { %>
+                       <div class="flashboxerror-alert">
+                           <%= error %> 
+                           <span class="flashboxerror-closebtn" onclick="this.parentElement.style.display='none';">&times;</span>
+                           
+                       </div>
+               <% } %> 
+               
+        </div>
+
+        <div id="accountprofilebox">
+            <div id="inneraccountprofilebox">
+                <div class="profilebox">
+                    
+                    <div class="profile">
+                        <div class="profileheader">
+                            <h6>Change Password</h6>
+                        </div>
+                        <div class="profilecontent">
+                            <form action="/user/changepassword?_method=PUT" method="post" class="profileform">
+                                <div class="profileformgroup">
+                                    <label for="password">Current Password</label>
+                                    <input type="password" id="password" class="profileforminput" name="currentpassword" placeholder="Current Password" required>
+                                </div>
+                                <div class="profileformgroup">
+                                    <label for="newpassword">New Password</label>
+                                    <input type="password" id="newpassword" class="profileforminput" name="password" placeholder="New Password" required>
+                                </div>
+                                <div class="profileformgroup">
+                                    <label for="confirmpassword">Confirm New Password</label>
+                                    <input type="password" id="confirmpassword" class="profileforminput" name="confirmpassword" placeholder="Confirm New Password" required>
+                                </div>
+            
+                               <button type="submit" class="btn btn-primary">Save Changes</button>
+                            </form>
+                        </div>
+                    </div>
+
+                    
+
+                
+                    
+                </div>
+
+            </div>
+        </div>
+
+    
+        
+    
+    </div>
+    
+
+
+    <script>
+        document.getElementById('country').addEventListener('change', getCurrency);
+      
+      function getCurrency() {
+          const country = document.getElementById("country").value;
+          const baseCurrencyInput = document.getElementById("basecurrency");
+          const currencySymbolInput = document.getElementById("currencySymbol");
+      
+          if (country) {
+              // Fetch country data from REST Countries API
+              fetch(`https://restcountries.com/v3.1/name/${country}`)
+                  .then(response => response.json())
+                  .then(data => {
+                      // Extract currency information
+                      const currencies = data[0].currencies;
+                      const currencyKey = Object.keys(currencies)[0];
+                      const currencySymbol = currencies[currencyKey].symbol;
+      
+                      // Set the currency code and symbol in the respective input fields
+                      baseCurrencyInput.value = currencyKey;
+                      currencySymbolInput.value = currencySymbol;
+                  })
+                  .catch(error => {
+                      console.error("Error fetching country data:", error);
+                      baseCurrencyInput.value = "";
+                      currencySymbolInput.value = "";
+                  });
+          } else {
+              baseCurrencyInput.value = "";
+              currencySymbolInput.value = "";
+          }
+      }
+      
+      </script>
+    <script src="/script/app.js"></script>
+</body>
+</html>

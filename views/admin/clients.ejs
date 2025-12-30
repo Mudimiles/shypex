@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clients</title>
+    <link rel="stylesheet" href="/stylesheets/table.css">
+    <style>
+        .section1 {
+            display: flex;
+            flex-direction: row;
+            padding: 10px 20px;
+            width: 100%;
+        }
+
+        .section1inner {
+            width: 100%;
+        }
+
+        .search-container {
+            position: relative;
+            width: 100%;
+        }
+
+        .search-icon {
+            position: absolute;
+            top: 50%;
+            left: 10px;
+            transform: translateY(-50%);
+            color: #333;
+        }
+
+        #search-bar {
+            width: 100%;
+            padding: 5px 5px 5px 30px; /* Adjust padding for icon */
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+    </style>
+    <style>
+        .activeclientlink {
+            color: var(--activenavLinksColor) !important;
+        }
+    </style>
+</head>
+<body>
+    <%- include('../partials/adminnavbar')%>
+
+    <div class="contentbox">
+        <div id="pageintrobox">
+            <div id="innerpageintrobox">
+                <h5>User Accounts</h5>
+                <p>View all clients account here.</p>
+                
+            </div>
+        </div>
+
+        <div class="flashbox">
+            <% if(success && success.length) { %>
+                   <div class="flashboxsuccess-alert">
+                       <%= success %> 
+                       <span class="flashboxsuccess-closebtn" onclick="this.parentElement.style.display='none';">&times;</span>
+                       
+                   </div>
+               <% } %> 
+           
+               <% if(error && error.length) { %>
+                       <div class="flashboxerror-alert">
+                           <%= error %> 
+                           <span class="flashboxerror-closebtn" onclick="this.parentElement.style.display='none';">&times;</span>
+                           
+                       </div>
+               <% } %> 
+               
+        </div>
+
+        <div class="section1">
+            <div class="section1inner">
+                <p>Number of Registered Users: <%= clients.length %> </p>
+
+                <div class="search-container widetsearchbox">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" id="search-bar" onkeyup="filterClients()" placeholder="Search client...">
+                </div>
+            </div>
+        </div>
+
+        <div class="tablebox">
+            <div class="txn-container">
+                <!-- Header -->
+                <div class="txn-header">
+                <b>Client Accounts</b>
+                <div class="txn-filters">
+                    <label for="tableFilter">Filter:</label>
+                    <select id="tableFilter">
+                    <option value="all">All</option>
+                    <option value="active">Active</option>
+                    <option value="not active">Not Active</option>
+                    <option value="suspended">Suspended</option>
+                    </select>
+                </div>
+                </div>
+
+                <!-- Table -->
+                <div class="txn-table-wrapper">
+                <table class="txn-table">
+                    <thead>
+                    <tr>
+                        <th>S/N</th>
+                        <th>Client Name</th>
+                        <th>Email</th>
+                        <th>Phone Number</th>
+                        <th>Account Status</th>
+                        <th>Actions</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <% if (clients.length === 0) { %>
+                        <tr class="no-data-row">
+                        <td colspan="6" class="no-data-message">
+                            <i class="fa-solid fa-user-xmark"></i>
+                            <span>No clients found</span>
+                        </td>
+                        </tr>
+                    <% } else { %>
+                        <% clients.forEach((client, index) => { 
+                            let statusClass = '';
+                            let statusIcon = '';
+
+                            switch (client.acctstatus) {
+                            case 'Active':
+                                statusClass = 'successful';
+                                statusIcon = 'fa-solid fa-circle-check';
+                                break;
+                            case 'Suspended':
+                                statusClass = 'unsuccessful';
+                                statusIcon = 'fa-solid fa-ban';
+                                break;
+                            default:
+                                statusClass = 'pending';
+                                statusIcon = 'fa-solid fa-circle-pause';
+                            }
+                        %>
+                        <tr data-status="<%= client.acctstatus.toLowerCase() %>">
+                            <!-- Serial Number -->
+                            <td data-label="S/N"><%= index + 1 %></td>
+
+                            <td data-label="Client Name">
+                            <div class="txn-transaction">
+                                <span class="txn-icon">
+                                <i class="fa-solid fa-user txn-icon-grey"></i>
+                                </span>
+                                <div class="txn-details">
+                                <span><%= client.firstname %> <%= client.lastname %></span>
+                                <span class="txn-id">Client ID: <%= client._id.toString().slice(-6).toUpperCase() %></span>
+                                </div>
+                            </div>
+                            </td>
+
+                            <td data-label="Email"><%= client.email %></td>
+
+                            <td data-label="Phone Number"><%= client.phonenumber %></td>
+
+                            <td data-label="Account Status">
+                            <span class="txn-status <%= statusClass %>">
+                                <i class="<%= statusIcon %>"></i> <%= client.acctstatus %>
+                            </span>
+                            </td>
+
+                            <td data-label="Actions">
+                            <a href="/admin/admin.clients/<%= client._id %>" class="txn-action-link">
+                                <i class="fa-solid fa-up-right-from-square"></i>
+                            </a>
+                            </td>
+                        </tr>
+                        <% }) %>
+                    <% } %>
+                    </tbody>
+                </table>
+                </div>
+            </div>
+        </div>
+
+    
+    </div>
+    
+
+
+
+    <script>
+        function filterClients() {
+    // Get the search input
+    const searchInput = document.getElementById('search-bar').value.toLowerCase();
+
+    // Get all rows in the table body
+    const rows = document.querySelectorAll('.txn-table tbody tr');
+
+    // Loop through rows and toggle visibility based on search
+    rows.forEach(row => {
+        const name = row.cells[1].innerText.toLowerCase(); // Name column
+        const email = row.cells[2].innerText.toLowerCase(); // Email column
+
+        // Check if name or email matches the search input
+        if (name.includes(searchInput) || email.includes(searchInput)) {
+            row.style.display = ''; // Show row
+        } else {
+            row.style.display = 'none'; // Hide row
+        }
+    });
+}
+
+    </script>
+    <script src="/script/table.js"></script>
+    <script src="/script/app.js"></script>
+</body>
+</html>

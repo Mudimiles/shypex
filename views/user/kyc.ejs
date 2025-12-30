@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KYC</title>
+    <style>
+       
+    </style>
+    <link rel="stylesheet" href="/stylesheets/user/kyc.css">
+</head>
+<body>
+    <%- include('../partials/usernav')%>
+    
+    <div class="contentbox">
+
+        <div id="pageintrobox">
+            <div id="innerpageintrobox">
+                <h5>KYC</h5>
+                <p>Verify Your Identity.</p>
+            </div>
+        </div>
+        
+        <div class="flashbox">
+            <% if(success && success.length) { %>
+                   <div class="flashboxsuccess-alert">
+                       <%= success %> 
+                       <span class="flashboxsuccess-closebtn" onclick="this.parentElement.style.display='none';">&times;</span>
+                       
+                   </div>
+               <% } %> 
+           
+               <% if(error && error.length) { %>
+                       <div class="flashboxerror-alert">
+                           <%= error %> 
+                           <span class="flashboxerror-closebtn" onclick="this.parentElement.style.display='none';">&times;</span>
+                           
+                       </div>
+               <% } %> 
+               
+        </div>
+
+        <div id="imgbox">
+            <div id="innerimgbox">
+                <% if (user.verificationstatus === 'Verified') { %>
+                    <img src="/img/verified.png" alt="">
+                    <span class="imgcaptions">
+                        <p>Your account has been verified.</p>
+                    </span>
+                <% } else if (user.verificationstatus === 'Pending') { %>
+                    <img src="/img/exclaim2.png" alt="">
+                    <span class="imgcaptions">
+                        <p>We are currently reviewing your documents.</p>
+                    </span>
+                <% } else { %>
+                    <img src="/img/exclaim.png" alt="">
+                    <span class="imgcaptions">
+                        <p>Your account is not yet verified. Please upload your documents below to verify your account.</p>
+                    </span>
+                <% } %>
+            </div>
+        </div>
+
+        <% if (user.verificationstatus === 'Not Verified') { %>
+            <div class="kycformbox">
+                <div class="innerkycformbox">
+                    <form action="/user/kyc?_method=PUT" method="post" class="kycform" enctype="multipart/form-data">
+
+                        
+
+                        <div id="kycinfo" class="separateformdiv">
+                            <h4>Upload KYC</h4>
+
+                                <p>Please upload a Government Licensed document to verify your account.</p>
+                                <p>Accepted documents are:</p>
+                                <ul>
+                                    <li>Driver's License</li>
+                                    <li>Passport</li>
+                                    <li>Social Security Card</li>
+                                </ul>
+                
+                                <div class="kycformgroup">
+                                    <label for="documenttype">Select Document Type:</label>
+                                    <select name="documenttype" class="profileformselect" style="width: 100%;" required>
+                                        <option value="" selected>Document Type</option>
+                                        <option value="Driver's License">Driver's License</option>
+                                        <option value="Passport">Passport</option>
+                                        <option value="Social Security Card">Social Security Card</option>
+                                    </select>
+                                </div>
+
+                                <span class="kycformgroup">
+                                    <div class="custom-file-upload">
+                                        <label for="file-input">
+                                            <i class="fas fa-upload"></i>
+                                            <span>Click to upload a file.</span>
+                                            <span>Max size 5mb.</span>
+                                            <span>(PNG or JPG)</span>
+                                        </label>
+                                        <input type="file" accept=".png, .jpg, .jpeg" name="verificationdocument" class="" id="file-input" required>
+                                        <p id="file-name" style="margin-top: 3px;"></p>
+                                        <p id="file-error" style="color: red; display: none;">File size must be less than 5mb.</p>
+
+                                    </div>
+                                </span>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Submit</button>
+                    </form>
+                </div>
+            </div>
+        <% } %>
+        
+        
+    
+    </div>
+    
+
+
+    <script>
+        document.getElementById('file-input').addEventListener('change', function() {
+        const file = this.files[0]; // Get the first file
+        const maxSize = 5 * 1024 * 1024; // 5mb in bytes
+        const fileNameElement = document.getElementById('file-name');
+        const fileErrorElement = document.getElementById('file-error');
+    
+        if (file) {
+            if (file.size > maxSize) {
+                fileErrorElement.style.display = 'block'; // Show error message
+                this.value = ''; // Clear the file input
+                fileNameElement.textContent = ''; // Clear the file name display
+            } else {
+                fileErrorElement.style.display = 'none'; // Hide error message
+                fileNameElement.textContent = `Selected file: ${file.name}`; // Show the file name
+            }
+        } else {
+            fileNameElement.textContent = ''; // Clear the file name display if no file is selected
+        }
+    });
+
+
+    document.getElementById('file-input2').addEventListener('change', function() {
+        const file2 = this.files[0]; // Get the first file
+        const maxSize2 = 5 * 1024 * 1024; // 5mb in bytes
+        const fileNameElement2 = document.getElementById('file-name2');
+        const fileErrorElement2 = document.getElementById('file-error2');
+    
+        if (file2) {
+            if (file2.size > maxSize2) {
+                fileErrorElement2.style.display = 'block'; // Show error message
+                this.value = ''; // Clear the file input
+                fileNameElement2.textContent = ''; // Clear the file name display
+            } else {
+                fileErrorElement2.style.display = 'none'; // Hide error message
+                fileNameElement2.textContent = `Selected file: ${file2.name}`; // Show the file name
+            }
+        } else {
+            fileNameElement2.textContent = ''; // Clear the file name display if no file is selected
+        }
+    });
+    
+    </script>
+
+<script>
+    document.getElementById('country').addEventListener('change', getCurrency);
+  
+  function getCurrency() {
+      const country = document.getElementById("country").value;
+      const baseCurrencyInput = document.getElementById("basecurrency");
+      const currencySymbolInput = document.getElementById("currencySymbol");
+  
+      if (country) {
+          // Fetch country data from REST Countries API
+          fetch(`https://restcountries.com/v3.1/name/${country}`)
+              .then(response => response.json())
+              .then(data => {
+                  // Extract currency information
+                  const currencies = data[0].currencies;
+                  const currencyKey = Object.keys(currencies)[0];
+                  const currencySymbol = currencies[currencyKey].symbol;
+  
+                  // Set the currency code and symbol in the respective input fields
+                  baseCurrencyInput.value = currencyKey;
+                  currencySymbolInput.value = currencySymbol;
+              })
+              .catch(error => {
+                  console.error("Error fetching country data:", error);
+                  baseCurrencyInput.value = "";
+                  currencySymbolInput.value = "";
+              });
+      } else {
+          baseCurrencyInput.value = "";
+          currencySymbolInput.value = "";
+      }
+  }
+  
+  </script>
+
+    <script src="/script/app.js"></script>
+</body>
+</html>

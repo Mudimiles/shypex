@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <link rel="stylesheet" href="/stylesheets/user/dashboard.css">
+    <style>
+        .activedashboardlink {
+            color: var(--activenavLinksColor) !important;
+        }
+
+        .flashbox {
+            padding: 0 20px !important;
+        }
+    </style>
+</head>
+<body>
+    <%- include('../partials/usernav')%>
+  
+    <div class="contentbox">
+        
+        <div class="flashbox">
+            <% if(success && success.length) { %>
+                <div class="flashboxsuccess-alert">
+                    <%= success %> 
+                    <span class="flashboxsuccess-closebtn" onclick="this.parentElement.style.display='none';">&times;</span>
+                    
+                </div>
+            <% } %> 
+        
+            <% if(error && error.length) { %>
+                    <div class="flashboxerror-alert">
+                        <%= error %> 
+                        <span class="flashboxerror-closebtn" onclick="this.parentElement.style.display='none';">&times;</span>
+                        
+                    </div>
+            <% } %>    
+        </div>
+   
+
+        <div id="welcbox">
+            <div class="innerwelcbox">
+                <h5>Welcome, <%= user.firstname %> <%= user.lastname %>!</h5>
+            </div>
+        </div>
+
+        <div class="notificationcontainer">
+            <div class="innernotificationcontainer">
+                <% if (unpaidbills.length > 0) { %> 
+                            <span class="notification">
+                                <a href="/dashboard/billings">
+                                    You have <%= unpaidbills.length %> new unpaid bill<%= unpaidbills.length > 1 ? 's' : '' %>.
+                                </a>
+                            </span>
+                <% } %>
+            </div>
+        </div>
+
+        <div id="dashboardsliderbox">
+            <h6 class="sectiontitle">Freight at Its Best</h6>
+            <div id="innerdashboardsliderbox">
+                <div id="slidercontainer">
+                    <div class="slidercontainers">
+                        <img class="sliderimg" src="/img/land-freight.jpg" alt="Land Freight">
+                        <span class="sliderimgoverlay">Land Freight</span>
+                    </div>
+        
+                    <div class="slidercontainers">
+                        <img class="sliderimg" src="/img/air-freight.jpg" alt="Air Freight">
+                        <span class="sliderimgoverlay">Air Freight</span>
+                    </div>
+        
+                    <div class="slidercontainers">
+                        <img class="sliderimg" src="/img/ocean-freight.png" alt="Ocean Freight">
+                        <span class="sliderimgoverlay">Ocean Freight</span>
+                    </div>
+        
+                    <div class="slidercontainers">
+                        <img class="sliderimg" src="/img/warehousing.jpg" alt="Warehousing">
+                        <span class="sliderimgoverlay">Warehousing</span>
+                    </div>
+                </div>
+                <div id="slider-indicators">
+                    <span class="indicator active"></span>
+                    <span class="indicator"></span>
+                    <span class="indicator"></span>
+                    <span class="indicator"></span>
+                </div>
+            </div>
+        </div>
+
+
+        <div id="dashboardinfobox">
+            <h6 class="sectiontitle">Overview</h6>
+            <div class="innerdashboardinfobox">
+    
+                <div class="dashboardinfo">
+                    <span class="dashboardinfospan1">
+                        <i class="fas fa-boxes bgOrangeRed"></i>
+                    </span>
+    
+                    <span class="dashboardinfospan2">
+                       <p><%= allshipments.length %></p>
+                        <small>Total Shipments</small>
+                    </span>
+                </div>
+    
+                <div class="dashboardinfo">
+                    <span class="dashboardinfospan1">
+                        <i class="fas fa-truck bgBlue"></i>
+                    </span>
+    
+                    <span class="dashboardinfospan2">
+                       <p><%= shipmentsintransit.length %></p>
+                        <small>Shipments In Transit</small>
+                    </span>
+                </div>
+    
+                <div class="dashboardinfo">
+                    <span class="dashboardinfospan1">
+                        <i class="fas fa-check-circle bgPurple"></i>
+                    </span>
+    
+                    <span class="dashboardinfospan2">
+                       <p><%= shipmentsdelivered.length %></p>
+                        <small>Shipments Delivered</small>
+                    </span>
+                </div>
+    
+                <div class="dashboardinfo">
+                    <span class="dashboardinfospan1">
+                        <i class="fas fa-hourglass-half bgDogeBlue"></i>
+                    </span>
+    
+                    <span class="dashboardinfospan2">
+                       <p><%= pendingshipments.length %></p>
+                        <small>Pending Shipments</small>
+                    </span>
+                </div>
+    
+                <div class="dashboardinfo">
+                    <span class="dashboardinfospan1">
+                        <i class="fas fa-pause-circle bgOrange"></i>
+                    </span>
+    
+                    <span class="dashboardinfospan2">
+                       <p><%= shipmentsonhold.length %></p>
+                        <small>Shipments on Hold</small>
+                    </span>
+                </div>
+    
+                <div class="dashboardinfo">
+                    <span class="dashboardinfospan1">
+                        <i class="fas fa-times bgRed"></i>
+                    </span>
+    
+                    <span class="dashboardinfospan2">
+                       <p><%= shipmentscancelled.length %></p>
+                        <small>Shipments Cancelled</small>
+                    </span>
+                </div>
+    
+                <div class="dashboardinfo">
+                    <span class="dashboardinfospan1">
+                        <i class="fas fa-usd bgDogeBlue"></i>
+                    </span>
+    
+                    <span class="dashboardinfospan2">
+                       <p><%= billings.length %></p>
+                        <small>Billings</small>
+                    </span>
+                </div>
+    
+            </div>
+        </div>
+
+        <div id="trackdiv">
+            <div id="trackdivinner">
+                <h6 class="sectiontitle">Track a Shipment</h6>
+    
+                <form action="/dashboard/trackshipment" method="post" id="trackform">
+                    <div id="trackformwrap">
+                        <input type="text" class="form-control" name="trackingnumber" placeholder="Enter Tracking Number" required>
+                        <button> <i class="fa fa-search"></i> Track</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="billingbox">
+            <div class="innerbillingbox">
+                 <h6 class="sectiontitle">Recent Billings</h6>
+
+                <div class="activebilling">
+                    <% if (limitedbillings.length === 0 ) { %>
+                        <p>No billing history.</p>
+                    <% } else { %>
+                        <% for (billing of limitedbillings) { %>
+                            <a href="/dashboard/view-billing/<%= billing.id %>" class="billing">
+                                <span>
+                                    <p><%= billing.date.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit'}) %>, <%= billing.date.toLocaleDateString('en-US', { weekday: 'short'}) %>, <%= billing.date.toISOString().split('T')[0] %></p>
+                                    <small>Date</small>
+                                </span>
+    
+                                <span>
+                                    <p class="billingpricetag">$<%= billing.amount.toLocaleString()%></p>
+                                    <small>Amount</small>
+                                </span>
+
+                                <span>
+                                    <p><%= billing.reason%></p>
+                                    <small>For</small>
+                                </span>
+    
+                                <span>
+                                    <p class=""><%= billing.status%></p>
+                                    <small>Status</small>
+                                </span>
+    
+                            </a>
+                        <% } %>
+                    <% } %>
+                </div>
+            </div>
+        </div>
+
+        <div class="chartbox">
+            <div class="innerchartboxes">
+  <h6 class="sectiontitle">Shipment Overview</h6>
+
+  <div class="shipmentoverviewbox">
+      <%
+        const total = allshipments.length;
+        const hasShipments = total > 0;
+
+        // Define each category dynamically
+        const shipmentStats = [
+          { label: 'All Shipments', count: allshipments.length, color: '#3b82f6' },
+          { label: 'In Transit', count: shipmentsintransit.length, color: '#fbbf24' },
+          { label: 'Delivered', count: shipmentsdelivered.length, color: '#22c55e' },
+          { label: 'Pending', count: pendingshipments.length, color: '#6366f1' },
+          { label: 'On Hold', count: shipmentsonhold.length, color: '#a855f7' },
+          { label: 'Cancelled', count: shipmentscancelled.length, color: '#ef4444' }
+        ];
+
+        // Helper function to calculate percentages safely
+        const getPercent = (count) => hasShipments ? ((count / total) * 100).toFixed(0) : 0;
+      %>
+
+      <% shipmentStats.forEach(stat => { %>
+        <div class="innershipmentoverviewboxes">
+          <span class="shipmentoverview-key">
+            <small><%= stat.label %> (<%= stat.count %>)</small>
+            <input
+              type="range"
+              value="<%= stat.label === 'All Shipments' ? (hasShipments ? 100 : 0) : getPercent(stat.count) %>"
+              min="0"
+              max="100"
+              class="shipmentoverviewrange"
+              style="--barcolor: <%= stat.color %>;">
+          </span>
+          <span class="shipmentoverview-value">
+            <p><%= stat.count %></p>
+          </span>
+        </div>
+      <% }) %>
+    </div>
+  </div>
+
+
+            <div class="innerchartboxes">
+                <div id="donutchartbox">
+                    <h6 class="sectiontitle">Courier Insights</h6>
+                    <canvas id="shipmentDonutChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="mapbox">
+            <div id="map"></div>
+        </div>
+
+
+
+
+    </div>
+
+
+<script>
+    const sliderContainer = document.getElementById('slidercontainer');
+    const indicators = document.querySelectorAll('.indicator');
+    const sliderContainers = document.querySelectorAll('.slidercontainers');
+
+let isDown = false;
+let startX;
+let scrollLeft;
+
+sliderContainer.addEventListener('mousedown', (e) => {
+    isDown = true;
+    sliderContainer.classList.add('active');
+    startX = e.pageX - sliderContainer.offsetLeft;
+    scrollLeft = sliderContainer.scrollLeft;
+});
+
+sliderContainer.addEventListener('mouseleave', () => {
+    isDown = false;
+    sliderContainer.classList.remove('active');
+});
+
+sliderContainer.addEventListener('mouseup', () => {
+    isDown = false;
+    sliderContainer.classList.remove('active');
+});
+
+sliderContainer.addEventListener('mousemove', (e) => {
+    if (!isDown) return;
+    e.preventDefault();
+    const x = e.pageX - sliderContainer.offsetLeft;
+    const walk = (x - startX) * 2; // Adjust the scroll speed
+    sliderContainer.scrollLeft = scrollLeft - walk;
+});
+
+// For touch devices
+sliderContainer.addEventListener('touchstart', (e) => {
+    startX = e.touches[0].pageX - sliderContainer.offsetLeft;
+    scrollLeft = sliderContainer.scrollLeft;
+});
+
+sliderContainer.addEventListener('touchmove', (e) => {
+    const x = e.touches[0].pageX - sliderContainer.offsetLeft;
+    const walk = (x - startX) * 2; // Adjust the scroll speed
+    sliderContainer.scrollLeft = scrollLeft - walk;
+});
+
+
+
+sliderContainer.addEventListener('scroll', () => {
+    let containerWidth = sliderContainer.offsetWidth;
+    let scrollLeft = sliderContainer.scrollLeft;
+    let activeIndex = Math.round(scrollLeft / containerWidth);
+
+    indicators.forEach((indicator, index) => {
+        if (index === activeIndex) {
+            indicator.classList.add('active');
+        } else {
+            indicator.classList.remove('active');
+        }
+    });
+});
+
+indicators.forEach((indicator, index) => {
+    indicator.addEventListener('click', () => {
+        sliderContainer.scrollLeft = index * sliderContainers[0].offsetWidth;
+    });
+});
+
+
+
+</script>
+
+<!-- shipment overview slider range script -->
+<script>
+document.querySelectorAll('input[type="range"]').forEach(r => {
+  const updateTrack = () => {
+    const percent = (r.value - r.min) / (r.max - r.min) * 100;
+    const color = r.style.getPropertyValue('--barcolor') || '#3b82f6';
+    r.style.background = `linear-gradient(to right, ${color} ${percent}%, #e5e7eb ${percent}%)`;
+  };
+  r.addEventListener('input', updateTrack);
+  updateTrack(); // run initially
+});
+</script>
+
+
+ <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+  <!-- ✅ Use correct AntPath plugin from jsDelivr -->
+  <script src="https://cdn.jsdelivr.net/npm/leaflet-ant-path@1.3.0/dist/leaflet-ant-path.min.js"></script>
+
+
+  <!-- map -->
+<script>
+  // Initialize map
+  const map = L.map('map', {
+    worldCopyJump: false,
+    maxBounds: [[-90, -180], [90, 180]],
+    maxBoundsViscosity: 1.0,
+    zoomControl: true
+  }).setView([20, 0], 2);
+
+  // 🗺️ Define both map themes
+  const lightTiles = L.tileLayer(
+    'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',
+    { attribution: '', subdomains: 'abcd', maxZoom: 19 }
+  );
+
+  const darkTiles = L.tileLayer(
+    'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',
+    { attribution: '', subdomains: 'abcd', maxZoom: 19 }
+  );
+
+  // Detect current theme and apply
+  const isDark = document.body.classList.contains('darkmode');
+  const activeTiles = isDark ? darkTiles : lightTiles;
+  activeTiles.addTo(map);
+
+  const tileLayers = { lightTiles, darkTiles };
+
+  // 🎨 Map colors based on mode
+  function getMapColors() {
+    const dark = document.body.classList.contains('darkmode');
+    return dark
+      ? { color: "#FFD700", pulseColor: "#FFA500" } // gold/orange for dark
+      : { color: "#FF8C00", pulseColor: "#FFD700" }; // orange/gold for light
+  }
+
+  // 🌗 Listen for theme toggle
+  const mapdarkModeToggle = document.querySelector('#dark-mode-toggle');
+  mapdarkModeToggle.addEventListener('click', () => {
+    setTimeout(() => {
+      const darkActive = document.body.classList.contains('darkmode');
+      if (darkActive) {
+        map.removeLayer(tileLayers.lightTiles);
+        map.addLayer(tileLayers.darkTiles);
+      } else {
+        map.removeLayer(tileLayers.darkTiles);
+        map.addLayer(tileLayers.lightTiles);
+      }
+    }, 250);
+  });
+
+  // 🌍 Continent coordinates
+  const continents = {
+    "Africa": [1.6508, 17.6874],
+    "Europe": [54.5260, 15.2551],
+    "Asia": [34.0479, 100.6197],
+    "North America": [54.5260, -105.2551],
+    "South America": [-8.7832, -55.4915],
+    "Australia": [-25.2744, 133.7751]
+  };
+
+  // 🔸 Add pulsing markers
+  for (const name in continents) {
+    L.marker(continents[name], {
+      icon: L.divIcon({
+        className: '',
+        html: '<div class="pulse-dot"></div>',
+        iconSize: [14, 14]
+      })
+    }).addTo(map).bindPopup(name);
+  }
+
+  // 🔹 Generate arc points
+  function getArcPoints(start, end, segments = 50, height = 15) {
+    const points = [];
+    for (let i = 0; i <= segments; i++) {
+      const t = i / segments;
+      let lat = start[0] + t * (end[0] - start[0]);
+      let lng = start[1] + t * (end[1] - start[1]);
+      lat += Math.sin(Math.PI * t) * height;
+      points.push([lat, lng]);
+    }
+    return points;
+  }
+
+  // 🌐 Draw animated arcs between continents
+  const { color, pulseColor } = getMapColors();
+  const keys = Object.keys(continents);
+  for (let i = 0; i < keys.length; i++) {
+    for (let j = i + 1; j < keys.length; j++) {
+      const arcPoints = getArcPoints(continents[keys[i]], continents[keys[j]]);
+      L.polyline.antPath(arcPoints, {
+        delay: 1200,
+        dashArray: [10, 20],
+        weight: 3,
+        color,
+        pulseColor
+      }).addTo(map);
+    }
+  }
+
+  // 🧭 User country from EJS
+  const userCountry = "<%= primaryaddress.country %>";
+
+  // Fallback coordinates for common countries
+  const fallbackCoords = {
+    "Nigeria": [9.082, 8.6753],
+    "United Kingdom": [55.3781, -3.436],
+    "Canada": [56.1304, -106.3468],
+    "India": [20.5937, 78.9629],
+    "China": [35.8617, 104.1954],
+    "Brazil": [-14.235, -51.9253],
+    "France": [46.6034, 1.8883],
+    "Germany": [51.1657, 10.4515],
+    "Australia": [-25.2744, 133.7751],
+    "South Africa": [-30.5595, 22.9375],
+    "Japan": [36.2048, 138.2529]
+  };
+
+  async function getCountryCoords(countryName) {
+    try {
+      const response = await fetch(`/api/country-coords?country=${countryName}`);
+
+      const data = await response.json();
+      if (data && data.length > 0) {
+        return [parseFloat(data[0].lat), parseFloat(data[0].lon)];
+      }
+    } catch (error) {
+      console.warn('Nominatim lookup failed:', error);
+    }
+    return fallbackCoords[countryName] || null;
+  }
+
+  // 📍 Add glowing user marker
+  async function addUserCountryMarker() {
+    const coords = await getCountryCoords(userCountry);
+    if (!coords) {
+      console.warn('Could not locate country:', userCountry);
+      return;
+    }
+
+    map.setView(coords, 5);
+
+    // Glowing pulse style for user's pin
+    const isDark = document.body.classList.contains('darkmode');
+    const pinColor = isDark ? '#FFD700' : '#FF8C00';
+
+    const userIcon = L.divIcon({
+      className: 'user-pin',
+      html: `
+        <div style="
+          width: 18px; height: 18px;
+          background: ${pinColor};
+          border-radius: 50%;
+          box-shadow: 0 0 15px ${pinColor};
+          animation: pulse 1.5s infinite;
+        "></div>
+      `,
+      iconSize: [18, 18],
+      iconAnchor: [9, 9],
+    });
+
+    const marker = L.marker(coords, { icon: userIcon }).addTo(map);
+    marker.bindPopup(`<b>${userCountry}</b>`).openPopup();
+  }
+
+  addUserCountryMarker();
+</script>
+
+<!-- connector lines used in donut -->
+<script>
+  // ✅ Function to dynamically get color from active theme (light or dark)
+  function getThemeColor() {
+    const target = document.body.classList.contains('darkmode')
+      ? document.body
+      : document.documentElement;
+    return (
+      getComputedStyle(target)
+        .getPropertyValue('--foreground')
+        .trim() || '#fff'
+    );
+  }
+
+  // ✅ Add custom plugin for label lines
+  const externalLabelPlugin = {
+    id: 'externalLabels',
+    afterDraw(chart) {
+      const { ctx, chartArea, data } = chart;
+      const meta = chart.getDatasetMeta(0);
+      const total = data.datasets[0].data.reduce((a, b) => a + b, 0);
+      const centerX = (chartArea.left + chartArea.right) / 2;
+      const centerY = (chartArea.top + chartArea.bottom) / 2;
+      const radius = meta.data[0].outerRadius;
+
+      // ✅ Skip connector lines if no real data
+      if (data.labels.length === 1 && data.labels[0] === 'No Data') return;
+
+      const themeColor = getThemeColor();
+      ctx.save();
+      ctx.font = '12px Poppins, sans-serif';
+      ctx.fillStyle = themeColor;
+      ctx.strokeStyle = themeColor;
+      ctx.lineWidth = 1.2;
+
+      meta.data.forEach((arc, i) => {
+        const { startAngle, endAngle } = arc;
+        const midAngle = (startAngle + endAngle) / 2;
+        const value = data.datasets[0].data[i];
+        const percent = ((value / total) * 100).toFixed(1);
+        const label = `${data.labels[i]} (${percent}%)`;
+
+        const lineStartX = centerX + Math.cos(midAngle) * (radius * 0.9);
+        const lineStartY = centerY + Math.sin(midAngle) * (radius * 0.9);
+        const lineMidX = centerX + Math.cos(midAngle) * (radius * 1.2);
+        const lineMidY = centerY + Math.sin(midAngle) * (radius * 1.2);
+        const isRight = Math.cos(midAngle) >= 0;
+        const lineEndX = lineMidX + (isRight ? 25 : -25);
+        const lineEndY = lineMidY;
+
+        ctx.beginPath();
+        ctx.moveTo(lineStartX, lineStartY);
+        ctx.lineTo(lineMidX, lineMidY);
+        ctx.lineTo(lineEndX, lineEndY);
+        ctx.stroke();
+
+        ctx.textAlign = isRight ? 'left' : 'right';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(label, lineEndX + (isRight ? 5 : -5), lineEndY);
+      });
+      ctx.restore();
+    }
+  };
+</script>
+
+<!-- donut chart -->
+<script>
+  const shipmentSummary = <%- shipmentSummary %>;
+
+  // Extract labels and data dynamically
+  let shipmentLabels = Object.keys(shipmentSummary);
+  let shipmentData = Object.values(shipmentSummary);
+  let shipmentColors = [
+    'rgba(75, 192, 192, 0.8)',  // Delivered
+    'rgba(54, 162, 235, 0.8)',  // In Transit
+    'rgba(255, 206, 86, 0.8)',  // Pending
+    'rgba(153, 102, 255, 0.8)', // On Hold
+    'rgba(255, 99, 132, 0.8)'   // Cancelled
+  ];
+
+  const totalShipments = shipmentData.reduce((a, b) => a + b, 0);
+
+  // ✅ Show placeholder donut when no shipments
+  if (totalShipments === 0) {
+    shipmentLabels = ['No Data'];
+    shipmentData = [100]; // must be non-zero to render donut
+    shipmentColors = ['rgba(128,128,128,0.25)'];
+  }
+
+  const ctx = document.getElementById('shipmentDonutChart').getContext('2d');
+  Chart.register(externalLabelPlugin);
+
+  let themeColor = getThemeColor();
+
+  const shipmentDonutChart = new Chart(ctx, {
+    type: 'doughnut',
+    data: {
+      labels: shipmentLabels,
+      datasets: [{
+        label: 'Shipment Status',
+        data: shipmentData,
+        backgroundColor: shipmentColors,
+        borderColor: '#1a1a1a',
+        borderWidth: 1,
+        hoverOffset: 15
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      layout: { padding: { bottom: 20 } },
+      plugins: {
+        legend: {
+          position: 'bottom',
+          labels: { 
+            color: themeColor,
+            boxWidth: 20,
+            padding: 15
+          }
+        },
+        tooltip: {
+          enabled: totalShipments > 0, // ✅ disable tooltips when no data
+          callbacks: {
+            label: (ctx) => {
+              const total = ctx.chart.data.datasets[0].data.reduce((a, b) => a + b, 0);
+              const value = ctx.raw;
+              const percent = ((value / total) * 100).toFixed(1);
+              return `${ctx.label}: ${value} (${percent}%)`;
+            }
+          }
+        }
+      },
+      cutout: '50%',
+      radius: '70%'
+    },
+    plugins: [externalLabelPlugin]
+  });
+
+  // ✅ Re-render on dark mode toggle
+  document.querySelector('#dark-mode-toggle').addEventListener('click', () => {
+    setTimeout(() => {
+      themeColor = getThemeColor();
+      shipmentDonutChart.options.plugins.legend.labels.color = themeColor;
+      shipmentDonutChart.update();
+    }, 50);
+  });
+</script>
+
+
+
+
+
+  <script src="/script/app.js"></script>
+</body>
+</html>

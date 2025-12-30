@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-F3w7mX95PdgyTmZZMECAngseQB83DfGTowi0iMjiWaeVhAn4FJkqJByhZMI3AhiU" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta2/css/all.min.css" integrity="sha512-YWzhKL2whUzgiheMoBFwW8CKV4qpHQAEuvilg9FAn5VJUDwKZZxkJNuGM4XkWuk94WCrrwslk8yWNGmY1EduTA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="/stylesheets/admin/mail.css">
+    <style>        
+        @import url('https://fonts.googleapis.com/css2?family=Bakbak+One&display=swap');
+    </style>
+    <title>Send Mails</title>
+</head>
+<body>
+    <%- include('../partials/adminnavbar')%>
+    <div class="contentbox">
+        <div class="flashbox">
+            <% if(success && success.length) { %>
+                   <div class="flashboxsuccess-alert">
+                       <%= success %> 
+                       <span class="flashboxsuccess-closebtn" onclick="this.parentElement.style.display='none';">&times;</span>
+                       
+                   </div>
+               <% } %> 
+           
+               <% if(error && error.length) { %>
+                       <div class="flashboxerror-alert">
+                           <%= error %> 
+                           <span class="flashboxerror-closebtn" onclick="this.parentElement.style.display='none';">&times;</span>
+                           
+                       </div>
+               <% } %> 
+               
+        </div>
+
+        <div id="pageintrobox">
+            <div id="innerpageintrobox">
+                <h5>Send Mails</h5>
+            </div>
+        </div>
+
+        <div id="mailcontainer">
+            <div id="mailformcontainer">
+                
+    
+                <form action="/admin/admin.mail" method="post" id="mailform" enctype="multipart/form-data">
+                    
+                    <p>Easily send mail to an individual </p>
+
+                    <span class="mailformspangroup">
+                        <label for="email">Recipient Email Address</label>
+                        <input type="email" id="email" placeholder="" class="glowing-border " name="recipientEmail" required>
+                    </span>
+                    <span class="mailformspangroup">
+                        <label for="subject">Mail Subject</label>
+                        <input type="text" id="subject" placeholder="" class="glowing-border " name="mailSubject" required>
+                    </span>
+                    <span class="mailformspangroup">
+                        <label for="message">Mail Message</label>
+                        <textarea class="glowing-border " name="mailBody" id="message" cols="20" rows="10" style="resize: none;" placeholder="" required></textarea>
+                    </span>
+                    <span class="mailformspangroup">
+                        <label for="inputGroupFile02">Images (if any)</label>
+                        <div class="input-group mb-3" id="submitproof" >
+                            <input type="file" name="mailImg" class="form-control glowing-border" id="inputGroupFile02" multiple>
+                            <!-- <button class="btn btn-outline-secondary" type="submit">Upload</button> -->
+                        </div>
+                    </span>
+
+                    <button class="mailformbtn">Send Mail</button>
+                </form>
+            </div>
+        </div>
+
+    </div>
+    
+
+    <script src="/scripts/app.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.1/dist/js/bootstrap.bundle.min.js" integrity="sha384-/bQdsTh/da6pkI1MST/rWKFNjaCP5gBSY4sEBT38Q/9RBh9AH40zEOg7Hlq2THRZ" crossorigin="anonymous"></script>
+
+</body>
+</html>

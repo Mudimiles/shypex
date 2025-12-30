@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bill #<%= bill.id %></title>
+    <link rel="stylesheet" href="/stylesheets/admin/billingview.css">
+    <style>
+        .activedepositlink {
+            background-color: var(--activesidebarlink) !important;
+            color: var(--background) !important;
+            padding: 5px !important;
+            margin: 0 5px !important;
+            width: 95% !important;
+            border-radius: 5px;
+        }
+
+        .activedepositlink .links-icons {
+            background-color: transparent !important;
+            color: var(--background) !important;
+        }
+    </style>
+</head>
+<body>
+    <%- include('../partials/adminnavbar')%>
+
+    <div class="contentbox">
+
+        <div id="pageintrobox">
+            <div id="innerpageintrobox">
+                <h5>Bill #<%= bill.id %></h5>
+            </div>
+        </div>
+
+        <div class="flashbox">
+            <% if(success && success.length) { %>
+                   <div class="flashboxsuccess-alert">
+                       <%= success %> 
+                       <span class="flashboxsuccess-closebtn" onclick="this.parentElement.style.display='none';">&times;</span>
+                       
+                   </div>
+               <% } %> 
+           
+               <% if(error && error.length) { %>
+                       <div class="flashboxerror-alert">
+                           <%= error %> 
+                           <span class="flashboxerror-closebtn" onclick="this.parentElement.style.display='none';">&times;</span>
+                           
+                       </div>
+               <% } %> 
+               
+        </div>
+
+        <div id="methodbox">
+            <div id="innermethodbox">
+                <!-- <h6>Methods</h6> -->
+                <div id="transactionformbox">
+                    <div id="transactionform" enctype="multipart/form-data">
+                        
+                        <span class="transactionformgroup mt-4">
+                            <h5>Bill Info</h5>
+                            <span for="amount">Amount: <small class="">$<%= bill.amount.toLocaleString() %></small></span>
+                        </span>
+
+                        <span class="transactionformgroup mt-2">
+                            <span for="reason">Bill for: <small><%= bill.reason %></small></span>
+                        </span>
+
+                        <span class="transactionformgroup mt-2">
+                            <span for="reason">Status: <small><%= bill.status %></small></span>
+                        </span>
+
+                        <span class="transactionformgroup mt-2">
+                            <span for="reason">Bill Description:</span>
+                            <small class="mt-1"><%= bill.description %></small>
+                        </span>
+
+                        
+                        <div id="" class="mt-3">
+                            <button type="button" class="btn btn-primary me-2" data-bs-toggle="modal" data-bs-target="#responseModal">
+                                Edit Bill
+                            </button>
+
+                            <!-- Modal -->
+                            <div class="modal fade" id="responseModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                            <div class="modal-dialog">
+                                <div class="modal-content">
+                                <div class="modal-header">Edit Bill</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                </div>
+                                <div class="modal-body">
+                                    <form action="/admin/admin.edit-bill/<%= bill.id %>?_method=PUT" method="post" id="billform">
+                
+                                    <span class="formgroup">
+                                        <label for="reason">Reason:</label>
+                                        <input type="text" name="reason" id="reason" class="form-control" value="Shipping Fee" required readonly>
+                                    </span>
+                                    <span class="formgroup">
+                                        <label for="description">Descrition:</label>
+                                        <textarea name="description" class="form-control" rows="5" id="description" required><%= bill.description %></textarea>
+                                    </span>
+                                    <span class="formgroup">
+                                        <label for="amount">Enter Amount ($):</label>
+                                        <input type="number" class="form-control" name="amount" id="amount" value="<%= bill.amount %>" required>
+                                        </span>
+                                        <span class="formgroup">
+                                            <label for="status">Status:</label>
+                                            <select name="status" id="status" class="form-control" required>
+                                                <option value="<%= bill.status %>">Current: <%= bill.status %></option>
+
+                                                <% const statuses = ["Pending", "Paid", "Unpaid", "Expired"]; %>
+                                                <% statuses.forEach(function(status) { %>
+                                                    <% if (status !== bill.status) { %>
+                                                    <option value="<%= status %>"><%= status %></option>
+                                                    <% } %>
+                                                <% }); %>
+                                            </select>
+
+                                        </span>
+                                    
+                                    <button class="btn btn-primary w-100 mt-2">Update</button>
+                                </form>
+                                </div>
+                                </div>
+                            </div>
+                            </div>
+
+                            <button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#deleteModal">
+                                Delete Bill
+                            </button>
+
+                            <!-- Modal -->
+                            <div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                            <div class="modal-dialog">
+                                <div class="modal-content">
+                                <div class="modal-body">
+                                    <form action="/admin/admin.delete-bill/<%= bill.id %>?_method=DELETE" method="post" id="">
+                                    <button type="submit" class="btn btn-danger w-100">Proceed to delete</button>
+                                    </form>
+                                </div>
+                                </div>
+                            </div>
+                            </div>
+                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+    
+    </div>
+    
+
+    <script src="/script/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<div class="header-wrapper header-transparent">
+  <!-- .header.header-style01 start -->
+  <header id="header" class="header-style01">
+      <!-- .container start -->
+      <div class="container">
+          <!-- .main-nav start -->
+          <div class="main-nav">
+              <!-- .row start -->
+              <div class="row">
+                  <div class="col-md-12">
+                      <nav class="navbar navbar-default nav-left" role="navigation">
+
+                          <!-- .navbar-header start -->
+                          <div class="navbar-header">
+                              <div class="logo">
+                                  <a href="/">
+                                      <img src="/img/logo.png" style="width: 180px;" alt="Trucking Transportation and Logistics HTML Template"/>
+                                  </a>
+                              </div><!-- .logo end -->
+                          </div><!-- .navbar-header start -->
+
+                          <!-- MAIN NAVIGATION -->
+                          <div class="collapse navbar-collapse">
+                              <ul class="nav navbar-nav">
+                                <li class="dropdown">
+                                  <a href="/">Home</a>
+                              </li>
+
+                                  <li class="dropdown">
+                                      <a href="/about">About</a>
+                                  </li>
+
+                                  <li class="dropdown">
+                                    <a href="#" data-toggle="dropdown" class="dropdown-toggle">Services</a>
+                                    <ul class="dropdown-menu">
+                                        <li><a href="/services">Services Overview</a></li>
+                                        <li><a href="/airfreight">Air Freight</a></li>
+                                        <li><a href="/landtransport">Land Transport</a></li>
+                                        <!-- <li><a href="/logistics">Logistic</a></li> -->
+                                        <li><a href="/seafreight">Sea Freight</a></li>
+                                        <li><a href="/warehousing">Warehousing</a></li>
+                                        <li><a href="/rail-transportation">Rail Transport</a></li>
+                                        <li><a href="/supply-chain">Supply Chain</a></li>
+                                    </ul><!-- .dropdown-menu end -->
+                                </li><!-- .dropdown end -->
+
+                                  <li class="dropdown">
+                                      <a href="/contact">Contact</a>
+                                  </li>
+
+                                  <li class="dropdown">
+                                      <!-- <a href="/blog">Blog</a> -->
+                                      <a href="/quote">Quote</a>
+                                  </li>
+
+                                  <li class="dropdown">
+                                    <a href="/login">Login</a>
+                                </li>
+
+                              </ul><!-- .nav.navbar-nav end -->
+
+                              <!-- RESPONSIVE MENU -->
+                              <div id="dl-menu" class="dl-menuwrapper">
+                                  <button class="dl-trigger">Open Menu</button>
+
+                                  <ul class="dl-menu">
+                                      <li>
+                                          <a href="/">Home</a>
+                                      </li>
+
+                                      <li>
+                                        <a href="/about">About</a>
+                                        </li>
+    
+                                        <li>
+                                        <a href="#">Services</a>
+                                        <ul class="dl-submenu">
+                                            <li><a href="/services">Services Overview</a></li>
+                                            <li><a href="/airfreight">Air Freight</a></li>
+                                            <li><a href="/landtransport">Land Transport</a></li>
+                                            <li><a href="/logistics">Logistic</a></li>
+                                            <li><a href="/seafreight">Sea Freight</a></li>
+                                            <li><a href="/warehousing">Warehousing</a></li>
+                                        </ul><!-- .dl-submenu end -->
+                                    </li><!-- .dropdown end -->
+    
+                                        <li>
+                                            <a href="/contact">Contact</a>
+                                        </li>
+    
+                                        <li>
+                                            <!-- <a href="/blog">Blog</a> -->
+                                            <a href="/quote">Quote</a>
+                                        </li>
+    
+                                    <li>
+                                      <a href="/login">Login</a>
+                                  </li>
+                                  </ul><!-- .dl-menu end -->
+                              </div><!-- #dl-menu end -->
+
+                              <!-- #search start -->
+                              <div id="search">
+                                  <form action="/trackshipment" method="post" id="trackForm">
+                                      <input class="search-submit" type="submit" />
+                                      <input id="m_search" name="trackingnumber" type="search" placeholder="Track Package" />                        
+                                  </form>
+                              </div><!-- #search end -->
+                          </div><!-- MAIN NAVIGATION END -->
+                      </nav><!-- .navbar.navbar-default end -->
+                  </div><!-- .col-md-12 end -->
+              </div><!-- .row end -->
+          </div><!-- .main-nav end -->
+      </div><!-- .container end -->
+  </header><!-- .header.header-style01 -->
+</div><!-- .header-wrapper end -->
+
+
+<script>
+  const form = document.getElementById('trackForm');
+  const input = document.getElementById('m_search');
+
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault(); // stop default mobile keyboard behavior
+      form.submit();      // manually submit form
+    }
+  });
+</script>

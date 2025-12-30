@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quotes</title>
+    <link rel="stylesheet" href="/stylesheets/admin/quote.css">
+    <style>
+        .activequotelink {
+            color: var(--activenavLinksColor) !important;
+        }
+    </style>
+</head>
+<body>
+    <%- include('../partials/adminnavbar')%>
+
+    <div class="contentbox">
+
+        <div id="pageintrobox">
+            <div id="innerpageintrobox">
+                <h5>Quotes</h5>
+                <p>Manage users shipping requests here.</p>
+                
+            </div>
+        </div>
+
+        <div class="flashbox">
+            <% if(success && success.length) { %>
+                   <div class="flashboxsuccess-alert">
+                       <%= success %> 
+                       <span class="flashboxsuccess-closebtn" onclick="this.parentElement.style.display='none';">&times;</span>
+                       
+                   </div>
+               <% } %> 
+           
+               <% if(error && error.length) { %>
+                       <div class="flashboxerror-alert">
+                           <%= error %> 
+                           <span class="flashboxerror-closebtn" onclick="this.parentElement.style.display='none';">&times;</span>
+                           
+                       </div>
+               <% } %> 
+               
+        </div>
+
+        <div id="projectsbox">
+            <div id="innerprojectsbox">
+                <div id="projectactionbox1" class="mb-3">
+                    <!-- <h6>Projects</h6> -->
+        
+                    <div class="button-container">
+                        <button id="btn-opened" onclick="showContainer('opened-container', 'btn-opened')">Unattended</button>
+                        <button id="btn-closed" onclick="showContainer('closed-container', 'btn-closed')">Attended</button>
+                        <!-- <button id="btn-running" onclick="showContainer('running-container', 'btn-running')">Quote</button> -->
+                    </div>
+                </div>
+
+
+                <div class="projectslist" id="opened-container">
+                    <% if (unattendedquotes && unattendedquotes > 0) { %>
+                        <% for (var i = 0; i < unattendedquotes.length; i++) { %>
+                            <a href="/admin/admin.view-quote/<%= unattendedquotes[i].id %>" class="shipmentlink">
+                                <span>
+                                    <p><%= unattendedquotes[i].date.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit'}) %>, <%= unattendedquotes[i].date.toLocaleDateString('en-US', { weekday: 'short'}) %>, <%= unattendedquotes[i].date.toISOString().split('T')[0] %></p>
+                                    <small>Date</small>
+                                </span>
+
+                                <span>
+                                    <p><%= unattendedquotes[i].username%></p>
+                                    <small>User</small>
+                                </span>
+
+                                <span>
+                                    <p><%= unattendedquotes[i].status%></p>
+                                    <small>Status</small>
+                                </span>
+                            </a>
+                        <% } %>  
+                    <% } else { %>
+                        <div class="no-quote">
+                            <i class="fa-solid fa-quote-right"></i>
+                            <p>No Unattended Quote</p>
+                            <small>New user requests will appear here as unattended quotes.</small>
+                        </div>
+                    <% } %>
+                </div>
+
+                <div class="projectslist" id="closed-container">
+                    <% if (attendedquotes && attendedquotes.length > 0) { %>
+                        <% for (var i = 0; i < attendedquotes.length; i++) { %>
+                            <a href="/admin/admin.view-quote/<%= attendedquotes[i].id %>" class="shipmentlink">
+                                <span>
+                                    <p><%= attendedquotes[i].date.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit'}) %>, <%= attendedquotes[i].date.toLocaleDateString('en-US', { weekday: 'short'}) %>, <%= attendedquotes[i].date.toISOString().split('T')[0] %></p>
+                                    <small>Date</small>
+                                </span>
+
+                                <span>
+                                    <p><%= attendedquotes[i].username%></p>
+                                    <small>User</small>
+                                </span>
+
+                                <span>
+                                    <p><%= attendedquotes[i].status%></p>
+                                    <small>Status</small>
+                                </span>
+                            </a>
+                        <% } %>  
+                    <% } else { %>
+                        <div class="no-quote">
+                            <i class="fa-solid fa-quote-left"></i>
+                            <p>No Attended Quote Yet</p>
+                            <small>Once you respond to a user's request, attended quotes will be shown here.</small>
+                        </div>
+                    <% } %>
+                </div>
+            </div>
+        </div>
+
+
+      
+    
+    </div>
+    
+
+
+
+
+
+
+<script>
+    function showContainer(containerId, buttonId) {
+    // Get all asset containers
+    const containers = document.querySelectorAll('.projectslist');
+
+    // Hide all containers
+    containers.forEach(container => {
+        container.style.display = 'none';
+    });
+
+    // Show the selected container
+    document.getElementById(containerId).style.display = 'flex';
+
+    // Remove active class from all buttons
+    const buttons = document.querySelectorAll('.button-container button');
+    buttons.forEach(button => {
+        button.classList.remove('active');
+    });
+
+    // Add active class to the clicked button
+    document.getElementById(buttonId).classList.add('active');
+}
+
+    document.addEventListener('DOMContentLoaded', () => {
+        showContainer('opened-container', 'btn-opened');
+    });
+</script>
+
+    <script src="/script/app.js"></script>
+</body>
+</html>

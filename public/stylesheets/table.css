@@ -1,0 +1,203 @@
+.tablebox {
+    margin-top: 20px;
+}
+
+.txn-container {
+      width: calc(100% - 20px);
+      margin: 10px;
+      margin-bottom: 40px;
+      padding: 20px;
+      border: 1px solid var(--clr-tableBorderColor);
+      border-radius: 12px;
+      background-color: var(--clr-borderBoxColor);
+    }
+
+    .txn-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 15px;
+    }
+
+    .txn-header h2 {
+      font-size: 1.2rem;
+      font-weight: bold;
+    }
+
+    .txn-header a {
+      text-decoration: none;
+      color: #007bff;
+      font-size: 0.9rem;
+    }
+
+    .txn-table-wrapper {
+      overflow-x: auto; /* horizontal scroll */
+    }
+
+    .txn-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+      min-width: 800px; /* force scroll if too small */
+    }
+
+    .txn-table th, 
+    .txn-table td {
+      text-align: left;
+      padding: 14px 10px;
+      border-bottom: 1px solid var(--clr-tableBorderColor);
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+
+    .txn-table tr:last-child td {
+        border-bottom: none;
+    }
+
+    .txn-table th {
+      font-weight: bold;
+    }
+
+    .txn-transaction {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .txn-icon {
+      font-size: 1.1rem;
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+    }
+
+    .txn-icon i {
+      width: 100%;
+      height: 100%;
+      border-radius: 4px;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .txn-icon-green {
+        color: rgb(0, 128, 105);
+        background-color: rgba(0, 128, 105, 0.263);
+    }
+
+    .txn-icon-grey {
+        color: grey;
+        background-color: rgba(128, 128, 128, 0.327);
+    }
+
+    .txn-icon-red {
+        color: red;
+        background-color: rgba(255, 0, 0, 0.293);
+    }
+
+    .txn-details {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .txn-id {
+      font-size: 0.8rem;
+      color: #666;
+    }
+
+    .txn-amount.credit, .txn-amount.deposit { color: #0f9d58; font-weight: bold; }
+    .txn-amount.debit, .txn-amount.transfer { color: #d32f2f; font-weight: bold; }
+
+    .txn-status {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: bold;
+      font-size: 0.9rem;
+    }
+
+    .txn-status.successful { color: #0f9d58; }
+    .txn-status.pending { color: #ff9800; }
+    .txn-status.unsuccessful { color: #d32f2f; }
+    .txn-status.unconfirmed { color: #6c757d; }
+
+    .txn-action-link {
+      color: #007bff;
+      text-decoration: none;
+      font-size: 1rem;
+    }
+
+.txn-filters {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+#txnFilter {
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid #bebdbd;
+  font-size: 0.9rem;
+}
+
+
+.tablepagination {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+
+.tablepagination a {
+  padding: 6px 12px;
+  border: 1px solid #bebdbd;
+  border-radius: 6px;
+  color: #007bff;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.tablepagination a:hover {
+  background-color: #f0f0f0;
+}
+
+.tablepagination a.active {
+  background-color: #007bff;
+  color: white;
+  font-weight: bold;
+}
+
+
+/* Shipment-specific icon colors (reuse txn-icon styles) */
+.txn-status.intransit {
+  color: #2196f3; /* blue for 'In Transit' */
+}
+
+.txn-status.cancelled {
+  color: #d32f2f; /* red for 'Cancelled' */
+}
+
+.txn-status.onhold {
+  color: #6c757d; /* grey for 'On Hold' */
+}
+
+/* .no-data-row {
+  text-align: center;
+  background: var(--navcontentBgColor);
+}
+
+.no-data-message {
+  padding: 2em;
+  text-align: center;
+  color: var(--foreground, #777);
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.no-data-message i {
+  display: block;
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+  color: var(--foreground, #888);
+} */

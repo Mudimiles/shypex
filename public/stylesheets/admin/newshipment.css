@@ -1,0 +1,189 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Kanit', sans-serif;
+}
+
+#shippingdiv {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+#shippingdiv h3 {
+    /* font-family: 'Kanit', sans-serif; */
+    color: var(--foreground);
+}
+
+#shippingdiv h5 {
+    /* font-family: 'Kanit', sans-serif; */
+    color: var(--foreground);
+}
+
+
+#shippingdivbox {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+#shippingform {
+    width: 100%;
+}
+
+.formselect {
+    width: 100%;
+    margin: 5px 0;
+    padding: 8px;
+    border-radius: 5px;
+    outline: none;
+    background-color: var(--input-bg);
+  border: 2px solid var(--input-border);
+  color: var(--input-text);
+  transition: all 0.3s ease;
+}
+
+.forminput {
+  padding: 8px;
+  border-radius: 5px;
+  outline: none;
+  background-color: var(--input-bg);
+  border: 2px solid var(--input-border);
+  color: var(--input-text);
+  transition: all 0.3s ease;
+}
+
+.forminput::placeholder {
+    color: var(--input-text);;
+}
+
+.fi1 {
+    width: 49.5%;
+    margin: 6px 0;
+}
+
+.fi2 {
+    width: 100%;
+    margin: 6px 0;
+}
+
+.fi3 {
+    width: 32%;
+    margin: 6px 0;
+}
+
+.fi4 {
+    width: 100%;
+    margin: 6px 0;
+}
+
+.fi5 {
+    width: 49.5%;
+    margin: 6px 0;
+}
+
+#packageinfo .forminput {
+    width: 49.5%;
+    margin: 6px 0;
+}
+
+#shippingform div {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    margin: 10px 0;
+}
+
+#pickupaddress {
+    border: 1px solid rgba(0, 0, 0, 0.281);
+    border-radius: 5px 5px;
+    padding: 10px;
+}
+
+#formbutton {
+    color: white;
+    background-color: rgb(9, 114, 252);
+    padding: 10px 20px;
+    transition: 0.5s;
+    border: none;
+    border-radius: 6px;
+    width: 100%;
+}
+
+#formbutton:hover {
+    background-color: rgb(21, 94, 202);
+}
+
+/* @media (max-width:930px ) {
+    #shippingdivbox {
+        width: 90%;
+    }
+    #shippingform {
+        width: 90%;
+    }
+} */
+@media (max-width:650px ) {
+    /* #shippingdivbox {
+        width: 100%;
+    }
+    #shippingform {
+        width: 94%;
+    } */
+    .fi3 {
+        width: 49.5%;
+    }
+    .fi33 {
+        width: 100%;
+    }  
+}
+@media (max-width:300px ) {
+    .forminput {
+        width: 100% !important;
+    }
+}
+
+.glowing-border {
+    border: 2px solid transparent; /* Initially transparent border */
+    transition: border-color 0.3s ease-in-out; /* Smooth transition for border color */
+    outline: none; /* Remove default focus outline */
+  }
+  
+  .glowing-border:focus {
+    /* border-color: white !important; */
+    box-shadow: 0 0 10px 1px rgb(5, 143, 255); /* Add blue glow */
+  }
+  
+  /* Animation for glowing effect */
+  @keyframes glowing {
+    0% { box-shadow: 0 0 10px 1px rgb(5, 143, 255); }
+    50% { box-shadow: 0 0 20px 3px rgb(5, 143, 255); }
+    100% { box-shadow: 0 0 10px 1px rgb(5, 143, 255); }
+  }
+  
+  .glowing-border:focus {
+    animation: glowing 1.5s infinite; /* Apply glowing animation on focus */
+  }
+  
+/* 🔴 Red glowing border for invalid fields */
+.glowing-border.error {
+  border-color: red !important;
+  box-shadow: 0 0 10px 1px red;
+  animation: glowing-error 1.5s infinite;
+}
+
+/* Red glow animation */
+@keyframes glowing-error {
+  0% { box-shadow: 0 0 10px 1px red; }
+  50% { box-shadow: 0 0 20px 3px red; }
+  100% { box-shadow: 0 0 10px 1px red; }
+}

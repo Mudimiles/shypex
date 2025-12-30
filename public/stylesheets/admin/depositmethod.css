@@ -1,0 +1,270 @@
+body {
+    padding: 0;
+    margin: 0;
+}
+
+#div2, .div2 {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    margin-top: 40px;
+}
+
+#div2box, .div2box {
+    padding: 10px;
+    width: 94%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    background-color: var( --clr-borderBoxColor);
+    -webkit-box-shadow: 0 0 5px 0 rgb(0 0 0 / 20%), 0 11px 6px -7px rgb(0 0 0 / 20%);
+    box-shadow: 0 0 5px 0 rgb(0 0 0 / 20%), 0 11px 6px -7px rgb(0 0 0 / 20%);
+    border-radius: 6px;
+    font-family: 'Oswald', sans-serif;
+}
+
+
+
+.div2boxinner {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+}
+
+#div2box p, .div2box p {
+    margin: 20px 0;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var( --foreground)white;
+}
+
+
+
+.depositbtnbox {
+    padding: 20px;
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+}
+
+.depositbtnbox .depositbtn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 35px 25px;
+  border-radius: 12px;
+  background-color: transparent;
+  border: 1.8px solid #0a84ff;
+  color: #0a84ff;
+  font-size: 15px;
+  cursor: pointer;
+  transition: all 0.35s ease;
+  margin: 10px 0;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+.depositbtnbox .depositbtn:hover {
+  background: #0a84ff;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(10, 132, 255, 0.3);
+  transform: translateY(-2px);
+}
+
+.fa-plus {
+  color: #0a84ff;
+  font-size: 18px;
+  transition: color 0.3s ease;
+}
+
+.depositbtnbox .depositbtn:hover .fa-plus {
+  color: #ffffff;
+}
+
+/* === Deposit Method Modal Form Styling === */
+.depositform {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  padding-top: 5px;
+}
+
+.depositform p {
+  margin-bottom: 5px;
+  font-weight: 500;
+  color: #495057;
+}
+
+.depositforminput {
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: 1px solid #ced4da;
+  background-color: #f8f9fa;
+  color: #212529;
+  font-size: 14px;
+  transition: all 0.25s ease;
+}
+
+.depositforminput:focus {
+  background-color: #ffffff;
+  border-color: #0d6efd; /* Bootstrap primary */
+  box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+  outline: none;
+}
+
+.formqr {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.formqr p {
+  margin: 0;
+  font-size: 14px;
+  color: #495057;
+  font-weight: 500;
+}
+
+.formqr input[type="file"] {
+  font-size: 14px;
+}
+
+.depositform .btn {
+  margin-top: 5px;
+  padding: 10px 20px;
+  font-weight: 500;
+  border-radius: 6px;
+}
+
+
+.editformlabel {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: 5px;
+}
+
+.editformlabel p {
+    font-size: 0.85em;
+    margin-bottom: 6px;
+}
+
+
+#depositbox2, .depositbox2 {
+    margin-top: 20px;
+    margin-bottom: 40px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+
+#depositmethodbox, .depositmethodbox {
+    width: 100%;
+    align-self: flex-start;
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: row;
+    justify-content: space-around;
+    padding: 0 20px;
+}
+
+.depositmethodboxclass {
+    -webkit-box-shadow: 0 0 5px 0 rgb(0 0 0 / 20%), 0 11px 6px -7px rgb(0 0 0 / 20%);
+    box-shadow: 0 0 5px 0 rgb(0 0 0 / 20%), 0 11px 6px -7px rgb(0 0 0 / 20%);
+    width: 370px;
+    border: 1.5px solid rgb(255, 143, 14);
+    border-radius: 10px;
+    padding: 10px 20px;
+    font-family: 'Oswald', sans-serif;
+    margin: 5px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.depositmethodboxclass p {
+    margin: 0;
+}
+
+.depositmethodboxclass span {
+    margin: 5px;
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.9em;
+    word-break: break-word;
+}
+
+.depositimgbox {
+    border-top: 1.4px solid grey;
+    border-bottom: 1.4px solid grey;
+    padding: 5px;
+}
+
+.depositimg {
+    width: 150px;
+}
+
+.depositmethodimg {
+    width: 100%;
+}
+
+.depositmethodboxaction {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+}
+
+
+.depositmethodboxaction button {
+    width: 100%;
+    margin: 5px 0;
+}
+
+.modalbtn {
+    width: 100%;
+}
+
+
+
+#null, .null {
+    margin-top: 20px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+#null p, .null p {
+    color: white;
+    background-color: rgb(211, 49, 49);
+    text-align: center;
+    padding: 5px;
+    width: 80%;
+    border-radius: 6px;
+}
+
+
+@media (max-width:890px) {
+    #depositmethodbox, .depositmethodbox {
+        flex-direction: column;
+    }
+    .depositmethodboxclass {
+        width: 100%;
+        overflow-wrap: break-word;
+    }
+}

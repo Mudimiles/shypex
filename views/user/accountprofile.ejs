@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile</title>
+    <link rel="stylesheet" href="/stylesheets/user/profile.css">
+    <!-- <style>
+        .activeprofilelink {
+            color: var(--bottomnavactivecolor) !important;
+        }
+    </style> -->
+</head>
+<body>
+    <%- partial('../partials/usernav')%>
+    
+
+    <div class="contentbox">
+        <div id="pageintrobox">
+            <div id="innerpageintrobox">
+                <h5>User Profile</h5>                
+            </div>
+        </div>
+        
+        <div class="flashbox">
+            <% if(success && success.length) { %>
+                   <div class="flashboxsuccess-alert">
+                       <%= success %> 
+                       <span class="flashboxsuccess-closebtn" onclick="this.parentElement.style.display='none';">&times;</span>
+                       
+                   </div>
+               <% } %> 
+           
+               <% if(error && error.length) { %>
+                       <div class="flashboxerror-alert">
+                           <%= error %> 
+                           <span class="flashboxerror-closebtn" onclick="this.parentElement.style.display='none';">&times;</span>
+                           
+                       </div>
+               <% } %> 
+               
+        </div>
+
+        <div id="accountprofilebox">
+            <div id="inneraccountprofilebox">
+                <div class="profilebox">
+                    
+                    <div class="profile">
+                        <div class="profileheader">
+                            <b>Profile Picture</b>
+                        </div>
+                        <div class="profilecontent">
+                            <div id="profileimgbox">
+                                <% if (user.profilepicture.length === 0) { %> 
+                                    <img src="/images/user.png" alt="" class="profilepicimg">
+                                <% } else { %> 
+                                    <img src="<%= user.profilepicture[0].url %> " class="profilepicimg" alt="">
+                                <% } %> 
+                            </div>
+                            
+                        </div>
+                        <div id="profileactionbox">
+                            <button type="button" class="btn btn-secondary uploadbtn" data-bs-toggle="modal" data-bs-target="#uploadPP">
+                                Upload Image
+                            </button>
+              
+                            <!-- Modal -->
+                            <div class="modal fade" id="uploadPP" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                                <div class="modal-dialog">
+                                    <div class="modal-content">
+                                        <div class="modal-body">
+                                            <form action="/upload-profile-picture?_method=PUT" method="post" enctype="multipart/form-data">
+                                                <div class="input-group">
+                                                    <input type="file" class="form-control" name="profilepicture" id="inputGroupFile04" aria-describedby="inputGroupFileAddon04" aria-label="Upload">
+                                                    <button class="btn btn-success" type="submit" id="inputGroupFileAddon04">Submit</button>
+                                                </div>
+                                            </form>
+                                        </div>
+                                        <div class="modal-footer">
+                                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                                            
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+        
+                            <button type="button" class="btn btn-secondary deletebtn" data-bs-toggle="modal" data-bs-target="#deletePP">
+                                Delete Image
+                            </button>
+              
+                            <!-- Modal -->
+                            <div class="modal fade" id="deletePP" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                                <div class="modal-dialog">
+                                    <div class="modal-content">
+                                        <div class="modal-body">
+                                            <form action="/delete-profile-picture?_method=PUT" method="post" enctype="multipart/form-data">
+                                                <button class="btn btn-danger">Confirm Delete</button>
+                                            </form>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="profile">
+                        <div class="profileheader">
+                            <h6>User ID</h6>
+                        </div>
+                        <div class="profilecontent">
+                            <small><b>First Name:</b>  <b><%= user.firstname %></b></small>
+                            <small><b>Middle Name:</b>  <b><%= user.middlename %></b></small>
+                            <small><b>Last Name:</b>  <b><%= user.lastname %></b></small>
+                            <small><b>Email:</b>  <b><%= user.email %></b></small>
+                            <small><b>Tel:</b>  <b><%= user.phonenumber %></b></small>
+                            <!-- <small><b>Country Code:</b>  <b><%= user.countryCode %></b></small> -->
+                            <small><b>Date Of Birth (yyyy-mm-dd):</b>  <b><%= user.dob %></b></small>
+                            <small><b>Gender:</b>  <b><%= user.gender %></b></small>
+                            <!-- <small><b>Country:</b>  <b><%= user.country %></b></small>
+                            <small><b>State</b>  <b><%= user.state %></b></small>
+                            <small><b>City</b>  <b><%= user.city %></b></small>
+                            <small><b>Address</b>  <b><%= user.address %></b></small> -->
+
+
+                            <button type="button" class="btn btn-primary mt-3" data-bs-toggle="modal" data-bs-target="#editProfitModal">
+                                Edit Profile
+                            </button>
+                            
+                            <!-- Modal -->
+                            <div class="modal fade" id="editProfitModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                                <div class="modal-dialog">
+                                    <div class="modal-content">
+                                        <div class="modal-header">
+                                            <h5 class="modal-title">Edit Profile</h5>
+                                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                        </div>
+                                        <div class="modal-body">
+                                            <form action="/user/edit-profile?_method=PUT" method="post" class="profileform">
+                                                <div class="profileformgroup">
+                                                    <label for="firstname">First Name</label>
+                                                    <input type="text" id="firstname" placeholder="First Name" value="<%= user.firstname %>" name="firstname" class="profileforminput">
+                                                </div>
+                                                <div class="profileformgroup">
+                                                    <label for="lastname">Last Name</label>
+                                                    <input type="text" id="lastname" placeholder="Last Name" value="<%= user.lastname %>" name="lastname" class="profileforminput">
+                                                </div>
+                                                <div class="profileformgroup">
+                                                    <label for="middlename">Middle Name</label>
+                                                    <input type="text" id="middlename" placeholder="Middle Name" value="<%= user.middlename %>" name="middlename" class="profileforminput">
+                                                </div>
+                                                <div class="profileformgroup">
+                                                    <label for="email">Email</label>
+                                                    <input type="email" id="email" placeholder="Email" value="<%= user.email %>" name="email" class="profileforminput">
+                                                </div>
+                                                <div class="profileformgroup">
+                                                    <label for="tel">Tel</label>
+                                                    <input type="tel" id="tel" placeholder="Phone Number" value="<%= user.phonenumber %>" name="phonenumber" class="profileforminput">
+                                                </div>
+                                               
+                                                <div class="profileformgroup">
+                                                    <label for="dob">Date of Birth</label>
+                                                    <input type="date" id="dob" placeholder="Date of Birth" value="<%= user.dob %>" name="dob" class="profileforminput">
+                                                </div>
+                                                <div class="profileformgroup">
+                                                    <label for="gender">Gender</label>
+                                                    <select class="profileformselect" id="gender" name="gender" >
+                                                        <option selected="" disabled="">
+                                                            <% if(user.gender === undefined ) { %>
+                                                                Gender
+                                                            <% } else { %> 
+                                                                <%= user.gender %>
+                                                            <% } %>  
+                                                        </option>
+                                                        <option value="Male">Male</option>
+                                                        <option value="Female">Female</option>
+                                                        <option value="Others" >Others</option>
+                                                    </select>
+                                                </div>
+                                                
+                                                <button type="submit" class="btn btn-primary">Save Changes</button>
+                                            </form>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                        </div>
+                    </div>
+
+                    
+
+                
+                    
+                </div>
+
+            </div>
+        </div>
+
+    
+        
+    
+    </div>
+    
+
+
+    <script>
+        const userprofilebtn = document.getElementById('userprofilebtn');
+        const usersecuritybtn = document.getElementById('usersecuritybtn');
+        const userprofilebox = document.getElementById('userprofilebox');
+        const usersecuritybox = document.getElementById('usersecuritybox');
+    
+        userprofilebtn.addEventListener('click', () => {
+            userprofilebox.style.display = 'block';
+            usersecuritybox.style.display = 'none';
+    
+            userprofilebtn.classList.add('active');
+            usersecuritybtn.classList.remove('active');
+        });
+    
+        usersecuritybtn.addEventListener('click', () => {
+            userprofilebox.style.display = 'none';
+            usersecuritybox.style.display = 'block';
+    
+            userprofilebtn.classList.remove('active');
+            usersecuritybtn.classList.add('active');
+        });
+    </script>
+    <script>
+        document.getElementById('country').addEventListener('change', getCurrency);
+      
+      function getCurrency() {
+          const country = document.getElementById("country").value;
+          const baseCurrencyInput = document.getElementById("basecurrency");
+          const currencySymbolInput = document.getElementById("currencySymbol");
+      
+          if (country) {
+              // Fetch country data from REST Countries API
+              fetch(`https://restcountries.com/v3.1/name/${country}`)
+                  .then(response => response.json())
+                  .then(data => {
+                      // Extract currency information
+                      const currencies = data[0].currencies;
+                      const currencyKey = Object.keys(currencies)[0];
+                      const currencySymbol = currencies[currencyKey].symbol;
+      
+                      // Set the currency code and symbol in the respective input fields
+                      baseCurrencyInput.value = currencyKey;
+                      currencySymbolInput.value = currencySymbol;
+                  })
+                  .catch(error => {
+                      console.error("Error fetching country data:", error);
+                      baseCurrencyInput.value = "";
+                      currencySymbolInput.value = "";
+                  });
+          } else {
+              baseCurrencyInput.value = "";
+              currencySymbolInput.value = "";
+          }
+      }
+      
+      </script>
+    <script src="/script/app.js"></script>
+</body>
+</html>

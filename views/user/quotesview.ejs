@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-F3w7mX95PdgyTmZZMECAngseQB83DfGTowi0iMjiWaeVhAn4FJkqJByhZMI3AhiU" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta2/css/all.min.css" integrity="sha512-YWzhKL2whUzgiheMoBFwW8CKV4qpHQAEuvilg9FAn5VJUDwKZZxkJNuGM4XkWuk94WCrrwslk8yWNGmY1EduTA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="/stylesheets/user/quote.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Bakbak+One&display=swap');
+    </style>
+    <title><%= quote.id %></title>
+</head>
+<body>
+    <%- include('../partials/usernav')%>
+
+    <div class="contentbox">
+      <div id="pageintrobox">
+            <div id="innerpageintrobox">
+                <h5>Quote #<%= quote.id %></h5>                
+            </div>
+        </div>
+
+      <div class="flashbox">
+        <% if(success && success.length) { %>
+               <div class="flashboxsuccess-alert">
+                   <%= success %> 
+                   <span class="flashboxsuccess-closebtn" onclick="this.parentElement.style.display='none';">&times;</span>
+                   
+               </div>
+           <% } %> 
+       
+           <% if(error && error.length) { %>
+                   <div class="flashboxerror-alert">
+                       <%= error %> 
+                       <span class="flashboxerror-closebtn" onclick="this.parentElement.style.display='none';">&times;</span>
+                       
+                   </div>
+           <% } %> 
+           
+    </div>
+
+      <div id="div1">
+        <div id="div1box">
+            <div id="senderinfo" class="div1infoboxes">
+                <h6>Sender's Information</h6>
+                <p><span>Name:</span><%= quote.sendername %></p>
+                <p><span>Email:</span><%= quote.senderemail %></p>
+                <p><span>Phone Number:</span><%= quote.senderphonenumber %></p>
+                <p><span>Country:</span><%= quote.sendercountry %></p>
+                <p><span>State:</span><%= quote.senderstate %></p>
+                <p><span>City:</span><%= quote.sendercity %></p>
+                <p><span>Address:</span><%= quote.senderaddress %></p>
+                <p><span>Postal/Zipcode:</span><%= quote.senderzipcode %></p>
+            </div>
+
+            <div id="receiverinfo" class="div1infoboxes">
+              <h6>Receiver's Information</h6>
+              <p><span>Name:</span><%= quote.receivername %></p>
+              <p><span>Email:</span><%= quote.receiveremail %></p>
+              <p><span>Phone Number:</span><%= quote.receiverphonenumber %></p>
+              <p><span>Country:</span><%= quote.receivercountry %></p>
+              <p><span>State:</span><%= quote.receiverstate %></p>
+              <p><span>City:</span><%= quote.receivercity %></p>
+              <p><span>Address:</span><%= quote.receiveraddress %></p>
+              <p><span>Postal/Zipcode:</span><%= quote.receiverzipcode %></p>
+          </div>
+
+          <% if (quote.pickuptype === 'Pickup') { %>
+            <div id="pickupinfo" class="div1infoboxes">
+              <h6>Pickup Information</h6>
+              <p><span>Name:</span><%= quote.pickupname %></p>
+              <p><span>Email:</span><%= quote.pickupemail %></p>
+              <p><span>Phone Number:</span><%= quote.pickupphonenumber %></p>
+              <p><span>Country:</span><%= quote.pickupcountry %></p>
+              <p><span>State:</span><%= quote.pickupstate %></p>
+              <p><span>City:</span><%= quote.pickupcity %></p>
+              <p><span>Address:</span><%= quote.pickupaddress %></p>
+              <p><span>Postal/Zipcode:</span><%= quote.pickupzipcode %></p>
+            </div>
+          <% } %>
+
+          <div id="packageinfo" class="div1infoboxes">
+            <h6>Package Information</h6>
+            <p><span>Tracking Code:</span> <%= quote.trackingnumber %></p>
+            <p><span>Package Type:</span><%= quote.packagetype %></p>
+            <p><span>Pick Up Type:</span><%= quote.pickuptype %></p>
+            <p><span>Weight (lbs):</span><%= quote.packageweight %></p>
+            <p><span>Length (inches):</span><%= quote.packagelength %></p>
+            <p><span>Width (inches):</span><%= quote.packagewidth %></p>
+            <p><span>Height (inches):</span><%= quote.packageheight %></p>
+            <p><span>Shipping Type:</span><%= quote.shippingtype %></p>
+            <p><span>Shipping Status:</span><%= quote.shippingstatus %></p>
+            <p><span>Current Location:</span><%= quote.currentlocation || 'N/A'%></p>
+          </div>
+
+          <div id="actionbox" class="actionbox">
+
+            <button type="button" class="btn btn-danger actionboxbtn" data-bs-toggle="modal" data-bs-target="#deleteModal">
+              Delete Quote
+            </button>
+
+            <!-- Modal -->
+            <div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+              <div class="modal-dialog">
+                <div class="modal-content">
+                  <div class="modal-body">
+                    <form action="/dashboard/delete-quote/<%= quote.id %>?_method=DELETE" method="post" id="">
+                      <small>
+                        Deleting this quote will permanently remove it from the system, and our team will no longer be able to review or access it.
+                      </small>
+                      <button type="submit" class="btn btn-danger w-100" style="margin-top: 10px;">Proceed to delete</button>
+                    </form>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+
+      
+          
+        </div>
+    </div>
+    </div>
+    
+
+    <script src="/script/app.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.1/dist/js/bootstrap.bundle.min.js" integrity="sha384-/bQdsTh/da6pkI1MST/rWKFNjaCP5gBSY4sEBT38Q/9RBh9Ah60zEOg7Hlq2THRZ" crossorigin="anonymous"></script>
+
+</body>
+</html>

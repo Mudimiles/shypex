@@ -1,0 +1,232 @@
+body {
+    padding: 0;
+    margin: 0;
+}
+
+.modal, .modal-header {
+    color: black;
+}
+
+ /* Search Container */
+.search-container {
+    position: relative;
+    width: 100%;
+}
+
+.search-icon {
+    position: absolute;
+    top: 50%;
+    left: 10px;
+    transform: translateY(-50%);
+    color: #333;
+}
+
+#search-bar {
+    width: 100%;
+    padding: 5px 5px 5px 30px; /* Adjust padding for icon */
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+#cryptotraders-container,
+#stockstraders-container,
+#forextraders-container {
+    display: none;
+}
+
+
+.cryptolistheader {
+    width: 100%; 
+    display: flex; 
+    flex-direction: column;
+    /* margin: 5px 0; */
+}
+
+
+
+#div2 {
+    display: flex;
+    flex-direction: row;
+    padding: 10px 20px;
+    width: 100%;
+}
+
+#div2box {
+    width: 100%;
+}
+
+
+#deposithistory {
+    margin-top: 40px;
+    margin-bottom: 30px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    align-items: center;
+    padding: 0 10px;
+}
+
+#deposithistorybox {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    background-color: var( --clr-borderBoxColor);
+    -webkit-box-shadow: 0 0 5px 0 rgb(0 0 0 / 20%), 0 11px 6px -7px rgb(0 0 0 / 20%);
+    box-shadow: 0 0 5px 0 rgb(0 0 0 / 20%), 0 11px 6px -7px rgb(0 0 0 / 20%);
+    border-radius: 6px;
+    font-family: 'IBM Plex Sans', sans-serif;
+    padding: 30px 20px;
+}
+
+#deposithistory p {
+    color: var( --foreground);
+}
+
+#tablecontainer {
+    width: 100%;
+    overflow-x: auto;
+}
+
+#historytable {
+    border-collapse: collapse;
+    border: none;
+    width: 100%;
+}
+
+
+#historytable thead th {
+    position: sticky;
+    background-color: transparent;
+    top: 0;
+    border-bottom: 1px solid var( --clr-tableBorderColor);
+    padding: 10px 20px;
+    font-size: 0.8em;
+}
+
+#historytable td {
+    border-bottom: 1px solid var( --clr-tableBorderColor);
+    padding: 10px 20px;
+    font-size: 0.8em;
+}
+
+
+
+.uploadproofbtn {
+    background-color: rgb(211, 21, 21);
+    color: white !important;
+    border: none;
+    text-decoration: none;
+    padding: 8px 16px;
+    border-radius: 5px;
+    white-space: nowrap;   
+}
+
+.uploadproofbtn:hover {
+    background-color: rgb(141, 10, 10);
+}
+
+@media (max-width:500px) {
+    #deposit {
+        width: 100%;
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        margin-left: 0;
+    }
+}
+
+/* @media (max-width:330px) {
+    #historytable {
+        width: 300px;
+    } 
+    #box {
+        width: 300px;
+    }
+    #historytable-div {
+        width: 80%;
+    }
+}  */
+
+#infodiv {
+    margin-top: 20px;
+    width: 100%;
+    padding: 15px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+}
+
+#infodivinner {
+    width: 90%;
+}
+
+#tablecontainer::-webkit-scrollbar{
+    width: 10px;
+}
+
+#tablecontainer::-webkit-scrollbar-track {
+    -webkit-box-shadow:inset 0 0 10px rgba(0, 0, 0, 0.459)
+}
+
+#tablecontainer::-webkit-scrollbar-thumb {
+    -webkit-box-shadow:inset 0 0 10px rgba(0, 0, 0, 0.534)
+}
+
+#walletbox {
+    width: 100%;
+    margin: 20px 0;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+}
+
+.walletboxinner {
+    width: 94%;
+    display: flex;
+    flex-direction: column;
+    background-color: rgba(41, 177, 86, 0.774);
+    /* border: 2px solid rgb(42, 121, 68); */
+    padding: 5px 10px;
+    border-radius: 6px;
+}
+
+.amountspan {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-end;
+    color: white;
+}
+
+.walletamountspan {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    color: white;
+}
+
+.amountspan small, .walletamountspan small{
+    color: white;
+    font-size: 0.9em;
+    
+}
+
+.amountspan p, .walletamountspan p {
+    
+    margin: 0;
+    margin-left: 10px;
+    color: rgb(255, 255, 255);
+}
+
+.walletamount {
+    font-size: 1.5em;
+}

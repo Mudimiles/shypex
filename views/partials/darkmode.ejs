@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        @import url("https://fonts.googleapis.com/css?family=Assistant:400,700|Playfair+Display:900");
+
+        *,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --clr-light: #f8f8f8;
+  --clr-dark: rgb(47, 50, 59);
+
+  --navbarcontainer: rgb(255, 255, 255);
+  --navcontentBgColor: #ffffff;
+  /* --bottomnav: rgb(255, 255, 255);
+  --bottomnavactivecolor: orangered; */
+
+  --navLinksColor: #002366;
+  --activenavLinksColor: orangered;
+  --navLinksIconBgColor: #002366;
+  --navLinksHover: #a1b1ff7a;
+  --headerBgColor: #0c52e9;
+
+  --input-bg: #eceaea;
+  --input-border: #ddd;
+  --input-text: #222;
+  
+  --foreground: var(--clr-dark);
+  --background: var(--clr-light);
+
+  --clr-borderBoxColor: #ffffff;
+  --clr-tableBorderColor: rgba(0, 0, 0, 0.404);
+  /* --clr-shadowToBlack: rgba(41, 44, 51, 0.877); */
+  --clr-shadowToBlack: rgba(92, 110, 152, 0.218);
+  --clr-dodgerblueColorToWhite: rgb(255, 255, 255) ;
+  --clr-whiteToDodgerblue: rgba(15, 81, 223, 0.918);
+  --clr-dodgerblueToWhite: rgb(255, 255, 255);
+  --clr-darkBgToDodgerblue: rgba(215, 215, 215, 0.56);
+  
+}
+
+.darkmode {
+  --clr-light: #eeeeee;
+  /* --clr-dark: #121212; */
+  --clr-dark: #0a0f1a;
+
+   --navbarcontainer: #0c1220;     /* slightly lighter than body for depth */
+  --navcontentBgColor: #070b13;   /* slightly darker, keeps sidebar grounded */
+  /* --bottomnav: #000000;
+  --bottomnavactivecolor: aqua; */
+  
+
+  --navLinksColor: #ffffff;
+  --activenavLinksColor: aqua;
+  --navLinksIconBgColor: #383737;
+  --navLinksHover: #202020d5;
+  --headerBgColor: #0c52e9;
+
+  --input-bg: #2b2b2b;
+  --input-border: #3d3d3d;
+  --input-text: #f8f8f8;
+
+  --foreground: var(--clr-light);
+  --background: var(--clr-dark);
+
+  --clr-borderBoxColor: rgb(29, 29, 31);
+  --clr-tableBorderColor: rgba(255, 255, 255, 0.404);
+  --clr-dodgerblueColorToWhite: dodgerblue;
+  --clr-whiteToDodgerblue: rgb(255, 255, 255);
+  --clr-dodgerblueToWhite: dodgerblue;
+  --clr-shadowToBlack: rgba(26, 25, 25, 0.322);
+  --clr-darkBgToDodgerblue: rgb(38, 38, 49);
+}
+
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+.click-here {
+  /* SVG icon from Font Awesome */
+  width: 100px;
+  right: 1.5em;
+  position: absolute;
+  top: 3em;
+}
+
+    </style>
+</head>
+<body>
+    
+    <button id="dark-mode-toggle" class="dark-mode-toggle">
+        <svg width="100%" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 496"><path fill="currentColor" d="M8,256C8,393,119,504,256,504S504,393,504,256,393,8,256,8,8,119,8,256ZM256,440V72a184,184,0,0,1,0,368Z" transform="translate(-8 -8)"/></svg>
+      </button>
+
+    <script>
+                // check for saved 'darkMode' in localStorage
+        let darkMode = localStorage.getItem('darkMode'); 
+
+        const darkModeToggle = document.querySelector('#dark-mode-toggle');
+
+        const enableDarkMode = () => {
+        // 1. Add the class to the body
+        document.body.classList.add('darkmode');
+        // 2. Update darkMode in localStorage
+        localStorage.setItem('darkMode', 'enabled');
+        }
+
+        const disableDarkMode = () => {
+        // 1. Remove the class from the body
+        document.body.classList.remove('darkmode');
+        // 2. Update darkMode in localStorage 
+        localStorage.setItem('darkMode', null);
+        }
+        
+        // If the user already visited and enabled darkMode
+        // start things off with it on
+        if (darkMode === 'enabled') {
+        enableDarkMode();
+        }
+
+        // When someone clicks the button
+        darkModeToggle.addEventListener('click', () => {
+        // get their darkMode setting
+        darkMode = localStorage.getItem('darkMode'); 
+        
+        // if it not current enabled, enable it
+        if (darkMode !== 'enabled') {
+            enableDarkMode();
+        // if it has been enabled, turn it off  
+        } else {  
+            disableDarkMode(); 
+        }
+        });
+
+    </script>
+</body>
+</html>

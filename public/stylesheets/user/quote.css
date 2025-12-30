@@ -1,0 +1,666 @@
+body {
+    padding: 0;
+    margin: 0;
+}
+
+#projectsbox {
+    width: 100%;
+    padding: 20px;
+    padding-bottom: 50px;
+}
+
+#innerprojectsbox {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+#projectactionbox1 {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+}
+
+@media (max-width:440px) {
+    #projectactionbox1 {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+/* Button Styles */
+.button-container {
+    padding: 10px;
+    border-radius: 5px;
+    background-color: var(--clr-borderBoxColor);
+}
+
+.button-container button {
+    background-color: transparent;
+    border: none;
+    color: var(--foreground);
+    padding: 5px 10px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.button-container button.active {
+    background-color: var(--background); /* Dark shadow color */
+    color: rgb(19, 135, 244);
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.projectslist {
+    margin-top: 5px;
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+#projectslist {
+    margin-top: 5px;
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.projectcard {
+    width: 580px;
+    margin: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-radius: 5px;
+    background-color: var(--clr-borderBoxColor);
+    -webkit-box-shadow: 0 0 5px 0 rgb(0 0 0 / 20%), 0 11px 6px -7px rgb(0 0 0 / 20%);
+    box-shadow: 0 0 5px 0 rgb(0 0 0 / 20%), 0 11px 6px -7px rgb(0 0 0 / 20%);
+}
+
+.projectassetbox {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    margin: 5px 0;
+    padding: 10px 20px;
+}
+
+.assetlogo {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    margin-right: 20px;
+}
+
+.projectcardspangroup3 {
+    padding: 5px;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.projectcardspangroup3-span {
+    margin: 3px;
+    padding: 20px 5px;
+    width: 45%;
+    flex-grow: 1;
+    background-color: var(--background);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.projectcardspangroup3-span small {
+    font-size: 0.8em !important;
+}
+
+.cryptopricetag {
+    font-size: 0.8em !important;
+    color: rgb(8, 199, 110);
+}
+
+.projectassetbox span {
+    display: flex;
+    flex-direction: column;
+}
+
+.projectassetbtn {
+    width: 100%;
+    margin: 5px;
+}
+
+.projectimg {
+    width: 100%;
+    height: 280px;
+    border-radius: 5px 5px 0 0;
+    padding-bottom: 10px;
+}
+
+@media (max-width:1260px) {
+    .projectcard {
+        width: 48%;
+    }
+}
+
+@media (max-width:1100px) {
+    .projectcard {
+        width: 100%;
+    }
+}
+
+
+.projectcard p {
+    word-break: break-word;
+    margin: 0;
+}
+
+.projectcardwriteup {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    margin: 5px 0;
+    padding: 0 20px;
+}
+
+
+.projectcardspangroup {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+    margin: 5px 0;
+    padding: 0 20px;
+}
+
+.projectcardspangroup span {
+    width: 30%;
+    margin: 0 4px;
+    text-align: center;
+}
+
+.projectactionbox {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    margin: 5px;
+    padding: 5px 10px;
+}
+
+.projectactionboxbtn {
+    width: 48%;
+    margin: 5px;
+}
+
+.shipmentlink {
+    width: 100%;
+    padding: 3px;
+    margin: 7px 0;
+    border-radius: 5px;
+    color: var(--foreground);
+    background-color: var( --clr-borderBoxColor);
+    -webkit-box-shadow: 0 0 5px 0 rgb(0 0 0 / 20%), 0 11px 6px -7px rgb(0 0 0 / 20%);
+    box-shadow: 0 0 5px 0 rgb(0 0 0 / 20%), 0 11px 6px -7px rgb(0 0 0 / 20%);
+    display: flex;
+    flex-direction: row;
+    text-decoration: none;
+    justify-content: space-between;
+}
+
+.shipmentlink:hover {
+    color: orangered !important;
+}
+
+.shipmentlink span {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    margin: 0 5px;
+}
+
+.shipmentlink p {
+    font-size: 0.9em;
+    margin: 5px;
+}
+
+.shipmentlink small {
+    color: rgb(24, 193, 173);
+    font-size: 0.8em;
+}
+
+@media (max-width:430px) {
+    .shipmentlink p {
+        font-size: 0.7em;
+    }
+    
+    .shipmentlink small {
+        font-size: 0.6em;
+    }
+}
+
+
+#shippingform {
+    width: 100%;
+}
+
+#shippingform h6 {
+    margin-top: 10px;
+}
+
+.formselect {
+    width: 100%;
+    margin: 5px 0;
+    padding: 8px;
+    border-radius: 5px;
+    outline: none;
+    background-color: var(--input-bg);
+  border: 2px solid var(--input-border);
+  color: var(--input-text);
+  transition: all 0.3s ease;
+}
+
+.forminput {
+  padding: 8px;
+  border-radius: 5px;
+  outline: none;
+  background-color: var(--input-bg);
+  border: 2px solid var(--input-border);
+  color: var(--input-text);
+  transition: all 0.3s ease;
+}
+
+.forminput::placeholder {
+    color: var(--input-text);;
+}
+
+.fi1 {
+    width: 49.5%;
+    margin: 6px 0;
+}
+
+.fi2 {
+    width: 100%;
+    margin: 6px 0;
+}
+
+.fi3 {
+    width: 32%;
+    margin: 6px 0;
+}
+
+.fi4 {
+    width: 100%;
+    margin: 6px 0;
+}
+
+.fi5 {
+    width: 49.5%;
+    margin: 6px 0;
+}
+
+#packageinfo .forminput {
+    width: 49.5%;
+    margin: 6px 0;
+}
+
+#shippingform div {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    margin: 10px 0;
+}
+
+#pickupaddress {
+    border: 1px solid rgba(0, 0, 0, 0.281);
+    border-radius: 5px 5px;
+    padding: 10px;
+}
+
+#formbutton {
+    color: white;
+    background-color: rgb(9, 114, 252);
+    padding: 10px 20px;
+    transition: 0.5s;
+    border: none;
+    border-radius: 6px;
+    width: 100%;
+}
+
+#formbutton:hover {
+    background-color: rgb(21, 94, 202);
+}
+
+@media (max-width:650px ) {
+    .fi3 {
+        width: 49.5%;
+    }
+    .fi33 {
+        width: 100%;
+    }  
+}
+@media (max-width:300px ) {
+    .forminput {
+        width: 100% !important;
+    }
+}
+
+.glowing-border {
+    border: 2px solid transparent; /* Initially transparent border */
+    transition: border-color 0.3s ease-in-out; /* Smooth transition for border color */
+    outline: none; /* Remove default focus outline */
+  }
+  
+  .glowing-border:focus {
+    /* border-color: white !important; */
+    box-shadow: 0 0 10px 1px rgb(5, 143, 255); /* Add blue glow */
+  }
+  
+  /* Animation for glowing effect */
+  @keyframes glowing {
+    0% { box-shadow: 0 0 10px 1px rgb(5, 143, 255); }
+    50% { box-shadow: 0 0 20px 3px rgb(5, 143, 255); }
+    100% { box-shadow: 0 0 10px 1px rgb(5, 143, 255); }
+  }
+  
+  .glowing-border:focus {
+    animation: glowing 1.5s infinite; /* Apply glowing animation on focus */
+  }
+
+/* 🔴 Red glowing border for invalid fields */
+.glowing-border.error {
+  border-color: red !important;
+  box-shadow: 0 0 10px 1px red;
+  animation: glowing-error 1.5s infinite;
+}
+
+/* Red glow animation */
+@keyframes glowing-error {
+  0% { box-shadow: 0 0 10px 1px red; }
+  50% { box-shadow: 0 0 20px 3px red; }
+  100% { box-shadow: 0 0 10px 1px red; }
+}
+
+
+
+.quotelinkbox {
+    width: 100%;
+    padding: 10px;
+}
+
+.quotelinkbox a {
+    color: var(--bottomnavactivecolor);
+}
+
+.quotelinkbox i.fa-quote-left, 
+.quotelinkbox i.fa-quote-right {
+  font-size: 0.85em;
+  opacity: 0.8;
+}
+
+
+.no-quote {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--foreground);
+  outline: 1px dashed var(--foreground);
+  border-radius: 12px;
+  margin-top: 20px;
+}
+
+.no-quote i {
+  font-size: 30px;
+  color: var(--foreground);
+  margin-bottom: 10px;
+  display: block;
+}
+
+.no-quote p {
+  font-size: 16px;
+  font-weight: 400;
+  margin: 10px 0 5px;
+}
+
+.no-quote small {
+  font-size: 12px;
+  color: var(--foreground);
+}
+
+
+
+
+/* QuoteView and ShipmentView Page */
+#div1 {
+    width: 100%;
+    padding: 20px;
+}
+
+#div1box {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+.div1infoboxes {
+    width: 40%;
+    flex-grow: 1;
+    background-color: var(--clr-borderBoxColor);
+    padding: 20px;
+    margin: 10px;
+    border-radius: 5px;
+    -webkit-box-shadow: 0 0 5px 0 rgba(0, 0, 0, 0.473), 0 11px 6px -7px rgba(0, 0, 0, 0.418);
+    box-shadow: 0 0 5px 0 rgba(0, 0, 0, 0.466), 0 11px 6px -7px rgba(0, 0, 0, 0.445);
+    display: flex;
+    flex-direction: column;
+}
+
+.div1infoboxes p {
+    margin: 0;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 5px 0;
+    border-bottom: 1px solid black;
+    word-break: break-word;
+}
+
+#shipmentimgbox {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.innershipmentimgbox {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.shipmentimg {
+    margin: 20px 0;
+    width: 50%;
+}
+
+.div1infoboxes span {
+    /* font-weight: bold; */
+    white-space: nowrap;
+    width: max-content;
+    margin-right: 10px;
+}
+
+@media (max-width:690px) {
+    .div1infoboxes {
+        width: 100%;
+    }
+}
+@media (max-width:480px) {
+    .div1infoboxes p, .div1infoboxes h6{
+        font-size: 0.8em;
+    }
+}
+@media (max-width:280px) {
+    .div1infoboxes p {
+        flex-direction: column;
+        justify-content: space-between;
+    }
+}
+
+
+.actionbox {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.actionboxbtn {
+    font-size: 0.9em !important;
+    padding: 5px 10px !important;
+    margin: 5px 10px !important;
+    width: 120px !important;
+}
+
+@media (max-width:360px) {
+    .actionbox {
+        flex-direction: column;
+    }
+}
+
+
+.packageupdatebox {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+}
+
+.packageupdatelist {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.packageupdates {
+    border-left: 3px solid dodgerblue;
+    padding-left: 7px;
+    margin: 10px 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.packageupdate-note {
+    font-style: italic;
+}
+
+.packageupdates-actionbox {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+
+.packageupdates-actionboxbtn {
+    margin: 5px;
+    font-size: 0.7em !important;
+}
+
+.update-notebox {
+    padding-bottom: 20px !important;
+}
+
+.update-notebox small {
+    font-size: 0.8em;
+    font-weight: bold;
+    font-style: italic;
+    overflow-wrap: break-word;
+    word-wrap: normal; /* for older browsers */
+    word-break: normal; /* fallback for extremely long words */
+    white-space: normal;
+
+}
+
+.no-updates {
+  text-align: center;
+  margin-top: 15px;
+}
+
+.no-updates i {
+  display: block;
+  font-size: 22px;
+  margin-bottom: 5px;
+}
+
+
+
+
+
+.mapcontainer {
+    width: 100%;
+    flex-grow: 1;
+    margin: 10px;
+    display: flex;
+    flex-direction: column;
+}
+
+.mapbox {
+  position: relative;
+  padding: 20px;
+  border-radius: 15px;
+  width: 100%;
+  height: 500px;
+  overflow: hidden;
+  z-index: 0; /* keeps container in normal stacking */
+}
+
+#map {
+  width: 100%;
+  height: 100%;
+  border-radius: 15px;
+  position: relative; /* stays inside container */
+  z-index: 1;         /* low, but still clickable */
+}
+
+.leaflet-control-attribution {
+    visibility: hidden;
+}
+
+/* Pulsing dot style */
+.pulse-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #00ffff;
+      box-shadow: 0 0 15px #00ffff;
+      animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+      0% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.8); opacity: 0.6; }
+      100% { transform: scale(1); opacity: 1; }
+}
+
+    .glow-dot {
+      background: radial-gradient(circle, #00ffff 20%, #006666 80%);
+      border-radius: 50%;
+      width: 12px;
+      height: 12px;
+      box-shadow: 0 0 15px #00ffff, 0 0 30px #00ffff;
+    }

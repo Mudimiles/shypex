@@ -1,0 +1,1673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+    <link rel="stylesheet" href="/stylesheets/admin/shipmentshow.css">
+    <title>#<%= shipment.trackingnumber %></title>
+</head>
+<body>
+    <%- include('../partials/adminnavbar')%>
+    <div class="contentbox">
+      <div class="flashbox">
+          <% if(success && success.length) { %>
+                 <div class="flashboxsuccess-alert">
+                     <%= success %> 
+                     <span class="flashboxsuccess-closebtn" onclick="this.parentElement.style.display='none';">&times;</span>
+                     
+                 </div>
+             <% } %> 
+         
+             <% if(error && error.length) { %>
+                     <div class="flashboxerror-alert">
+                         <%= error %> 
+                         <span class="flashboxerror-closebtn" onclick="this.parentElement.style.display='none';">&times;</span>
+                         
+                     </div>
+             <% } %> 
+             
+      </div>
+
+      <div id="pageintrobox">
+            <div id="innerpageintrobox">
+                <h5>Shipment</h5>
+                <p>#<%= shipment.trackingnumber %></p>
+            </div>
+        </div>
+
+<div class="container-fluid shipment-page mb-5">
+
+  <!-- ===================== TOP MEDIA ===================== -->
+  <div class="row g-4" style="padding: 0 10px;">
+
+    <!-- IMAGE GALLERY -->
+    <div class="col-lg-6">
+      <div class="shipment-card shipmentimgbox">
+
+        <% const mainImg = shipment.shipmentImg?.[0]; %>
+
+        <div class="shipment-image-preview" onclick="openImageModal()">
+          <% if (mainImg) { %>
+            <img id="mainShipmentImage" src="<%= mainImg.url %>">
+          <% } else { %>
+            <div class="no-image">
+              <i class="fa-solid fa-triangle-exclamation"></i>
+              <div>No Image</div>
+            </div>
+          <% } %>
+        </div>
+
+        <% if (shipment.shipmentImg?.length > 1) { %>
+          <div class="shipment-thumbs">
+            <% shipment.shipmentImg.forEach(img => { %>
+              <img 
+                src="<%= img.thumbnail %>"
+                onclick="event.stopPropagation();document.getElementById('mainShipmentImage').src='<%= img.url %>'">
+            <% }) %>
+          </div>
+        <% } %>
+
+        <button class="btn btn-outline-primary w-100 mt-3" data-bs-toggle="modal" data-bs-target="#updateImagesModal"> 
+          <i class="fas fa-images"></i> Update Images
+        </button>
+
+        <div class="modal fade editImagesModal" id="updateImagesModal" tabindex="-1">
+          <div class="modal-dialog modal-fullscreen">
+            <div class="modal-content">
+
+              <div class="modal-header">
+                <h5>Update Shipment Images</h5>
+                <button class="btn-close" data-bs-dismiss="modal"></button>
+              </div>
+
+              <div class="modal-body">
+
+                <form action="/admin/admin.shipment/<%= shipment._id %>/upload?_method=PUT" method="POST" enctype="multipart/form-data">
+                  <!-- EXISTING IMAGES -->
+                  <% if (shipment.shipmentImg?.length) { %>
+                  <h6 class="mb-2">Current Images</h6>
+                  <div class="existing-images">
+                    <% shipment.shipmentImg.forEach(img => { %>
+                      <div class="existing-image">
+                        <img src="<%= img.url %>">
+                        <label>
+                          <input type="checkbox" name="deleteImages[]" value="<%= img.filename %>">
+                          Delete
+                        </label>
+                      </div>
+                    <% }) %>
+                  </div>
+                  <% } %>
+
+                  <hr>
+
+                  <!-- UPLOAD NEW -->
+                  <h6 class="mb-2">Upload New Images</h6>
+                    <label class="upload-box">
+                      <input type="file" name="shipmentImg" multiple accept="image/*" hidden onchange="previewImages(this)">
+                      <i class="fas fa-cloud-upload-alt"></i>
+                      <p>Click to select images</p>
+                    </label>
+
+                    <div id="imagePreview" class="preview-grid"></div>
+
+                    <button class="btn btn-primary mt-4 w-100">Save Changes</button>
+                </form>
+
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+
+      </div>
+    </div>
+
+    <!-- MAP -->
+    <div class="col-lg-6">
+      <div class="mapcontainer">
+            <div class="mapbox">
+                <div id="map"></div>
+            </div>
+          </div>
+    </div>
+
+  </div>
+
+  <!-- ===================== MAIN GRID ===================== -->
+  <div class="row g-4">
+
+    <!-- TIMELINE -->
+    <div class="col-lg-4 order-1 order-lg-2">
+      <div class="shipment-card timeline-card">
+
+        <div class="card-header">
+          <h6><i class="fas fa-route"></i> Parcel Timeline</h6>
+        </div>
+
+        <div class="timeline mt-2">
+          <% if (shipment.shipmentUpdates?.length) { %>
+            <% shipment.shipmentUpdates.forEach(update => { %>
+              <div class="timeline-item">
+                <span class="timeline-dot"><i class="fa-solid fa-location-crosshairs"></i></span>
+                <div class="timeline-box">
+                  <small>
+                    <%= update.updateDate
+                      ? new Date(update.updateDate).toLocaleString()
+                      : 'N/A' %>
+                  </small>
+
+                  <small>Status: <%= update.status || 'N/A' %></small>
+                  <small>Location: <%= update.currentLocation || 'N/A' %></small>
+                  <p>"<%- update.message?.replace(/\n/g,'<br>') || 'N/A' %>"</p>
+
+                  <div class="timeline-actions">
+                    <!-- Button trigger modal -->
+                        <button type="button" class="btn btn-primary packageupdates-actionboxbtn" data-bs-toggle="modal" data-bs-target="#editUpdate<%= update.id %>">
+                          <i class="fas fa-pen"></i>
+                        </button>
+
+                        <!-- Button trigger modal -->
+                        <button type="button" class="btn btn-danger packageupdates-actionboxbtn" data-bs-toggle="modal" data-bs-target="#deleteUpdate<%= update.id %>">
+                          <i class="fas fa-trash"></i>
+                        </button>
+
+                        
+                  </div>
+                </div>
+              </div>
+
+            <% }) %>
+          <% } else { %>
+            <div class="no-updates">
+              <i class="fas fa-clock"></i>
+              <small>No updates yet</small>
+            </div>
+          <% } %>
+        </div>
+
+        <!-- PROGRESS -->
+        <div class="timeline-progress">
+          <div class="inner-timeline-progress">
+            <small class="progress-text">
+              Your parcel is <%= shipment.shippingstat %>% on its journey
+              <i class="fa-solid fa-plane-departure flight-icon"></i>
+            </small>
+
+            <div class="progress-bar">
+              <span style="width:<%= shipment.shippingstat %>%">
+                <i class="progress-dot"></i>
+              </span>
+            </div>
+          </div>
+        </div>
+
+
+        <!-- ACTION BUTTONS -->
+        <div class="timeline-footer-actions">
+          <button data-bs-toggle="modal" class="btn btn-success" data-bs-target="#updatesModal">
+            <i class="fas fa-plus"></i> Add Update
+          </button>
+          <button data-bs-toggle="modal" class="btn btn-danger" data-bs-target="#deleteModal">
+            <i class="fas fa-trash"></i> Delete Shipment
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- DETAILS -->
+    <div class="col-lg-8 order-2 order-lg-1">
+      <% const show = v => v || 'N/A'; %>
+
+      <!-- PARCEL OVERVIEW -->
+      <div class="shipment-card mt-3">
+        <div class="card-header">
+          <h6>Parcel Overview</h6>
+          <button data-bs-toggle="modal" class="btn btn-primary" data-bs-target="#editOverview"><i class="fas fa-pen"></i></button>
+        </div>
+        <div class="grid-2 details-list">
+          <div>Tracking Number: <span><%= show(shipment.trackingnumber) %></span></div>
+          <div>Shipment Date: 
+            <span>
+              <%= show(shipment.date ? shipment.date.toLocaleDateString('en-US', {
+                weekday: 'short', year: 'numeric', month: 'short', day: 'numeric'
+              }) : null) %>
+            </span>
+          </div>
+          <div>Estimated Delivery: 
+            <span> 
+              <%= show(shipment.estimateddelivery ? shipment.estimateddelivery.toLocaleDateString('en-US', {
+                weekday: 'short', year: 'numeric', month: 'short', day: 'numeric'
+              }) : null) %>
+            </span>
+          </div>
+          <div>Status: <span><%= show(shipment.shippingstatus) %></span></div>
+          <div>Current Location: <span><%= show(shipment.currentlocation) %></span></div>
+        </div>
+      </div>
+
+      <!-- SENDER DETAILS -->
+      <div class="shipment-card mt-3">
+        <div class="card-header">
+          <h6>Sender Details</h6>
+          <button data-bs-toggle="modal" class="btn btn-primary" data-bs-target="#editSender"><i class="fas fa-pen"></i></button>
+        </div>
+        <div class="grid-2 details-list">
+          <div>Name: <span><%= show(shipment.sendername) %></span></div>
+          <div>Email: <span><%= show(shipment.senderemail) %></span></div>
+          <div>Phone: <span><%= show(shipment.senderphonenumber) %></span></div>
+          <div>Country: <span><%= show(shipment.sendercountry) %></span></div>
+          <div>State: <span><%= show(shipment.senderstate) %></span></div>
+          <div>City: <span><%= show(shipment.sendercity) %></span></div>
+          <div>Zipcode: <span><%= show(shipment.senderzipcode) %></span></div>
+          <div>Address: <span><%= show(shipment.senderaddress) %></span></div>
+        </div>
+      </div>
+
+      <!-- RECEIVER DETAILS -->
+      <div class="shipment-card mt-3">
+        <div class="card-header">
+          <h6>Receiver Details</h6>
+          <button data-bs-toggle="modal" class="btn btn-primary" data-bs-target="#editReceiver"><i class="fas fa-pen"></i></button>
+        </div>
+        <div class="grid-2 details-list">
+          <div>Name: <span><%= show(shipment.receivername) %></span></div>
+          <div>Email: <span><%= show(shipment.receiveremail) %></span></div>
+          <div>Phone: <span><%= show(shipment.receiverphonenumber) %></span></div>
+          <div>Country: <span><%= show(shipment.receivercountry) %></span></div>
+          <div>State: <span><%= show(shipment.receiverstate) %></span></div>
+          <div>City: <span><%= show(shipment.receivercity) %></span></div>
+          <div>Zipcode: <span><%= show(shipment.receiverzipcode) %></span></div>
+          <div>Address: <span><%= show(shipment.receiveraddress) %></span></div>
+        </div>
+      </div>
+
+      <!-- PICKUP DETAILS -->
+      <div class="shipment-card mt-3">
+        <div class="card-header">
+          <h6>Pickup Details</h6>
+          <button data-bs-toggle="modal" class="btn btn-primary" data-bs-target="#editPickup"><i class="fas fa-pen"></i></button>
+        </div>
+        <div class="grid-2 details-list">
+          <div>Type: <span><%= show(shipment.pickuptype) %></span></div>
+          <div>Name: <span><%= show(shipment.pickupname) %></span></div>
+          <div>Email: <span><%= show(shipment.pickupemail) %></span></div>
+          <div>Phone: <span><%= show(shipment.pickupphonenumber) %></span></div>
+          <div>Country: <span><%= show(shipment.pickupcountry) %></span></div>
+          <div>State: <span><%= show(shipment.pickupstate) %></span></div>
+          <div>City: <span><%= show(shipment.pickupcity) %></span></div>
+          <div>Zipcode: <span><%= show(shipment.pickupzipcode) %></span></div>
+          <div>Address: <span><%= show(shipment.pickupaddress) %></span></div>
+        </div>
+      </div>
+
+      <!-- PACKAGE DETAILS -->
+      <div class="shipment-card mt-3">
+        <div class="card-header">
+          <h6>Package Details</h6>
+          <button data-bs-toggle="modal" class="btn btn-primary" data-bs-target="#editPackage"><i class="fas fa-pen"></i></button>
+        </div>
+        <div class="grid-2 details-list">
+          <div>Shipping Type: <span><%= show(shipment.shippingtype) %></span></div>
+          <div>Package Type: <span><%= show(shipment.packagetype) %></span></div>
+          <div>Weight: <span><%= show(shipment.packageweight) %></span></div>
+          <div>Length: <span><%= show(shipment.packagelength) %></span></div>
+          <div>Width: <span><%= show(shipment.packagewidth) %></span></div>
+          <div>Height: <span><%= show(shipment.packageheight) %></span></div>
+          <div>Description: <span><%- shipment.packagedescription?.replace(/\n/g,'<br>') || 'N/A'%></span></div>
+        </div>
+      </div>
+
+      <!-- CHARGES SUMMARY -->
+      <div class="shipment-card mt-3">
+        <div class="card-header">
+          <h6>Charges Summary</h6>
+          <button data-bs-toggle="modal" class="btn btn-primary" data-bs-target="#editCharges"><i class="fas fa-pen"></i></button>
+        </div>
+        <div class="grid-2 details-list">
+          <div>Shipping Fee: <span><%= show(shipment.shippingfeestatus) %></span></div>
+          <div>Insurance: <span><%= show(shipment.packageinsurancestatus) %></span></div>
+          <div>Insurance Fee: <span><%= show(shipment.packageinsurancefeestatus) %></span></div>
+          <div>CHF: <span><%= show(shipment.chfstatus) %></span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<!-- IMAGE MODAL -->
+<div class="modal fade" id="imagePreviewModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered modal-xl">
+    <div class="modal-content">
+      <img id="expandedImage" src="">
+    </div>
+  </div>
+</div>
+
+<% if (shipment.shipmentUpdates?.length) { %>
+    <% shipment.shipmentUpdates.forEach(update => { %>
+        <!-- Modal -->
+        <div class="modal fade" id="editUpdate<%= update.id %>" tabindex="-1" aria-labelledby="editUpdate<%= update.id %>Label" aria-hidden="true">
+          <div class="modal-dialog">
+            <div class="modal-content">
+              <div class="modal-header">Edit This Update</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+              </div>
+              <div class="modal-body">
+                <form action="/admin/admin.shipment/<%= shipment.id %>/edit-update/<%= update.id %>?_method=PUT" method="post" id="editform">
+                  <div class="update-notebox">
+                    <small>
+                      Note: Editing the status or current location here will only update this specific shipment update — it will not change the shipment’s overall status or location. To modify the main shipment details, please use the “Edit Shipment” button.                                    
+                    </small>
+                  </div>
+                  <div>
+                    <label for="status<%= update.id %>">Shipment Status</label>
+                    <select name="status" id="status<%= update.id %>" class="modalformselect" required>
+                      <option value="<%= update.status %>" selected disabled>Current <%= update.status %></option>
+                      <option value="Pending">Pending</option>
+                      <option value="In Transit">In Transit</option>
+                      <option value="Delivered">Delivered</option>
+                      <option value="Cancelled">Cancelled</option>
+                      <option value="On Hold">On Hold</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="updateDate<%= update.id %>">Date of Update</label>
+                    <input type="datetime-local" id="updateDate<%= update.id %>" class="modalforminput" value="<%= update.updateDate ? update.updateDate.toISOString().slice(0,16) : '' %>"  name="updateDate" required>
+                  </div>
+                  <div>
+                    <label for="c-location<%= update.id %>">Current Location</label>
+                    <input type="text" id="c-location<%= update.id %>" class="modalforminput" value="<%= update.currentLocation %>"  name="currentLocation" required>
+                  </div>
+                  <div>
+                    <label for="message<%= update.id %>">Note</label>
+                    <textarea name="message" id="message<%= update.id %>" class="modalforminput" rows="4" placeholder="Enter a note"><%= update.message %></textarea>
+                  </div>
+
+                  <button type="submit">Save Changes</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+        <!-- Modal -->
+          <div class="modal fade" id="deleteUpdate<%= update._id %>" tabindex="-1">
+          <div class="modal-dialog">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h6>Delete Update</h6>
+                <button class="btn-close" data-bs-dismiss="modal"></button>
+              </div>
+              <div class="modal-body">
+                <p>Are you sure you want to delete this update?</p>
+                <div class="d-flex gap-2">
+                  <form action="/admin/admin.shipment/<%= shipment.id %>/delete-update/<%= update.id %>?_method=DELETE" class="w-100" method="post" id="">
+                    <button type="submit" class="btn btn-danger w-100">Proceed</button>
+                  </form>
+                  <button class="btn btn-secondary w-100" data-bs-dismiss="modal">Cancel</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+  <% }) %>
+<% } %>
+<div class="modal fade editform-modals" id="editSender" tabindex="-1" aria-labelledby="editSenderLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">Edit Sender Details</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form action="/admin/admin.shipment/<%= shipment.id %>?_method=PUT" method="post" id="modalform">
+          <div id="shippingfrom">
+              <label class="modalformlabels" for="sendername">Name *</label>
+              <input type="text" id="sendername" class="modalforminput" placeholder="Name *" value="<%= shipment.sendername %>" name="sendername" required>
+      
+              <label class="modalformlabels" for="senderemail">Email *</label>
+              <input type="email" id="senderemail" class="modalforminput" placeholder="Email *" value="<%= shipment.senderemail %>" name="senderemail" required>
+      
+              <label class="modalformlabels" for="senderphonenumber">Phone *</label>
+              <input type="tel" id="senderphonenumber" class="modalforminput" placeholder="Phone *" value="<%= shipment.senderphonenumber %>" name="senderphonenumber" required>
+      
+              <label class="modalformlabels" for="sendercountry">Country *</label>
+              <select id="sendercountry"  class="modalformselect" name="sendercountry" required >
+                <option value="<%= shipment.sendercountry %>" selected disabled>Country: <%= shipment.sendercountry %></option>
+                <option value="Afganistan">Afghanistan</option>
+                <option value="Albania">Albania</option>
+                <option value="Algeria" >Algeria</option>
+                <option value="American Samoa">American Samoa</option>
+                <option value="Andorra">Andorra</option>
+                <option value="Angola">Angola</option>
+                <option value="Anguilla">Anguilla</option>
+                <option value="Antigua & Barbuda">Antigua & Barbuda</option>
+                <option value="Argentina">Argentina</option>
+                <option value="Armenia">Armenia</option>
+                <option value="Aruba">Aruba</option>
+                <option value="Australia">Australia</option>
+                <option value="Austria">Austria</option>
+                <option value="Azerbaijan">Azerbaijan</option>
+                <option value="Bahamas">Bahamas</option>
+                <option value="Bahrain">Bahrain</option>
+                <option value="Bangladesh">Bangladesh</option>
+                <option value="Barbados">Barbados</option>
+                <option value="Belarus">Belarus</option>
+                <option value="Belgium">Belgium</option>
+                <option value="Belize">Belize</option>
+                <option value="Benin">Benin</option>
+                <option value="Bermuda">Bermuda</option>
+                <option value="Bhutan">Bhutan</option>
+                <option value="Bolivia">Bolivia</option>
+                <option value="Bonaire">Bonaire</option>
+                <option value="Bosnia & Herzegovina">Bosnia & Herzegovina</option>
+                <option value="Botswana">Botswana</option>
+                <option value="Brazil">Brazil</option>
+                <option value="British Indian Ocean Ter">British Indian Ocean Ter</option>
+                <option value="Brunei">Brunei</option>
+                <option value="Bulgaria">Bulgaria</option>
+                <option value="Burkina Faso">Burkina Faso</option>
+                <option value="Burundi">Burundi</option>
+                <option value="Cambodia">Cambodia</option>
+                <option value="Cameroon">Cameroon</option>
+                <option value="Canada">Canada</option>
+                <option value="Canary Islands">Canary Islands</option>
+                <option value="Cape Verde">Cape Verde</option>
+                <option value="Cayman Islands">Cayman Islands</option>
+                <option value="Central African Republic">Central African Republic</option>
+                <option value="Chad">Chad</option>
+                <option value="Channel Islands">Channel Islands</option>
+                <option value="Chile">Chile</option>
+                <option value="China">China</option>
+                <option value="Christmas Island">Christmas Island</option>
+                <option value="Cocos Island">Cocos Island</option>
+                <option value="Colombia">Colombia</option>
+                <option value="Comoros">Comoros</option>
+                <option value="Congo">Congo</option>
+                <option value="Cook Islands">Cook Islands</option>
+                <option value="Costa Rica">Costa Rica</option>
+                <option value="Cote DIvoire">Cote DIvoire</option>
+                <option value="Croatia">Croatia</option>
+                <option value="Cuba">Cuba</option>
+                <option value="Curaco">Curacao</option>
+                <option value="Cyprus">Cyprus</option>
+                <option value="Czech Republic">Czech Republic</option>
+                <option value="Denmark">Denmark</option>
+                <option value="Djibouti">Djibouti</option>
+                <option value="Dominica">Dominica</option>
+                <option value="Dominican Republic">Dominican Republic</option>
+                <option value="East Timor">East Timor</option>
+                <option value="Ecuador">Ecuador</option>
+                <option value="Egypt">Egypt</option>
+                <option value="El Salvador">El Salvador</option>
+                <option value="Equatorial Guinea">Equatorial Guinea</option>
+                <option value="Eritrea">Eritrea</option>
+                <option value="Estonia">Estonia</option>
+                <option value="Ethiopia">Ethiopia</option>
+                <option value="Falkland Islands">Falkland Islands</option>
+                <option value="Faroe Islands">Faroe Islands</option>
+                <option value="Fiji">Fiji</option>
+                <option value="Finland">Finland</option>
+                <option value="France">France</option>
+                <option value="French Guiana">French Guiana</option>
+                <option value="French Polynesia">French Polynesia</option>
+                <option value="French Southern Ter">French Southern Ter</option>
+                <option value="Gabon">Gabon</option>
+                <option value="Gambia">Gambia</option>
+                <option value="Georgia">Georgia</option>
+                <option value="Germany">Germany</option>
+                <option value="Ghana">Ghana</option>
+                <option value="Gibraltar">Gibraltar</option>
+                <option value="Great Britain">Great Britain</option>
+                <option value="Greece">Greece</option>
+                <option value="Greenland">Greenland</option>
+                <option value="Grenada">Grenada</option>
+                <option value="Guadeloupe">Guadeloupe</option>
+                <option value="Guam">Guam</option>
+                <option value="Guatemala">Guatemala</option>
+                <option value="Guinea">Guinea</option>
+                <option value="Guyana">Guyana</option>
+                <option value="Haiti">Haiti</option>
+                <option value="Hawaii">Hawaii</option>
+                <option value="Honduras">Honduras</option>
+                <option value="Hong Kong">Hong Kong</option>
+                <option value="Hungary">Hungary</option>
+                <option value="Iceland">Iceland</option>
+                <option value="Indonesia">Indonesia</option>
+                <option value="India">India</option>
+                <option value="Iran">Iran</option>
+                <option value="Iraq">Iraq</option>
+                <option value="Ireland">Ireland</option>
+                <option value="Isle of Man">Isle of Man</option>
+                <option value="Israel">Israel</option>
+                <option value="Italy">Italy</option>
+                <option value="Jamaica">Jamaica</option>
+                <option value="Japan">Japan</option>
+                <option value="Jordan">Jordan</option>
+                <option value="Kazakhstan">Kazakhstan</option>
+                <option value="Kenya">Kenya</option>
+                <option value="Kiribati">Kiribati</option>
+                <option value="Korea North">Korea North</option>
+                <option value="Korea Sout">Korea South</option>
+                <option value="Kuwait">Kuwait</option>
+                <option value="Kyrgyzstan">Kyrgyzstan</option>
+                <option value="Laos">Laos</option>
+                <option value="Latvia">Latvia</option>
+                <option value="Lebanon">Lebanon</option>
+                <option value="Lesotho">Lesotho</option>
+                <option value="Liberia">Liberia</option>
+                <option value="Libya">Libya</option>
+                <option value="Liechtenstein">Liechtenstein</option>
+                <option value="Lithuania">Lithuania</option>
+                <option value="Luxembourg">Luxembourg</option>
+                <option value="Macau">Macau</option>
+                <option value="Macedonia">Macedonia</option>
+                <option value="Madagascar">Madagascar</option>
+                <option value="Malaysia">Malaysia</option>
+                <option value="Malawi">Malawi</option>
+                <option value="Maldives">Maldives</option>
+                <option value="Mali">Mali</option>
+                <option value="Malta">Malta</option>
+                <option value="Marshall Islands">Marshall Islands</option>
+                <option value="Martinique">Martinique</option>
+                <option value="Mauritania">Mauritania</option>
+                <option value="Mauritius">Mauritius</option>
+                <option value="Mayotte">Mayotte</option>
+                <option value="Mexico">Mexico</option>
+                <option value="Midway Islands">Midway Islands</option>
+                <option value="Moldova">Moldova</option>
+                <option value="Monaco">Monaco</option>
+                <option value="Mongolia">Mongolia</option>
+                <option value="Montserrat">Montserrat</option>
+                <option value="Morocco">Morocco</option>
+                <option value="Mozambique">Mozambique</option>
+                <option value="Myanmar">Myanmar</option>
+                <option value="Nambia">Nambia</option>
+                <option value="Nauru">Nauru</option>
+                <option value="Nepal">Nepal</option>
+                <option value="Netherland Antilles">Netherland Antilles</option>
+                <option value="Netherlands">Netherlands (Holland, Europe)</option>
+                <option value="Nevis">Nevis</option>
+                <option value="New Caledonia">New Caledonia</option>
+                <option value="New Zealand">New Zealand</option>
+                <option value="Nicaragua">Nicaragua</option>
+                <option value="Niger">Niger</option>
+                <option value="Nigeria">Nigeria</option>
+                <option value="Niue">Niue</option>
+                <option value="Norfolk Island">Norfolk Island</option>
+                <option value="Norway">Norway</option>
+                <option value="Oman">Oman</option>
+                <option value="Pakistan">Pakistan</option>
+                <option value="Palau Island">Palau Island</option>
+                <option value="Palestine">Palestine</option>
+                <option value="Panama">Panama</option>
+                <option value="Papua New Guinea">Papua New Guinea</option>
+                <option value="Paraguay">Paraguay</option>
+                <option value="Peru">Peru</option>
+                <option value="Phillipines">Philippines</option>
+                <option value="Pitcairn Island">Pitcairn Island</option>
+                <option value="Poland">Poland</option>
+                <option value="Portugal">Portugal</option>
+                <option value="Puerto Rico">Puerto Rico</option>
+                <option value="Qatar">Qatar</option>
+                <option value="Republic of Montenegro">Republic of Montenegro</option>
+                <option value="Republic of Serbia">Republic of Serbia</option>
+                <option value="Reunion">Reunion</option>
+                <option value="Romania">Romania</option>
+                <option value="Russia">Russia</option>
+                <option value="Rwanda">Rwanda</option>
+                <option value="St Barthelemy">St Barthelemy</option>
+                <option value="St Eustatius">St Eustatius</option>
+                <option value="St Helena">St Helena</option>
+                <option value="St Kitts-Nevis">St Kitts-Nevis</option>
+                <option value="St Lucia">St Lucia</option>
+                <option value="St Maarten">St Maarten</option>
+                <option value="St Pierre & Miquelon">St Pierre & Miquelon</option>
+                <option value="St Vincent & Grenadines">St Vincent & Grenadines</option>
+                <option value="Saipan">Saipan</option>
+                <option value="Samoa">Samoa</option>
+                <option value="Samoa American">Samoa American</option>
+                <option value="San Marino">San Marino</option>
+                <option value="Sao Tome & Principe">Sao Tome & Principe</option>
+                <option value="Saudi Arabia">Saudi Arabia</option>
+                <option value="Senegal">Senegal</option>
+                <option value="Seychelles">Seychelles</option>
+                <option value="Sierra Leone">Sierra Leone</option>
+                <option value="Singapore">Singapore</option>
+                <option value="Slovakia">Slovakia</option>
+                <option value="Slovenia">Slovenia</option>
+                <option value="Solomon Islands">Solomon Islands</option>
+                <option value="Somalia">Somalia</option>
+                <option value="South Africa">South Africa</option>
+                <option value="Spain">Spain</option>
+                <option value="Sri Lanka">Sri Lanka</option>
+                <option value="Sudan">Sudan</option>
+                <option value="Suriname">Suriname</option>
+                <option value="Swaziland">Swaziland</option>
+                <option value="Sweden">Sweden</option>
+                <option value="Switzerland">Switzerland</option>
+                <option value="Syria">Syria</option>
+                <option value="Tahiti">Tahiti</option>
+                <option value="Taiwan">Taiwan</option>
+                <option value="Tajikistan">Tajikistan</option>
+                <option value="Tanzania">Tanzania</option>
+                <option value="Thailand">Thailand</option>
+                <option value="Togo">Togo</option>
+                <option value="Tokelau">Tokelau</option>
+                <option value="Tonga">Tonga</option>
+                <option value="Trinidad & Tobago">Trinidad & Tobago</option>
+                <option value="Tunisia">Tunisia</option>
+                <option value="Turkey">Turkey</option>
+                <option value="Turkmenistan">Turkmenistan</option>
+                <option value="Turks & Caicos Is">Turks & Caicos Is</option>
+                <option value="Tuvalu">Tuvalu</option>
+                <option value="Uganda">Uganda</option>
+                <option value="United Kingdom">United Kingdom</option>
+                <option value="Ukraine">Ukraine</option>
+                <option value="United Arab Erimates">United Arab Emirates</option>
+                <option value="United States of America">United States of America</option>
+                <option value="Uraguay">Uruguay</option>
+                <option value="Uzbekistan">Uzbekistan</option>
+                <option value="Vanuatu">Vanuatu</option>
+                <option value="Vatican City State">Vatican City State</option>
+                <option value="Venezuela">Venezuela</option>
+                <option value="Vietnam">Vietnam</option>
+                <option value="Virgin Islands (Brit)">Virgin Islands (Brit)</option>
+                <option value="Virgin Islands (USA)">Virgin Islands (USA)</option>
+                <option value="Wake Island">Wake Island</option>
+                <option value="Wallis & Futana Is">Wallis & Futana Is</option>
+                <option value="Yemen">Yemen</option>
+                <option value="Zaire">Zaire</option>
+                <option value="Zambia">Zambia</option>
+                <option value="Zimbabwe">Zimbabwe</option>
+            </select>
+      
+              <label class="modalformlabels" for="senderaddress">Address *</label>
+              <input type="text" id="senderaddress" class="modalforminput" placeholder="Address *" value="<%= shipment.senderaddress %>" name="senderaddress" required>
+      
+              <label class="modalformlabels" for="senderzipcode">Zipcode/Postal Code *</label>
+              <input type="number" min="0" id="senderzipcode" class="modalforminput" placeholder="Zipcode/Postal Code *" value="<%= shipment.senderzipcode %>" name="senderzipcode">
+      
+              <label class="modalformlabels" for="sendercity">City *</label>
+              <input type="text" id="sendercity" class="modalforminput" placeholder="City *" value="<%= shipment.sendercity %>" name="sendercity">
+      
+              <label class="modalformlabels" for="senderstate">State *</label>
+              <input type="text" id="senderstate" class="modalforminput" placeholder="State *" value="<%= shipment.senderstate %>" name="senderstate">
+          </div>
+          <button type="submit" id="formbutton">Save Changes</button>
+      </form>
+      
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade editform-modals" id="editReceiver" tabindex="-1" aria-labelledby="editReceiverLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">Edit Receiver Details</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form action="/admin/admin.shipment/<%= shipment.id %>?_method=PUT" method="post" id="modalform">
+          <div id="shippingto" class="mt-3">
+              <label class="modalformlabels" for="receivername">Name *</label>
+              <input type="text" id="receivername" class="modalforminput" placeholder="Name *" value="<%= shipment.receivername %>" name="receivername" required>
+
+              <label class="modalformlabels" for="receiveremail">Email *</label>
+              <input type="email" id="receiveremail" class="modalforminput" placeholder="Email *" value="<%= shipment.receiveremail %>" name="receiveremail" required>
+
+              <label class="modalformlabels" for="receiverphonenumber">Phone *</label>
+              <input type="tel" id="receiverphonenumber" class="modalforminput" placeholder="Phone *" value="<%= shipment.receiverphonenumber %>" name="receiverphonenumber" required>
+
+              <label class="modalformlabels" for="receivercountry">Country *</label>
+              <select id="receivercountry"  class="modalformselect" name="receivercountry" required >
+                <option value="<%= shipment.receivercountry %>" selected disabled>Country: <%= shipment.receivercountry %></option>
+                  <option value="Afganistan">Afghanistan</option>
+                  <option value="Albania">Albania</option>
+                  <option value="Algeria" >Algeria</option>
+                  <option value="American Samoa">American Samoa</option>
+                  <option value="Andorra">Andorra</option>
+                  <option value="Angola">Angola</option>
+                  <option value="Anguilla">Anguilla</option>
+                  <option value="Antigua & Barbuda">Antigua & Barbuda</option>
+                  <option value="Argentina">Argentina</option>
+                  <option value="Armenia">Armenia</option>
+                  <option value="Aruba">Aruba</option>
+                  <option value="Australia">Australia</option>
+                  <option value="Austria">Austria</option>
+                  <option value="Azerbaijan">Azerbaijan</option>
+                  <option value="Bahamas">Bahamas</option>
+                  <option value="Bahrain">Bahrain</option>
+                  <option value="Bangladesh">Bangladesh</option>
+                  <option value="Barbados">Barbados</option>
+                  <option value="Belarus">Belarus</option>
+                  <option value="Belgium">Belgium</option>
+                  <option value="Belize">Belize</option>
+                  <option value="Benin">Benin</option>
+                  <option value="Bermuda">Bermuda</option>
+                  <option value="Bhutan">Bhutan</option>
+                  <option value="Bolivia">Bolivia</option>
+                  <option value="Bonaire">Bonaire</option>
+                  <option value="Bosnia & Herzegovina">Bosnia & Herzegovina</option>
+                  <option value="Botswana">Botswana</option>
+                  <option value="Brazil">Brazil</option>
+                  <option value="British Indian Ocean Ter">British Indian Ocean Ter</option>
+                  <option value="Brunei">Brunei</option>
+                  <option value="Bulgaria">Bulgaria</option>
+                  <option value="Burkina Faso">Burkina Faso</option>
+                  <option value="Burundi">Burundi</option>
+                  <option value="Cambodia">Cambodia</option>
+                  <option value="Cameroon">Cameroon</option>
+                  <option value="Canada">Canada</option>
+                  <option value="Canary Islands">Canary Islands</option>
+                  <option value="Cape Verde">Cape Verde</option>
+                  <option value="Cayman Islands">Cayman Islands</option>
+                  <option value="Central African Republic">Central African Republic</option>
+                  <option value="Chad">Chad</option>
+                  <option value="Channel Islands">Channel Islands</option>
+                  <option value="Chile">Chile</option>
+                  <option value="China">China</option>
+                  <option value="Christmas Island">Christmas Island</option>
+                  <option value="Cocos Island">Cocos Island</option>
+                  <option value="Colombia">Colombia</option>
+                  <option value="Comoros">Comoros</option>
+                  <option value="Congo">Congo</option>
+                  <option value="Cook Islands">Cook Islands</option>
+                  <option value="Costa Rica">Costa Rica</option>
+                  <option value="Cote DIvoire">Cote DIvoire</option>
+                  <option value="Croatia">Croatia</option>
+                  <option value="Cuba">Cuba</option>
+                  <option value="Curaco">Curacao</option>
+                  <option value="Cyprus">Cyprus</option>
+                  <option value="Czech Republic">Czech Republic</option>
+                  <option value="Denmark">Denmark</option>
+                  <option value="Djibouti">Djibouti</option>
+                  <option value="Dominica">Dominica</option>
+                  <option value="Dominican Republic">Dominican Republic</option>
+                  <option value="East Timor">East Timor</option>
+                  <option value="Ecuador">Ecuador</option>
+                  <option value="Egypt">Egypt</option>
+                  <option value="El Salvador">El Salvador</option>
+                  <option value="Equatorial Guinea">Equatorial Guinea</option>
+                  <option value="Eritrea">Eritrea</option>
+                  <option value="Estonia">Estonia</option>
+                  <option value="Ethiopia">Ethiopia</option>
+                  <option value="Falkland Islands">Falkland Islands</option>
+                  <option value="Faroe Islands">Faroe Islands</option>
+                  <option value="Fiji">Fiji</option>
+                  <option value="Finland">Finland</option>
+                  <option value="France">France</option>
+                  <option value="French Guiana">French Guiana</option>
+                  <option value="French Polynesia">French Polynesia</option>
+                  <option value="French Southern Ter">French Southern Ter</option>
+                  <option value="Gabon">Gabon</option>
+                  <option value="Gambia">Gambia</option>
+                  <option value="Georgia">Georgia</option>
+                  <option value="Germany">Germany</option>
+                  <option value="Ghana">Ghana</option>
+                  <option value="Gibraltar">Gibraltar</option>
+                  <option value="Great Britain">Great Britain</option>
+                  <option value="Greece">Greece</option>
+                  <option value="Greenland">Greenland</option>
+                  <option value="Grenada">Grenada</option>
+                  <option value="Guadeloupe">Guadeloupe</option>
+                  <option value="Guam">Guam</option>
+                  <option value="Guatemala">Guatemala</option>
+                  <option value="Guinea">Guinea</option>
+                  <option value="Guyana">Guyana</option>
+                  <option value="Haiti">Haiti</option>
+                  <option value="Hawaii">Hawaii</option>
+                  <option value="Honduras">Honduras</option>
+                  <option value="Hong Kong">Hong Kong</option>
+                  <option value="Hungary">Hungary</option>
+                  <option value="Iceland">Iceland</option>
+                  <option value="Indonesia">Indonesia</option>
+                  <option value="India">India</option>
+                  <option value="Iran">Iran</option>
+                  <option value="Iraq">Iraq</option>
+                  <option value="Ireland">Ireland</option>
+                  <option value="Isle of Man">Isle of Man</option>
+                  <option value="Israel">Israel</option>
+                  <option value="Italy">Italy</option>
+                  <option value="Jamaica">Jamaica</option>
+                  <option value="Japan">Japan</option>
+                  <option value="Jordan">Jordan</option>
+                  <option value="Kazakhstan">Kazakhstan</option>
+                  <option value="Kenya">Kenya</option>
+                  <option value="Kiribati">Kiribati</option>
+                  <option value="Korea North">Korea North</option>
+                  <option value="Korea Sout">Korea South</option>
+                  <option value="Kuwait">Kuwait</option>
+                  <option value="Kyrgyzstan">Kyrgyzstan</option>
+                  <option value="Laos">Laos</option>
+                  <option value="Latvia">Latvia</option>
+                  <option value="Lebanon">Lebanon</option>
+                  <option value="Lesotho">Lesotho</option>
+                  <option value="Liberia">Liberia</option>
+                  <option value="Libya">Libya</option>
+                  <option value="Liechtenstein">Liechtenstein</option>
+                  <option value="Lithuania">Lithuania</option>
+                  <option value="Luxembourg">Luxembourg</option>
+                  <option value="Macau">Macau</option>
+                  <option value="Macedonia">Macedonia</option>
+                  <option value="Madagascar">Madagascar</option>
+                  <option value="Malaysia">Malaysia</option>
+                  <option value="Malawi">Malawi</option>
+                  <option value="Maldives">Maldives</option>
+                  <option value="Mali">Mali</option>
+                  <option value="Malta">Malta</option>
+                  <option value="Marshall Islands">Marshall Islands</option>
+                  <option value="Martinique">Martinique</option>
+                  <option value="Mauritania">Mauritania</option>
+                  <option value="Mauritius">Mauritius</option>
+                  <option value="Mayotte">Mayotte</option>
+                  <option value="Mexico">Mexico</option>
+                  <option value="Midway Islands">Midway Islands</option>
+                  <option value="Moldova">Moldova</option>
+                  <option value="Monaco">Monaco</option>
+                  <option value="Mongolia">Mongolia</option>
+                  <option value="Montserrat">Montserrat</option>
+                  <option value="Morocco">Morocco</option>
+                  <option value="Mozambique">Mozambique</option>
+                  <option value="Myanmar">Myanmar</option>
+                  <option value="Nambia">Nambia</option>
+                  <option value="Nauru">Nauru</option>
+                  <option value="Nepal">Nepal</option>
+                  <option value="Netherland Antilles">Netherland Antilles</option>
+                  <option value="Netherlands">Netherlands (Holland, Europe)</option>
+                  <option value="Nevis">Nevis</option>
+                  <option value="New Caledonia">New Caledonia</option>
+                  <option value="New Zealand">New Zealand</option>
+                  <option value="Nicaragua">Nicaragua</option>
+                  <option value="Niger">Niger</option>
+                  <option value="Nigeria">Nigeria</option>
+                  <option value="Niue">Niue</option>
+                  <option value="Norfolk Island">Norfolk Island</option>
+                  <option value="Norway">Norway</option>
+                  <option value="Oman">Oman</option>
+                  <option value="Pakistan">Pakistan</option>
+                  <option value="Palau Island">Palau Island</option>
+                  <option value="Palestine">Palestine</option>
+                  <option value="Panama">Panama</option>
+                  <option value="Papua New Guinea">Papua New Guinea</option>
+                  <option value="Paraguay">Paraguay</option>
+                  <option value="Peru">Peru</option>
+                  <option value="Phillipines">Philippines</option>
+                  <option value="Pitcairn Island">Pitcairn Island</option>
+                  <option value="Poland">Poland</option>
+                  <option value="Portugal">Portugal</option>
+                  <option value="Puerto Rico">Puerto Rico</option>
+                  <option value="Qatar">Qatar</option>
+                  <option value="Republic of Montenegro">Republic of Montenegro</option>
+                  <option value="Republic of Serbia">Republic of Serbia</option>
+                  <option value="Reunion">Reunion</option>
+                  <option value="Romania">Romania</option>
+                  <option value="Russia">Russia</option>
+                  <option value="Rwanda">Rwanda</option>
+                  <option value="St Barthelemy">St Barthelemy</option>
+                  <option value="St Eustatius">St Eustatius</option>
+                  <option value="St Helena">St Helena</option>
+                  <option value="St Kitts-Nevis">St Kitts-Nevis</option>
+                  <option value="St Lucia">St Lucia</option>
+                  <option value="St Maarten">St Maarten</option>
+                  <option value="St Pierre & Miquelon">St Pierre & Miquelon</option>
+                  <option value="St Vincent & Grenadines">St Vincent & Grenadines</option>
+                  <option value="Saipan">Saipan</option>
+                  <option value="Samoa">Samoa</option>
+                  <option value="Samoa American">Samoa American</option>
+                  <option value="San Marino">San Marino</option>
+                  <option value="Sao Tome & Principe">Sao Tome & Principe</option>
+                  <option value="Saudi Arabia">Saudi Arabia</option>
+                  <option value="Senegal">Senegal</option>
+                  <option value="Seychelles">Seychelles</option>
+                  <option value="Sierra Leone">Sierra Leone</option>
+                  <option value="Singapore">Singapore</option>
+                  <option value="Slovakia">Slovakia</option>
+                  <option value="Slovenia">Slovenia</option>
+                  <option value="Solomon Islands">Solomon Islands</option>
+                  <option value="Somalia">Somalia</option>
+                  <option value="South Africa">South Africa</option>
+                  <option value="Spain">Spain</option>
+                  <option value="Sri Lanka">Sri Lanka</option>
+                  <option value="Sudan">Sudan</option>
+                  <option value="Suriname">Suriname</option>
+                  <option value="Swaziland">Swaziland</option>
+                  <option value="Sweden">Sweden</option>
+                  <option value="Switzerland">Switzerland</option>
+                  <option value="Syria">Syria</option>
+                  <option value="Tahiti">Tahiti</option>
+                  <option value="Taiwan">Taiwan</option>
+                  <option value="Tajikistan">Tajikistan</option>
+                  <option value="Tanzania">Tanzania</option>
+                  <option value="Thailand">Thailand</option>
+                  <option value="Togo">Togo</option>
+                  <option value="Tokelau">Tokelau</option>
+                  <option value="Tonga">Tonga</option>
+                  <option value="Trinidad & Tobago">Trinidad & Tobago</option>
+                  <option value="Tunisia">Tunisia</option>
+                  <option value="Turkey">Turkey</option>
+                  <option value="Turkmenistan">Turkmenistan</option>
+                  <option value="Turks & Caicos Is">Turks & Caicos Is</option>
+                  <option value="Tuvalu">Tuvalu</option>
+                  <option value="Uganda">Uganda</option>
+                  <option value="United Kingdom">United Kingdom</option>
+                  <option value="Ukraine">Ukraine</option>
+                  <option value="United Arab Erimates">United Arab Emirates</option>
+                  <option value="United States of America">United States of America</option>
+                  <option value="Uraguay">Uruguay</option>
+                  <option value="Uzbekistan">Uzbekistan</option>
+                  <option value="Vanuatu">Vanuatu</option>
+                  <option value="Vatican City State">Vatican City State</option>
+                  <option value="Venezuela">Venezuela</option>
+                  <option value="Vietnam">Vietnam</option>
+                  <option value="Virgin Islands (Brit)">Virgin Islands (Brit)</option>
+                  <option value="Virgin Islands (USA)">Virgin Islands (USA)</option>
+                  <option value="Wake Island">Wake Island</option>
+                  <option value="Wallis & Futana Is">Wallis & Futana Is</option>
+                  <option value="Yemen">Yemen</option>
+                  <option value="Zaire">Zaire</option>
+                  <option value="Zambia">Zambia</option>
+                  <option value="Zimbabwe">Zimbabwe</option>
+              </select>
+
+              <label class="modalformlabels" for="receiveraddress">Address *</label>
+              <input type="text" id="receiveraddress" class="modalforminput" placeholder="Address *" value="<%= shipment.receiveraddress %>" name="receiveraddress" required>
+
+              <label class="modalformlabels" for="receiverzipcode">Zipcode/Postal Code *</label>
+              <input type="number" min="0" id="receiverzipcode" class="modalforminput" placeholder="Zipcode/Postal Code *" value="<%= shipment.receiverzipcode %>" name="receiverzipcode">
+
+              <label class="modalformlabels" for="receivercity">City *</label>
+              <input type="text" id="receivercity" class="modalforminput" placeholder="City *" value="<%= shipment.receivercity %>" name="receivercity">
+
+              <label class="modalformlabels" for="receiverstate">State *</label>
+              <input type="text" id="receiverstate" class="modalforminput" placeholder="State *" value="<%= shipment.receiverstate %>" name="receiverstate">
+          </div>
+          <button type="submit" id="formbutton">Save Changes</button>
+      </form>
+      
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade editform-modals" id="editPickup" tabindex="-1" aria-labelledby="editPickupLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">Edit Pickup Details</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form action="/admin/admin.shipment/<%= shipment.id %>?_method=PUT" method="post" id="modalform">
+          <div id="shippinginfo">
+              <h6>HOW WOULD YOU LIKE TO SHIP?</h6>
+      
+              <label class="modalformlabels" for="pickuptype">Pickup Type *</label>
+              <select name="pickuptype" id="pickuptype" class="modalformselect" required>
+                  <option value="" disabled>How do we get the Shipment? *</option>
+                  <option value="<%= shipment.pickuptype %>" selected>Selected: <%= shipment.pickuptype %></option>
+                  <option value="Drop-Off">Drop-Off</option>
+                  <option value="Pickup">Pickup</option>
+              </select>
+      
+              <div id="pickupaddress">
+                  <span>
+                      <h6>PICK UP ADDRESS</h6>
+                      <p>Note: Only fill this form if you are requesting a pickup.</p>
+                  </span>
+      
+                  <label class="modalformlabels" for="pickupname">Name *</label>
+                  <input type="text" id="pickupname" class="modalforminput" placeholder="Name *" value="<%= shipment.pickupname %>" name="pickupname">
+      
+                  <label class="modalformlabels" for="pickupemail">Email *</label>
+                  <input type="email" id="pickupemail" class="modalforminput" placeholder="Email *" value="<%= shipment.pickupemail %>" name="pickupemail">
+      
+                  <label class="modalformlabels" for="pickupphonenumber">Phone *</label>
+                  <input type="tel" id="pickupphonenumber" class="modalforminput" placeholder="Phone *" value="<%= shipment.pickupphonenumber %>" name="pickupphonenumber">
+      
+                  <label class="modalformlabels" for="pickupcountry">Country</label>
+                  <select id="pickupcountry"  class="modalformselect" name="pickupcountry"  >
+                    <option value="<%= shipment.pickupcountry %>" selected disabled>Country: <%= shipment.pickupcountry %></option>
+                      <option value="Afganistan">Afghanistan</option>
+                      <option value="Albania">Albania</option>
+                      <option value="Algeria" >Algeria</option>
+                      <option value="American Samoa">American Samoa</option>
+                      <option value="Andorra">Andorra</option>
+                      <option value="Angola">Angola</option>
+                      <option value="Anguilla">Anguilla</option>
+                      <option value="Antigua & Barbuda">Antigua & Barbuda</option>
+                      <option value="Argentina">Argentina</option>
+                      <option value="Armenia">Armenia</option>
+                      <option value="Aruba">Aruba</option>
+                      <option value="Australia">Australia</option>
+                      <option value="Austria">Austria</option>
+                      <option value="Azerbaijan">Azerbaijan</option>
+                      <option value="Bahamas">Bahamas</option>
+                      <option value="Bahrain">Bahrain</option>
+                      <option value="Bangladesh">Bangladesh</option>
+                      <option value="Barbados">Barbados</option>
+                      <option value="Belarus">Belarus</option>
+                      <option value="Belgium">Belgium</option>
+                      <option value="Belize">Belize</option>
+                      <option value="Benin">Benin</option>
+                      <option value="Bermuda">Bermuda</option>
+                      <option value="Bhutan">Bhutan</option>
+                      <option value="Bolivia">Bolivia</option>
+                      <option value="Bonaire">Bonaire</option>
+                      <option value="Bosnia & Herzegovina">Bosnia & Herzegovina</option>
+                      <option value="Botswana">Botswana</option>
+                      <option value="Brazil">Brazil</option>
+                      <option value="British Indian Ocean Ter">British Indian Ocean Ter</option>
+                      <option value="Brunei">Brunei</option>
+                      <option value="Bulgaria">Bulgaria</option>
+                      <option value="Burkina Faso">Burkina Faso</option>
+                      <option value="Burundi">Burundi</option>
+                      <option value="Cambodia">Cambodia</option>
+                      <option value="Cameroon">Cameroon</option>
+                      <option value="Canada">Canada</option>
+                      <option value="Canary Islands">Canary Islands</option>
+                      <option value="Cape Verde">Cape Verde</option>
+                      <option value="Cayman Islands">Cayman Islands</option>
+                      <option value="Central African Republic">Central African Republic</option>
+                      <option value="Chad">Chad</option>
+                      <option value="Channel Islands">Channel Islands</option>
+                      <option value="Chile">Chile</option>
+                      <option value="China">China</option>
+                      <option value="Christmas Island">Christmas Island</option>
+                      <option value="Cocos Island">Cocos Island</option>
+                      <option value="Colombia">Colombia</option>
+                      <option value="Comoros">Comoros</option>
+                      <option value="Congo">Congo</option>
+                      <option value="Cook Islands">Cook Islands</option>
+                      <option value="Costa Rica">Costa Rica</option>
+                      <option value="Cote DIvoire">Cote DIvoire</option>
+                      <option value="Croatia">Croatia</option>
+                      <option value="Cuba">Cuba</option>
+                      <option value="Curaco">Curacao</option>
+                      <option value="Cyprus">Cyprus</option>
+                      <option value="Czech Republic">Czech Republic</option>
+                      <option value="Denmark">Denmark</option>
+                      <option value="Djibouti">Djibouti</option>
+                      <option value="Dominica">Dominica</option>
+                      <option value="Dominican Republic">Dominican Republic</option>
+                      <option value="East Timor">East Timor</option>
+                      <option value="Ecuador">Ecuador</option>
+                      <option value="Egypt">Egypt</option>
+                      <option value="El Salvador">El Salvador</option>
+                      <option value="Equatorial Guinea">Equatorial Guinea</option>
+                      <option value="Eritrea">Eritrea</option>
+                      <option value="Estonia">Estonia</option>
+                      <option value="Ethiopia">Ethiopia</option>
+                      <option value="Falkland Islands">Falkland Islands</option>
+                      <option value="Faroe Islands">Faroe Islands</option>
+                      <option value="Fiji">Fiji</option>
+                      <option value="Finland">Finland</option>
+                      <option value="France">France</option>
+                      <option value="French Guiana">French Guiana</option>
+                      <option value="French Polynesia">French Polynesia</option>
+                      <option value="French Southern Ter">French Southern Ter</option>
+                      <option value="Gabon">Gabon</option>
+                      <option value="Gambia">Gambia</option>
+                      <option value="Georgia">Georgia</option>
+                      <option value="Germany">Germany</option>
+                      <option value="Ghana">Ghana</option>
+                      <option value="Gibraltar">Gibraltar</option>
+                      <option value="Great Britain">Great Britain</option>
+                      <option value="Greece">Greece</option>
+                      <option value="Greenland">Greenland</option>
+                      <option value="Grenada">Grenada</option>
+                      <option value="Guadeloupe">Guadeloupe</option>
+                      <option value="Guam">Guam</option>
+                      <option value="Guatemala">Guatemala</option>
+                      <option value="Guinea">Guinea</option>
+                      <option value="Guyana">Guyana</option>
+                      <option value="Haiti">Haiti</option>
+                      <option value="Hawaii">Hawaii</option>
+                      <option value="Honduras">Honduras</option>
+                      <option value="Hong Kong">Hong Kong</option>
+                      <option value="Hungary">Hungary</option>
+                      <option value="Iceland">Iceland</option>
+                      <option value="Indonesia">Indonesia</option>
+                      <option value="India">India</option>
+                      <option value="Iran">Iran</option>
+                      <option value="Iraq">Iraq</option>
+                      <option value="Ireland">Ireland</option>
+                      <option value="Isle of Man">Isle of Man</option>
+                      <option value="Israel">Israel</option>
+                      <option value="Italy">Italy</option>
+                      <option value="Jamaica">Jamaica</option>
+                      <option value="Japan">Japan</option>
+                      <option value="Jordan">Jordan</option>
+                      <option value="Kazakhstan">Kazakhstan</option>
+                      <option value="Kenya">Kenya</option>
+                      <option value="Kiribati">Kiribati</option>
+                      <option value="Korea North">Korea North</option>
+                      <option value="Korea Sout">Korea South</option>
+                      <option value="Kuwait">Kuwait</option>
+                      <option value="Kyrgyzstan">Kyrgyzstan</option>
+                      <option value="Laos">Laos</option>
+                      <option value="Latvia">Latvia</option>
+                      <option value="Lebanon">Lebanon</option>
+                      <option value="Lesotho">Lesotho</option>
+                      <option value="Liberia">Liberia</option>
+                      <option value="Libya">Libya</option>
+                      <option value="Liechtenstein">Liechtenstein</option>
+                      <option value="Lithuania">Lithuania</option>
+                      <option value="Luxembourg">Luxembourg</option>
+                      <option value="Macau">Macau</option>
+                      <option value="Macedonia">Macedonia</option>
+                      <option value="Madagascar">Madagascar</option>
+                      <option value="Malaysia">Malaysia</option>
+                      <option value="Malawi">Malawi</option>
+                      <option value="Maldives">Maldives</option>
+                      <option value="Mali">Mali</option>
+                      <option value="Malta">Malta</option>
+                      <option value="Marshall Islands">Marshall Islands</option>
+                      <option value="Martinique">Martinique</option>
+                      <option value="Mauritania">Mauritania</option>
+                      <option value="Mauritius">Mauritius</option>
+                      <option value="Mayotte">Mayotte</option>
+                      <option value="Mexico">Mexico</option>
+                      <option value="Midway Islands">Midway Islands</option>
+                      <option value="Moldova">Moldova</option>
+                      <option value="Monaco">Monaco</option>
+                      <option value="Mongolia">Mongolia</option>
+                      <option value="Montserrat">Montserrat</option>
+                      <option value="Morocco">Morocco</option>
+                      <option value="Mozambique">Mozambique</option>
+                      <option value="Myanmar">Myanmar</option>
+                      <option value="Nambia">Nambia</option>
+                      <option value="Nauru">Nauru</option>
+                      <option value="Nepal">Nepal</option>
+                      <option value="Netherland Antilles">Netherland Antilles</option>
+                      <option value="Netherlands">Netherlands (Holland, Europe)</option>
+                      <option value="Nevis">Nevis</option>
+                      <option value="New Caledonia">New Caledonia</option>
+                      <option value="New Zealand">New Zealand</option>
+                      <option value="Nicaragua">Nicaragua</option>
+                      <option value="Niger">Niger</option>
+                      <option value="Nigeria">Nigeria</option>
+                      <option value="Niue">Niue</option>
+                      <option value="Norfolk Island">Norfolk Island</option>
+                      <option value="Norway">Norway</option>
+                      <option value="Oman">Oman</option>
+                      <option value="Pakistan">Pakistan</option>
+                      <option value="Palau Island">Palau Island</option>
+                      <option value="Palestine">Palestine</option>
+                      <option value="Panama">Panama</option>
+                      <option value="Papua New Guinea">Papua New Guinea</option>
+                      <option value="Paraguay">Paraguay</option>
+                      <option value="Peru">Peru</option>
+                      <option value="Phillipines">Philippines</option>
+                      <option value="Pitcairn Island">Pitcairn Island</option>
+                      <option value="Poland">Poland</option>
+                      <option value="Portugal">Portugal</option>
+                      <option value="Puerto Rico">Puerto Rico</option>
+                      <option value="Qatar">Qatar</option>
+                      <option value="Republic of Montenegro">Republic of Montenegro</option>
+                      <option value="Republic of Serbia">Republic of Serbia</option>
+                      <option value="Reunion">Reunion</option>
+                      <option value="Romania">Romania</option>
+                      <option value="Russia">Russia</option>
+                      <option value="Rwanda">Rwanda</option>
+                      <option value="St Barthelemy">St Barthelemy</option>
+                      <option value="St Eustatius">St Eustatius</option>
+                      <option value="St Helena">St Helena</option>
+                      <option value="St Kitts-Nevis">St Kitts-Nevis</option>
+                      <option value="St Lucia">St Lucia</option>
+                      <option value="St Maarten">St Maarten</option>
+                      <option value="St Pierre & Miquelon">St Pierre & Miquelon</option>
+                      <option value="St Vincent & Grenadines">St Vincent & Grenadines</option>
+                      <option value="Saipan">Saipan</option>
+                      <option value="Samoa">Samoa</option>
+                      <option value="Samoa American">Samoa American</option>
+                      <option value="San Marino">San Marino</option>
+                      <option value="Sao Tome & Principe">Sao Tome & Principe</option>
+                      <option value="Saudi Arabia">Saudi Arabia</option>
+                      <option value="Senegal">Senegal</option>
+                      <option value="Seychelles">Seychelles</option>
+                      <option value="Sierra Leone">Sierra Leone</option>
+                      <option value="Singapore">Singapore</option>
+                      <option value="Slovakia">Slovakia</option>
+                      <option value="Slovenia">Slovenia</option>
+                      <option value="Solomon Islands">Solomon Islands</option>
+                      <option value="Somalia">Somalia</option>
+                      <option value="South Africa">South Africa</option>
+                      <option value="Spain">Spain</option>
+                      <option value="Sri Lanka">Sri Lanka</option>
+                      <option value="Sudan">Sudan</option>
+                      <option value="Suriname">Suriname</option>
+                      <option value="Swaziland">Swaziland</option>
+                      <option value="Sweden">Sweden</option>
+                      <option value="Switzerland">Switzerland</option>
+                      <option value="Syria">Syria</option>
+                      <option value="Tahiti">Tahiti</option>
+                      <option value="Taiwan">Taiwan</option>
+                      <option value="Tajikistan">Tajikistan</option>
+                      <option value="Tanzania">Tanzania</option>
+                      <option value="Thailand">Thailand</option>
+                      <option value="Togo">Togo</option>
+                      <option value="Tokelau">Tokelau</option>
+                      <option value="Tonga">Tonga</option>
+                      <option value="Trinidad & Tobago">Trinidad & Tobago</option>
+                      <option value="Tunisia">Tunisia</option>
+                      <option value="Turkey">Turkey</option>
+                      <option value="Turkmenistan">Turkmenistan</option>
+                      <option value="Turks & Caicos Is">Turks & Caicos Is</option>
+                      <option value="Tuvalu">Tuvalu</option>
+                      <option value="Uganda">Uganda</option>
+                      <option value="United Kingdom">United Kingdom</option>
+                      <option value="Ukraine">Ukraine</option>
+                      <option value="United Arab Erimates">United Arab Emirates</option>
+                      <option value="United States of America">United States of America</option>
+                      <option value="Uraguay">Uruguay</option>
+                      <option value="Uzbekistan">Uzbekistan</option>
+                      <option value="Vanuatu">Vanuatu</option>
+                      <option value="Vatican City State">Vatican City State</option>
+                      <option value="Venezuela">Venezuela</option>
+                      <option value="Vietnam">Vietnam</option>
+                      <option value="Virgin Islands (Brit)">Virgin Islands (Brit)</option>
+                      <option value="Virgin Islands (USA)">Virgin Islands (USA)</option>
+                      <option value="Wake Island">Wake Island</option>
+                      <option value="Wallis & Futana Is">Wallis & Futana Is</option>
+                      <option value="Yemen">Yemen</option>
+                      <option value="Zaire">Zaire</option>
+                      <option value="Zambia">Zambia</option>
+                      <option value="Zimbabwe">Zimbabwe</option>
+                  </select>
+      
+                  <label class="modalformlabels" for="pickupaddressinput">Address *</label>
+                  <input type="text" id="pickupaddressinput" class="modalforminput" placeholder="Address *" value="<%= shipment.pickupaddress %>" name="pickupaddress">
+      
+                  <label class="modalformlabels" for="pickupzipcode">Zipcode/Postal Code *</label>
+                  <input type="number" min="0" id="pickupzipcode" class="modalforminput" placeholder="Zipcode/Postal Code *" value="<%= shipment.pickupzipcode %>" name="pickupzipcode">
+      
+                  <label class="modalformlabels" for="pickupcity">City *</label>
+                  <input type="text" id="pickupcity" class="modalforminput" placeholder="City *" value="<%= shipment.pickupcity %>" name="pickupcity">
+      
+                  <label class="modalformlabels" for="pickupstate">State *</label>
+                  <input type="text" id="pickupstate" class="modalforminput" placeholder="State *" value="<%= shipment.pickupstate %>" name="pickupstate">
+              </div>
+          </div>
+          <button type="submit" id="formbutton">Save Changes</button>
+      </form>
+      
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade editform-modals" id="editPackage" tabindex="-1" aria-labelledby="editPackageLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">Edit Package Details</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form action="/admin/admin.shipment/<%= shipment.id %>?_method=PUT" method="post" id="modalform">
+          <div id="packageinfo" class="mt-3">
+            <h6>PACKAGE INFORMATION</h6>
+            <label class="modalformlabels" for="shippingtype">Shipping Type *</label>
+            <select name="shippingtype" id="shippingtype" class="modalformselect" required>
+                <option value="" disabled>How should we ship your package? *</option>
+                <option value="<%= shipment.shippingtype %>" selected>Selected: <%= shipment.shippingtype %></option>
+                <option value="Air (Express Shipping)">Air (Express Shipping)</option>
+                <option value="Sea">Sea</option>
+                <option value="Land">Land</option>
+            </select>
+    
+            <label class="modalformlabels" for="packagetype">Packaging Type *</label>
+            <select name="packagetype" id="packagetype" class="modalformselect">
+                <option value="<%= shipment.packagetype %>" selected disabled>Packaging Type: <%= shipment.packagetype %></option>
+                <option value="Letter">Letter</option>
+                <option value="My Packaging">My Packaging</option>
+                <option value="Express Box - Small">Express Box - Small</option>
+                <option value="25kg Box">25kg Box</option>
+                <option value="Tube">Tube</option>
+                <option value="10kg Box">10kg Box</option>
+                <option value="Pak">Pak</option>
+                <option value="Express Box - Medium">Express Box - Medium</option>
+                <option value="Express Box - Large">Express Box - Large</option>
+            </select>
+    
+            <label class="modalformlabels" for="packageweight">Weight*</label>
+            <input type="text" id="packageweight" class="modalforminput" placeholder="Weight (i.e 20kg or 20lbs) *" value="<%= shipment.packageweight %>" name="packageweight">
+    
+            <label class="modalformlabels" for="packagelength">Length*</label>
+            <input type="text" id="packagelength" class="modalforminput" placeholder="Length (i.e 10cm or 10inches) *" value="<%= shipment.packagelength %>" name="packagelength">
+    
+            <label class="modalformlabels" for="packagewidth">Width*</label>
+            <input type="text" id="packagewidth" class="modalforminput" placeholder="Width (i.e 10cm or 10inches) *" value="<%= shipment.packagewidth %>" name="packagewidth">
+    
+            <label class="modalformlabels" for="packageheight">Height*</label>
+            <input type="text" id="packageheight" class="modalforminput" placeholder="Height (i.e 10cm or 10inches) *" value="<%= shipment.packageheight %>" name="packageheight">
+
+            <label class="modalformlabels" for="packagedescription">Package Description*</label>
+            <textarea name="packagedescription" class="modalforminput" id="packagedescription"><%- shipment.packagedescription?.replace(/\n/g,'<br>') %></textarea>
+          </div>
+          <button type="submit" id="formbutton">Save Changes</button>
+      </form>
+      
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade editform-modals" id="editCharges" tabindex="-1" aria-labelledby="editChargesLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">Edit Charges Details</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form action="/admin/admin.shipment/<%= shipment.id %>?_method=PUT" method="post" id="modalform">
+          <div id="" class="mt-3">
+            <label class="modalformlabels" for="shippingfeestatus">Shipping Fee Status *</label>
+            <select name="shippingfeestatus" id="shippingfeestatus" class="modalformselect" required>
+                <option value="Paid" <%= shipment.shippingfeestatus === 'Paid' ? 'selected' : '' %>>
+                    Paid
+                </option>
+                <option value="Not Paid" <%= shipment.shippingfeestatus === 'Not Paid' ? 'selected' : '' %>>
+                    Not Paid
+                </option>
+            </select>
+
+            <label class="modalformlabels" for="packageinsurancestatus">Package Insurance Status *</label>
+            <select name="packageinsurancestatus" id="packageinsurancestatus" class="modalformselect" required>
+                <option value="Insured" <%= shipment.packageinsurancestatus === 'Insured' ? 'selected' : '' %>>
+                    Insured
+                </option>
+                <option value="Not Insured" <%= shipment.packageinsurancestatus === 'Not Insured' ? 'selected' : '' %>>
+                    Not Insured
+                </option>
+            </select>
+
+            <label class="modalformlabels" for="packageinsurancefeestatus">Package Insurance Fee Status *</label>
+            <select name="packageinsurancefeestatus" id="packageinsurancefeestatus" class="modalformselect" required>
+                <option value="Paid" <%= shipment.packageinsurancefeestatus === 'Paid' ? 'selected' : '' %>>
+                    Paid
+                </option>
+                <option value="Not Paid" <%= shipment.packageinsurancefeestatus === 'Not Paid' ? 'selected' : '' %>>
+                    Not Paid
+                </option>
+            </select>
+
+            <label class="modalformlabels" for="chfstatus">Custom Handling Fee Status *</label>
+            <select name="chfstatus" id="chfstatus" class="modalformselect" required>
+                <option value="Paid" <%= shipment.chfstatus === 'Paid' ? 'selected' : '' %>>
+                    Paid
+                </option>
+                <option value="Not Paid" <%= shipment.chfstatus === 'Not Paid' ? 'selected' : '' %>>
+                    Not Paid
+                </option>
+            </select>          
+          </div>
+          <button type="submit" id="formbutton">Save Changes</button>
+      </form>
+      
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade editform-modals" id="editOverview" tabindex="-1" aria-labelledby="editOverviewLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">Edit Package Overview Details</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form action="/admin/admin.shipment/<%= shipment.id %>?_method=PUT" method="post" id="modalform">
+          <div id="" class="mt-3">
+            <label for="shippingstatus">Shipment Status</label>
+            <select name="shippingstatus" id="shippingstatus" class="modalformselect" required>
+              <option value="<%= shipment.shippingstatus %>" selected disabled>Current: <%= shipment.shippingstatus %></option>
+              <option value="Pending">Pending</option>
+              <option value="In Transit">In Transit</option>
+              <option value="Delivered">Delivered</option>
+              <option value="Cancelled">Cancelled</option>
+              <option value="On Hold">On Hold</option>
+            </select>
+          
+            <label for="currentlocation">Current Location</label>
+            <input type="text" id="currentlocation" class="modalforminput w-100" value="<%= shipment.currentlocation %>"  name="currentlocation" required>
+          
+            <label for="date">Shipment Date</label>
+            <input type="datetime-local" id="date" class="modalforminput w-100" value="<%= shipment.date ? new Date(shipment.date).toISOString().slice(0,16) : '' %>"  name="date" required>
+
+            <label for="estimateddelivery">Delivery Date</label>
+            <input type="datetime-local" id="estimateddelivery" class="modalforminput w-100" value="<%= shipment.estimateddelivery ? new Date(shipment.estimateddelivery).toISOString().slice(0,16) : '' %>"  name="estimateddelivery" required>
+
+            <label for="shippingstat">Shipment Progress (0/100)%</label>
+            <input type="number" id="shippingstat" min="0" max="100" class="modalforminput w-100" placeholder="Enter a value between 0 - 100" value="<%= shipment.shippingstat %>"  name="shippingstat" required>
+          
+          </div>
+          <button type="submit" id="formbutton">Save Changes</button>
+      </form>
+      
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="updatesModal" tabindex="-1" aria-labelledby="updatesModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">Add Updates</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="update-notebox">
+          <small>
+            Note: When you add a new shipment update, the shipment’s status and current location will automatically update to match the details of that update. You can modify the shipment’s status or location manually at any time by clicking the “Edit Shipment” button.
+          </small>
+        </div>
+        <form action="/admin/admin.shipment/<%= shipment.id %>/update?_method=PUT" method="post" id="editform">
+          <div>
+            <label for="status">Shipment Status</label>
+            <select name="status" id="status" class="modalformselect" required>
+              <option value="" selected disabled>Select Status</option>
+              <option value="Pending">Pending</option>
+              <option value="In Transit">In Transit</option>
+              <option value="Delivered">Delivered</option>
+              <option value="Cancelled">Cancelled</option>
+              <option value="On Hold">On Hold</option>
+            </select>
+          </div>
+          <div>
+            <label for="updateDate">Date of Update</label>
+            <input type="datetime-local" id="updateDate" class="modalforminput" value="" placeholder="Enter Date"  name="updateDate" required>
+          </div>
+          <div>
+            <label for="c-location">Current Location</label>
+            <input type="text" id="c-location" class="modalforminput" placeholder="Current Location"  name="currentLocation" required>
+          </div>
+          <div>
+            <label for="message">Note</label>
+            <textarea name="message" id="message" class="modalforminput" rows="4" placeholder="Enter a note"></textarea>
+          </div>
+
+          <button type="submit">Add Update</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">Delete Shipment</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <p>Are you sure you want to delete this shipment?</p>
+        <div class="d-flex gap-2">
+          <form action="/admin/admin.shipment/<%= shipment.id %>?_method=DELETE" class="w-100" method="post" id="">
+            <button type="submit" class="btn btn-danger w-100">Proceed</button>
+          </form>
+          <button class="btn btn-secondary w-100" data-bs-dismiss="modal">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+</div>
+    
+<!-- Image display -->
+<script>
+  function openImageModal(){
+    const src = document.getElementById('mainShipmentImage')?.src;
+    if(!src) return;
+    document.getElementById('expandedImage').src = src;
+    new bootstrap.Modal(document.getElementById('imagePreviewModal')).show();
+  }
+</script>
+
+<script>
+  function previewImages(input){
+    const preview = document.getElementById('imagePreview');
+    preview.innerHTML = '';
+
+    Array.from(input.files).forEach(file=>{
+      const reader = new FileReader();
+      reader.onload = e=>{
+        const img = document.createElement('img');
+        img.src = e.target.result;
+        preview.appendChild(img);
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+</script>
+
+
+   <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+  <!-- ✅ Use correct AntPath plugin from jsDelivr -->
+  <script src="https://cdn.jsdelivr.net/npm/leaflet-ant-path@1.3.0/dist/leaflet-ant-path.min.js"></script>
+
+  <!-- map -->
+<script>
+  // Initialize map
+  const map = L.map('map', {
+    worldCopyJump: false,
+    maxBounds: [[-90, -180], [90, 180]],
+    maxBoundsViscosity: 1.0,
+    zoomControl: true
+  }).setView([20, 0], 2);
+
+  // 🗺️ Map themes. PS they are in reversed
+  // const lightTiles = L.tileLayer(
+  //   'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',
+  //   { attribution: '', subdomains: 'abcd', maxZoom: 19 }
+  // );
+  // p.s both dark and light tiles are using light mode
+  const lightTiles = L.tileLayer(
+    'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',
+    { attribution: '', subdomains: 'abcd', maxZoom: 19 }
+  );
+  const darkTiles = L.tileLayer(
+    'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',
+    { attribution: '', subdomains: 'abcd', maxZoom: 19 }
+  );
+
+  const isDark = document.body.classList.contains('darkmode');
+  const activeTiles = isDark ? darkTiles : lightTiles;
+  activeTiles.addTo(map);
+
+  const mapdarkModeToggle = document.querySelector('#dark-mode-toggle');
+  if (mapdarkModeToggle) {
+    mapdarkModeToggle.addEventListener('click', () => {
+      setTimeout(() => {
+        const darkActive = document.body.classList.contains('darkmode');
+        map.removeLayer(darkActive ? lightTiles : darkTiles);
+        map.addLayer(darkActive ? darkTiles : lightTiles);
+      }, 250);
+    });
+  }
+
+  // 🌐 Helper: Get coordinates via backend proxy
+  async function getLocationCoords(locationName) {
+    try {
+      const response = await fetch(`/api/geocode?q=${encodeURIComponent(locationName)}`);
+      if (!response.ok) throw new Error("Failed to reach backend");
+      const data = await response.json();
+      if (!data.length) throw new Error(`Could not locate: ${locationName}`);
+      return [parseFloat(data[0].lat), parseFloat(data[0].lon)];
+    } catch (error) {
+      console.error("Geocoding error:", error);
+      return null;
+    }
+  }
+
+  // 🧭 Define shipment and fallback info
+  let shipmentLocation = <%- JSON.stringify(shipment.currentlocation || "") %>;
+  const shipmentStatus = <%- JSON.stringify(shipment.shippingstatus || "") %>;
+  const senderCountry = <%- JSON.stringify(shipment.sendercountry || "") %>;
+  const receiverCountry = <%- JSON.stringify(shipment.receivercountry || "") %>;
+
+  if (!shipmentLocation || shipmentLocation.trim() === "") {
+    shipmentLocation = shipmentStatus === "Delivered" ? receiverCountry : senderCountry;
+  }
+
+  // 📍 Add location marker with fallback if location fails
+  async function addShipmentLocationMarker() {
+    let coords = await getLocationCoords(shipmentLocation);
+
+    // ⚠️ Fallback if currentlocation not found
+    if (!coords) {
+      console.warn(`Could not locate: ${shipmentLocation}. Trying fallback...`);
+      const fallback = shipmentStatus === "Delivered" ? receiverCountry : senderCountry;
+      coords = await getLocationCoords(fallback);
+
+      if (!coords) {
+        console.error("Could not locate fallback location either.");
+        return;
+      }
+
+      shipmentLocation = fallback; // update displayed name
+    }
+
+    // 🗺️ Move map to found location
+    map.setView(coords, 7);
+
+    const isDark = document.body.classList.contains('darkmode');
+    const pinColor = isDark ? '#FFD700' : '#FF8C00';
+
+    const shipmentIcon = L.divIcon({
+      className: 'shipment-pin',
+      html: `
+        <div style="
+          width: 20px; height: 20px;
+          background: ${pinColor};
+          border-radius: 50%;
+          box-shadow: 0 0 15px ${pinColor};
+          animation: pulse 1.5s infinite;
+        "></div>
+      `,
+      iconSize: [20, 20],
+      iconAnchor: [10, 10]
+    });
+
+    const marker = L.marker(coords, { icon: shipmentIcon }).addTo(map);
+    marker.bindPopup(`<b>${shipmentLocation}</b>`).openPopup();
+  }
+
+  addShipmentLocationMarker();
+</script>
+
+  <script src="/script/app.js"></script>
+</body>
+</html>

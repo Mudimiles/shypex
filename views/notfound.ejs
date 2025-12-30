@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+    
+<head>
+        <title>Trucking - Transportation and Logistics About Us</title>
+        <meta name="description" content="Trucking is transportation and Logistics website template">
+        <meta name="author" content="pixel-industry">
+        <meta name="keywords" content="transportation, logistics, transportation template, logistics template, cargo, business">
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <!-- Stylesheets -->
+        <link rel="stylesheet" href="/css/bootstrap.css"/><!-- bootstrap grid -->
+        <link rel="stylesheet" href="/css/animate.css"/><!-- animations -->
+        <link rel='stylesheet' href='/owl-carousel/owl.carousel.css'/><!-- Client carousel -->
+        <link rel="stylesheet" href="/css/style.css"/><!-- template styles -->
+        <link rel="stylesheet" href="/css/color-default.css"/><!-- template main color -->
+        <link rel="stylesheet" href="/css/retina.css"/><!-- retina ready styles -->
+        <link rel="stylesheet" href="/css/responsive.css"/><!-- responsive styles -->
+
+        <!-- Google Web fonts -->
+        <link href='http://fonts.googleapis.com/css?family=Raleway:400,500,600,700,800' rel='stylesheet' type='text/css'>
+        <link href='http://fonts.googleapis.com/css?family=Open+Sans:400italic,600italic,700italic,400,800,700,600' rel='stylesheet' type='text/css'>
+
+        <!-- Font icons -->
+        <link rel="stylesheet" href="/icon-fonts/font-awesome-4.3.0/css/font-awesome.min.css"/><!-- Fontawesome icons css -->
+        
+        <link rel="stylesheet" href="/style-switcher/styleSwitcher.css"/><!-- styleswitcher -->
+        <link rel="stylesheet" href="/stylesheets/shipment.css">
+    </head>
+    
+    <body>
+		<%- partial('./partials/header')%>
+        <!-- .page-title start -->
+        <div class="page-title-style01 page-title-negative-top pt-bkg01">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-12">
+                        <h1>Shipment not found!</h1>
+
+                    </div><!-- .col-md-12 end -->
+                </div><!-- .row end -->
+            </div><!-- .container end -->
+        </div><!-- .page-title-style01.page-title-negative-top end -->
+
+        <div class="flashbox">
+			<% if(success && success.length) { %>
+				   <div class="flashboxsuccess-alert">
+					   <%= success %> 
+					   <span class="flashboxsuccess-closebtn" onclick="this.parentElement.style.display='none';">&times;</span>
+					   
+				   </div>
+			   <% } %> 
+		   
+			   <% if(error && error.length) { %>
+					   <div class="flashboxerror-alert">
+						   <%= error %> 
+						   <span class="flashboxerror-closebtn" onclick="this.parentElement.style.display='none';">&times;</span>
+						   
+					   </div>
+			   <% } %> 
+			   
+		</div>
+
+
+		<%- partial('./partials/footer')%>
+
+
+        <script src="/scripts/app.js"></script>
+        <script src="/js/jquery-2.1.4.min.js"></script><!-- jQuery library -->
+        <script src="/js/bootstrap.min.js"></script><!-- .bootstrap script -->
+        <script src="/js/jquery.srcipts.min.js"></script><!-- modernizr, retina, stellar for parallax -->  
+        <script src="/owl-carousel/owl.carousel.min.js"></script><!-- Carousels script -->
+        <script src="/js/jquery.matchHeight-min.js"></script><!-- for columns with background image -->
+        <script src="/js/jquery.dlmenu.min.js"></script><!-- for responsive menu -->
+        <script src="/style-switcher/styleSwitcher.js"></script><!-- styleswitcher script -->
+        <script src="/js/include.js"></script><!-- custom js functions -->
+
+        <script>
+            /* <![CDATA[ */
+            jQuery(document).ready(function ($) {
+                'use strict';
+
+                function equalHeight() {
+                    $('.page-content.column-img-bkg *[class*="custom-col-padding"]').each(function () {
+                        var maxHeight = $(this).outerHeight();
+                        $('.page-content.column-img-bkg *[class*="img-bkg"]').height(maxHeight);
+                    });
+                };
+                
+                $(document).ready(equalHeight);
+                $(window).resize(equalHeight);
+
+                $('#client-carousel').owlCarousel({
+                    items: 6,
+                    loop: true,
+                    margin: 30,
+                    responsiveClass: true,
+                    mouseDrag: true,
+                    dots: false,
+                    responsive: {
+                        0: {
+                            items: 2,
+                            nav: true,
+                            loop: true,
+                            autoplay: true,
+                            autoplayTimeout: 3000,
+                            autoplayHoverPause: true,
+                            responsiveClass: true
+                        },
+                        600: {
+                            items: 3,
+                            nav: true,
+                            loop: true,
+                            autoplay: true,
+                            autoplayTimeout: 3000,
+                            autoplayHoverPause: true,
+                            responsiveClass: true
+                        },
+                        1000: {
+                            items: 6,
+                            nav: true,
+                            loop: true,
+                            autoplay: true,
+                            autoplayTimeout: 3000,
+                            autoplayHoverPause: true,
+                            responsiveClass: true,
+                            mouseDrag: true
+                        }
+                    }
+                });
+            });
+            /* ]]> */
+        </script>
+    </body>
+
+</html>

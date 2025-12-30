@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Billings</title>
+    <link rel="stylesheet" href="/stylesheets/table.css">
+    <style>
+        .activebillinglink {
+            color: var(--activenavLinksColor) !important;
+        }
+    </style>
+</head>
+<body>
+    <%- include('../partials/usernav')%>
+
+    <div class="contentbox">
+
+        <div id="pageintrobox">
+            <div id="innerpageintrobox">
+                <h5>Billings</h5>
+                <p>Manage your billings here.</p>
+                
+            </div>
+        </div>
+
+        <div class="flashbox">
+            <% if(success && success.length) { %>
+                   <div class="flashboxsuccess-alert">
+                       <%= success %> 
+                       <span class="flashboxsuccess-closebtn" onclick="this.parentElement.style.display='none';">&times;</span>
+                       
+                   </div>
+               <% } %> 
+           
+               <% if(error && error.length) { %>
+                       <div class="flashboxerror-alert">
+                           <%= error %> 
+                           <span class="flashboxerror-closebtn" onclick="this.parentElement.style.display='none';">&times;</span>
+                           
+                       </div>
+               <% } %> 
+               
+        </div>
+
+        <div class="tablebox">
+            <div class="txn-container">
+                <!-- Header -->
+                <div class="txn-header">
+                <b>Billing History</b>
+                <div class="txn-filters">
+                    <label for="tableFilter">Filter:</label>
+                    <select id="tableFilter">
+                    <option value="all">All</option>
+                    <option value="unpaid">Unpaid</option>
+                    <option value="pending">Pending</option>
+                    <option value="paid">Paid</option>
+                    <option value="expired">Expired</option>
+                    </select>
+                </div>
+                </div>
+
+                <!-- Table -->
+                <div class="txn-table-wrapper">
+                <table class="txn-table">
+                    <thead>
+                    <tr>
+                        <th>Billing ID</th>
+                        <th>Date</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <% if (allbillings.length === 0) { %>
+                        <tr class="no-data-row">
+                        <td colspan="5" class="no-data-message">
+                            <i class="fa-solid fa-receipt"></i>
+                            <span>No billing records found</span>
+                        </td>
+                        </tr>
+                    <% } else { %>
+                        <% allbillings.forEach(billing => {
+                            const dateObj = new Date(billing.date);
+                            const formattedTime = dateObj.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+                            const formattedDay = dateObj.toLocaleDateString('en-US', { weekday: 'short' });
+                            const formattedDate = dateObj.toISOString().split('T')[0];
+
+                            // Status color & icon
+                            let statusClass = '';
+                            let statusIcon = '';
+                            switch (billing.status) {
+                            case 'Paid':
+                                statusClass = 'successful';
+                                statusIcon = 'fa-solid fa-circle-check';
+                                break;
+                            case 'Pending':
+                                statusClass = 'pending';
+                                statusIcon = 'fa-solid fa-clock';
+                                break;
+                            case 'Unpaid':
+                                statusClass = 'unsuccessful';
+                                statusIcon = 'fa-solid fa-circle-xmark';
+                                break;
+                            case 'Expired':
+                                statusClass = 'unconfirmed';
+                                statusIcon = 'fa-solid fa-hourglass-end';
+                                break;
+                            default:
+                                statusClass = 'pending';
+                                statusIcon = 'fa-solid fa-info-circle';
+                            }
+                        %>
+                        <tr data-status="<%= billing.status.toLowerCase() %>">
+                            <td data-label="Billing ID">
+                            <div class="txn-transaction">
+                                <span class="txn-icon">
+                                <i class="fa-solid fa-file-invoice txn-icon-grey"></i>
+                                </span>
+                                <div class="txn-details">
+                                <span>#<%= billing._id.toString().slice(-8).toUpperCase() %></span>
+                                </div>
+                            </div>
+                            </td>
+
+                            <td data-label="Date">
+                            <%= formattedTime %>, <%= formattedDay %>, <%= formattedDate %>
+                            </td>
+
+                            <td data-label="Amount">
+                            $<%= billing.amount.toFixed(2) %>
+                            </td>
+
+                            <td data-label="Status">
+                            <span class="txn-status <%= statusClass %>">
+                                <i class="<%= statusIcon %>"></i> <%= billing.status %>
+                            </span>
+                            </td>
+
+                            <td data-label="Actions">
+                            <a href="/dashboard/view-billing/<%= billing.id %>" class="txn-action-link">
+                                <i class="fa-solid fa-up-right-from-square"></i>
+                            </a>
+                            </td>
+                        </tr>
+                        <% }) %>
+                    <% } %>
+                    </tbody>
+                </table>
+
+                <!-- Pagination -->
+                <% if (totalPages > 1) { %>
+                    <div class="tablepagination">
+                    <% if (currentPage > 1) { %>
+                        <a href="?page=<%= currentPage - 1 %>">&laquo; Prev</a>
+                    <% } %>
+
+                    <% for (let i = 1; i <= totalPages; i++) { %>
+                        <a href="?page=<%= i %>" class="<%= i === currentPage ? 'active' : '' %>"><%= i %></a>
+                    <% } %>
+
+                    <% if (currentPage < totalPages) { %>
+                        <a href="?page=<%= currentPage + 1 %>">Next &raquo;</a>
+                    <% } %>
+                    </div>
+                <% } %>
+                </div>
+            </div>
+        </div>
+
+
+      
+    
+    </div>
+    
+
+
+
+    
+    <script src="/script/table.js"></script>
+    <script src="/script/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Billing</title>
+    <link rel="stylesheet" href="/stylesheets/user/billingview.css">
+    <style>
+        .activedepositlink {
+            background-color: var(--activesidebarlink) !important;
+            color: var(--background) !important;
+            padding: 5px !important;
+            margin: 0 5px !important;
+            width: 95% !important;
+            border-radius: 5px;
+        }
+
+        .activedepositlink .links-icons {
+            background-color: transparent !important;
+            color: var(--background) !important;
+        }
+    </style>
+</head>
+<body>
+    <%- include('../partials/usernav')%>
+
+    <div class="contentbox">
+
+        <div id="pageintrobox">
+            <div id="innerpageintrobox">
+                <h5>Billing</h5>
+            </div>
+        </div>
+
+        <div class="flashbox">
+            <% if(success && success.length) { %>
+                   <div class="flashboxsuccess-alert">
+                       <%= success %> 
+                       <span class="flashboxsuccess-closebtn" onclick="this.parentElement.style.display='none';">&times;</span>
+                       
+                   </div>
+               <% } %> 
+           
+               <% if(error && error.length) { %>
+                       <div class="flashboxerror-alert">
+                           <%= error %> 
+                           <span class="flashboxerror-closebtn" onclick="this.parentElement.style.display='none';">&times;</span>
+                           
+                       </div>
+               <% } %> 
+               
+        </div>
+
+        <div id="methodbox">
+            <div id="innermethodbox">
+                <div id="transactionformbox">
+                    <form action="/dashboard/pay-bill/<%= bill.id %>" method="post" id="transactionform" enctype="multipart/form-data">
+                       <small>
+                            <% if (bill.status === 'Unpaid') { %>
+                                To settle this bill, select your preferred payment method, make payment, and upload the corresponding proof of payment.
+                            <% } else if (bill.status === 'Pending') { %>
+                                Your payment proof has been submitted and is currently under review. Please wait while we verify your payment.
+                            <% } else if (bill.status === 'Paid') { %>
+                                This bill has been successfully paid. Thank you for completing your payment.
+                            <% } else if (bill.status === 'Expired') { %>
+                                This bill has expired and can no longer be processed. Please request a new one if needed.
+                            <% } else { %>
+                                Bill status unavailable.
+                            <% } %>
+                        </small>
+
+                        
+                        <span class="transactionformgroup mt-4">
+                            <h5>Bill Info</h5>
+                            <label for="amount">Amount: <span class="">$<%= bill.amount.toLocaleString() %></span></label>
+                        </span>
+
+                        <span class="transactionformgroup mt-2">
+                            <label for="reason">Bill for: <span><%= bill.reason %></span></label>
+                        </span>
+
+                        <span class="transactionformgroup mt-2">
+                            <label for="status">Status: <span><%= bill.status %></span></label>
+                        </span>
+
+                        <span class="transactionformgroup mt-2">
+                            <label for="reason">Bill Description:</label>
+                            <span class="mt-1"><%= bill.description %></span>
+                        </span>
+
+                        <% if (bill.status !== 'Paid') { %>
+                            <span class="transactionformgroup mt-5">
+                                <h5>Payment</h5>
+                                <label for="amount">Amount:</label>
+                                <div class="input-group">
+                                    <input type="number" class="form-control" id="amount" name="amount" value="<%= bill.amount %>" aria-label="Amount" aria-describedby="basic-addon2" required readonly>
+                                    <div class="input-group-append">
+                                    <span class="input-group-text" id="basic-addon2" style="height: 100%; display: flex; flex-direction: row; align-items: center; justify-content: center; background-color: dodgerblue; border-radius: 0 5px 5px 0;"><i class="fa fa-dollar-sign" style="color: white;"></i></span>
+                                    </div>
+                                </div>
+                                
+                            </span>
+
+                            <span class="transactionformgroup">
+                                <label for="depositmethodname">Payment Type:</label>
+                                <select name="depositmethodname" id="depositmethodname" class="form-control" required>
+                                    <option value="" selected>Choose Method</option>
+                                    <% for (let depositmethod of depositmethods) { %>
+                                        <option value="<%=depositmethod.depositmethodname%>"><%=depositmethod.depositmethodname%></option>
+                                    <% } %>
+                                </select>
+                            </span>
+
+                            <span class="transactionformgroup">
+                                <label for="depositaddress">Address:</label>
+                                <div class="input-group mb-3">
+                                    <input type="text" class="form-control" id="depositaddress" name="depositaddress" placeholder="Address" aria-label="Address" aria-describedby="basic-addon2" readonly required>
+                                    <div class="input-group-append">
+                                    <span class="input-group-text" id="basic-addon2" style="height: 100%; display: flex; flex-direction: row; align-items: center; justify-content: center; background-color: dodgerblue; border-radius: 0 5px 5px 0;" onclick="copyTextFunction()"><i class="fa fa-copy" style="color: white;"></i></span>
+                                    </div>
+                                </div>
+                            </span>
+
+                            <span class="transactionformgroup">
+                                <label for="">QR Code:</label>
+
+                                <img id="depositqrcode" style="width: 80%; margin-top: 5px;" alt="Select deposit method" />
+                            </span>
+
+                            <span class="transactionformgroup">
+                                <label for="">Payment Receipt:</label>
+                                <div class="custom-file-upload">
+                                    <label for="file-input">
+                                        <i class="fas fa-upload"></i>
+                                        <span>Click to upload a file.</span>
+                                        <span>Max size 5mb.</span>
+                                        <span>(PNG or JPG)</span>
+                                    </label>
+                                    <input type="file" accept=".png, .jpg, .jpeg" name="transactionproof" class="" id="file-input" required>
+                                    <p id="file-name" style="margin-top: 3px;"></p>
+                                    <p id="file-error" style="color: red; display: none;">File size must be less than 5mb.</p>
+
+                                </div>
+                                
+                                
+
+                                
+                            </span>
+                            
+                            <button type="submit" class="btn btn-primary mt-3">Proceed</button>
+
+                        <% } %>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+
+        <div id="deposithistory">
+           <div id="deposithistorybox">
+            <p>PAYMENT HISTORY</p>
+            <div id="tablecontainer">
+                <table id="historytable">
+                    <thead>
+                      <tr>
+                        <th>S/N</th>
+                        <th>Date</th>
+                        <th>Payment Method</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                        <!-- <th>Receipt</th> -->
+                      </tr>
+                    </thead>
+         
+                    <tbody>
+                        <% if (deposits.length < 1 ) { %>
+                            <td colspan="5">No payment has been made yet.</td>
+                        <% } else { %>
+                            <% for (let deposit of deposits) {%>
+                                <tr>
+                                  <td><li></td>
+                                    <td><%= deposit.transactiondate.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit'}) %>, <%= deposit.transactiondate.toLocaleDateString('en-US', { weekday: 'short'}) %>, <%= deposit.transactiondate.toISOString().split('T')[0] %></td>
+                                  <td><%= deposit.transactionmethod %> </td>
+                                  <td>$<%= deposit.amount.toLocaleString() %></td>
+                                  <td><%= deposit.status %></td>
+                                  <!-- <td>
+                                    <% if (deposit.status === 'Pending') { %>
+                                        <% if (deposit.transactionproof.length < 1 ) { %>
+                                            <a href="/dashboard/deposits/payment/<%=deposit.id%>" class="uploadproofbtn">Upload Receipt</a>
+                                        <% } else { %>
+                                            <span>Receipt submitted</span>
+                                        <% } %>  
+                                    <% } %>  
+                                    
+                                  </td> -->
+                                </tr>
+                                <% } %> 
+                        <% } %> 
+                    </tbody>
+                  </table>
+            </div>
+           </div>
+        </div>
+    
+    </div>
+    
+
+
+<script>
+    function copyTextFunction() {
+     var copyText = document.getElementById("depositaddress");
+     copyText.select();
+     copyText.setSelectionRange(0, 99999);
+    navigator.clipboard
+    .writeText(copyText.value)
+    .then(() => {
+        alert("successfully copied");
+    })
+    .catch(() => {
+        alert("something went wrong");
+    });
+}
+</script>
+<!-- <script>
+    const amountInput = document.getElementById('amount');
+    const gbpAmountInput = document.getElementById('gbpamount');
+  
+    amountInput.addEventListener('input', () => {
+      const usdAmount = parseFloat(amountInput.value);
+  
+      if (isNaN(usdAmount)) {
+        gbpAmountInput.value = '';
+        return;
+      }
+  
+      fetch(`https://v6.exchangerate-api.com/v6/f845ca1e3b9a39c90cfc4eb5/latest/USD`)
+        .then(response => response.json())
+        .then(data => {
+          if (!data.conversion_rates || !data.conversion_rates['GBP']) {
+            console.error('Error: Conversion rate for GBP not found in API response.');
+            return;
+          }
+  
+          const conversionRate = data.conversion_rates['GBP'];
+          const gbpAmount = usdAmount * conversionRate;
+  
+          gbpAmountInput.value = gbpAmount.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+        })
+        .catch(error => console.error('Error fetching exchange rates:', error));
+    });
+  </script> -->
+<script>
+    document.getElementById('file-input').addEventListener('change', function() {
+    const file = this.files[0]; // Get the first file
+    const maxSize = 5 * 1024 * 1024; // 5mb in bytes
+    const fileNameElement = document.getElementById('file-name');
+    const fileErrorElement = document.getElementById('file-error');
+
+    if (file) {
+        if (file.size > maxSize) {
+            fileErrorElement.style.display = 'block'; // Show error message
+            this.value = ''; // Clear the file input
+            fileNameElement.textContent = ''; // Clear the file name display
+        } else {
+            fileErrorElement.style.display = 'none'; // Hide error message
+            fileNameElement.textContent = `Selected file: ${file.name}`; // Show the file name
+        }
+    } else {
+        fileNameElement.textContent = ''; // Clear the file name display if no file is selected
+    }
+});
+
+</script>
+
+    <script>
+        const methodSelect = document.getElementById('depositmethodname');
+        methodSelect.addEventListener('change', handleFindMethod);
+    
+        function handleFindMethod(event) {
+      const selectedMethod = event.target.value;
+    
+      fetch(`/api/depositmethods/${selectedMethod}`)
+        .then(response => response.json())
+        .then(data => {
+          console.log(data); // Log the entire data object
+          console.log(data.depositmethodname, data.depositaddress, data.depositqrcode); // Log individual values
+          
+          document.getElementById('depositaddress').value = data.depositaddress;
+
+            // Check if depositqrcode is an array and has at least one item
+            if (Array.isArray(data.depositqrcode) && data.depositqrcode.length > 0) {
+                const qrCodeUrl = data.depositqrcode[0].url; // Access the first element of the array
+                const qrCodeImg = document.getElementById('depositqrcode');
+                if (qrCodeImg) {
+                    qrCodeImg.src = qrCodeUrl; // Set the QR code image source
+                }
+            } else {
+                console.error('No QR code URL available.');
+            }
+
+        })
+        .catch(error => {
+          console.error('Error fetching deposit method data:', error);
+          // Handle error, e.g., display an error message to the user
+        });
+    }
+    
+    
+    </script>
+    <script src="/script/app.js"></script>
+</body>
+</html>

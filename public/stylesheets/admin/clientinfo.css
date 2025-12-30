@@ -1,0 +1,523 @@
+body {
+    padding: 0;
+    margin: 0;
+}
+
+.modal-body button {
+    width: 100%;
+}
+
+.notificationform {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.notificationforminput,
+.notificationformtextarea {
+  width: 100%;
+  border: 1.5px solid #ccc;
+  background: none;
+  color: #222;
+  padding: 0.8rem 1rem;
+  font-size: 0.95rem;
+  border-radius: 10px;
+  outline: none;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.notificationforminput:focus,
+.notificationformtextarea:focus {
+  border-color: #007bff;
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.15);
+}
+
+.notificationformtextarea {
+  line-height: 1.6;
+  min-height: 120px;
+}
+
+.notificationform button {
+  align-self: flex-end;
+  background: #007bff;
+  color: white;
+  border: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  padding: 0.7rem 1.3rem;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.25s ease, transform 0.1s ease;
+}
+
+.notificationform button:hover {
+  background: #0069d9;
+  transform: translateY(-2px);
+}
+
+.notificationform button:active {
+  transform: translateY(0);
+}
+
+
+.modal p, .modal {
+    color: black;
+}
+
+
+
+#acctsumbox {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 30px 0;
+}
+
+#inneracctsumbox {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    width: 90%;
+}
+
+.acctsum {
+    width: 360px;
+    padding: 10px 20px;
+    border: 1.4px solid orange;
+    border-radius: 10px;
+    background-color: rgba(26, 25, 25, 0.322);
+    margin: 5px;
+    background-color: var(--clr-shadowToBlack);
+    color: white;
+}
+
+.acctsum span {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.acctsum p {
+    margin: 0;
+    padding: 0;
+}
+
+
+@media (max-width:900px) {
+    #inneracctsumbox {
+       flex-direction: column;
+       align-items: center;
+    }
+
+    .acctsum {
+        width: 400px;
+    }
+}
+
+@media (max-width:740px) {
+    .acctsum {
+        width: 100%;
+    }
+}
+
+@media (max-width:440px) {
+    .acctsum span {
+        flex-wrap: wrap;
+    }
+}
+
+
+#actioncontainer {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    margin: 30px 0;
+}
+
+.inneractioncontainer {
+    width: 90%;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-around;
+}
+
+.balbox {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 20px;
+    box-sizing: border-box;
+    font-family: 'Teko', sans-serif;
+}
+
+.innerbalbox {
+    width: 100%;
+    /* height: 140px; */
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    box-sizing: border-box;
+}
+
+.balspan {
+    padding: 20px;
+    width: 30%;
+    /* flex-grow: 1; */
+    color: var( --foreground);
+    background-color: var( --clr-borderBoxColor);
+    -webkit-box-shadow: 0 0 5px 0 rgba(0, 0, 0, 20%), 0 11px 6px -7px rgba(0, 0, 0, 20%);
+    box-shadow: 0 0 5px 0 rgba(0, 0, 0, 20%), 0 11px 6px -7px rgba(0, 0, 0, 20%);
+    border-radius: 5px;
+    margin: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    transition: transform 0.3s ease-in-out;
+}
+
+@media(max-width:1180px) {
+    .balspan {
+        width: auto;
+        flex-grow: 1;
+    }
+}
+
+@media(max-width:640px) {
+    .innerbalbox {
+        flex-direction: column;
+    }
+}
+
+.balcontainer {
+    width: 100%;
+    padding: 8px 0;
+    border-top: 4px solid rgb(7, 99, 190);
+}
+
+.balcontainer:nth-of-type(1) {
+    border: none;
+}
+
+.walletaddressbox  {
+    margin-top: 8px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.walletaddress {
+    word-break: break-word;
+}
+
+.walletaddressbox .fa-pen {
+    transition: 0.5s;
+}
+
+.walletaddressbox .fa-pen:hover {
+    transform: scale(1.2);
+    color: rgb(7, 165, 123);
+    cursor: pointer;
+}
+
+.innerbalspan {
+    width: 100%;
+    display: flex;
+    /* flex-direction: column;
+    align-items: flex-start; */
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.lastbalspan .innerbalspan {
+    margin: 10px 0;
+}
+
+.balinfo {
+    word-break: break-word;
+}
+
+.balinfospace {
+    width: 60%;
+}
+
+.balinfo i {
+    margin: 0 4px;
+}
+
+  .activestatus {
+    background-color: rgb(12, 121, 230);
+    padding: 6px 10px;
+    border-radius: 4px;
+    color: white;
+  }
+
+  .inactivestatus {
+    background-color: rgb(241, 4, 4);
+    padding: 6px 10px;
+    border-radius: 4px;
+    color: white;
+  }
+
+  .pendingstatus {
+    background-color: rgb(65, 63, 63);
+    padding: 6px 10px;
+    border-radius: 4px;
+    color: white;
+  }
+
+  .actionbox {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    margin-top: 5px;
+    width: 100%;
+  }
+
+  .custombtn {
+    background-color: var(--background) !important;
+    color: var(--foreground) !important;
+    border: none !important;
+    margin: 5px;
+    padding: 10px 0 !important;
+    -webkit-box-shadow: 0 0 5px 0 rgba(0, 0, 0, 20%), 0 11px 6px -7px rgba(0, 0, 0, 20%);
+    box-shadow: 0 0 5px 0 rgba(0, 0, 0, 20%), 0 11px 6px -7px rgba(0, 0, 0, 20%);
+    font-size: 0.75em !important;
+    flex-grow: 1 !important;
+    transition: 0.6s !important;
+  }
+
+  .custombtn i, .custombtn b {
+    /* display: block; */
+    margin: 4px;
+  }
+
+  .custombtn:hover {
+    background-color: rgba(41, 40, 40, 0.818) !important;
+  }
+
+
+  @media (max-width:480px) {
+    .balbox {
+        padding: 10px;
+    }
+}
+
+  @media (max-width:280px) {
+    .actionbox {
+        flex-direction: column;
+    }
+}
+
+.deposittypebox {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px;
+    color: black;
+}
+
+.typespan {
+    width: 100%;
+    margin: 5px;
+    display: flex;
+    flex-direction: row;
+    justify-content: center
+}
+
+.orangelink {
+    width: 70%;
+    background-color: orangered;
+    color: white;
+    text-decoration: none;
+    padding: 10px;
+    border-radius: 5px;
+    transition: 0.5s;
+    text-align: center;
+    font-weight: lighter;
+}
+
+.orangelink:hover {
+     color: white;
+    background-color: rgb(192, 58, 10);
+}
+
+.bluelink {
+    width: 70%;
+    background-color: rgb(14, 117, 221);
+    color: white;
+    text-decoration: none;
+    padding: 10px;
+    border-radius: 5px;
+    transition: 0.5s;
+    text-align: center;
+    font-weight: lighter;
+}
+
+.bluelink:hover {
+     color: white;
+    background-color: rgb(7, 86, 165);
+}
+
+.modalform {
+    margin-top: 10px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center
+}
+
+.modalforminput {
+    width: 100%;
+    padding: 10px;
+}
+
+.modalformbtn {
+    width: 100%;
+    background-color: rgb(14, 117, 221);
+    color: white;
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    transition: 0.5s;
+    margin-top: 10px;
+}
+
+.modalformbtn:hover {
+     color: white;
+    background-color: rgb(7, 86, 165);
+}
+
+.notificationmodal p {
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  white-space: normal;
+}
+
+
+#addressbox {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+}
+
+.newaddressbox {
+    padding-bottom: 20px;
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.newaddressbtn {
+    font-size: 0.8em !important;
+    color: white;
+}
+
+#inneraddressbox {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.addressdiv {
+    display: flex;
+    flex-direction: column;
+    margin: 5px 0;
+    padding: 10px;
+    border-radius: 5px;
+    border: 2px solid orangered;
+}
+
+.addressdiv p {
+    margin: 0;
+    font-size: 0.8em;
+}
+
+.addressactionbox {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 10px;
+}
+
+.addressactionboxbtn {
+    margin: 0 5px;
+    font-size: 0.8em !important;
+    padding: 5px 10px !important;
+}
+
+.customform {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.formgroup {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin: 5px 0;
+}
+
+.customform input,
+.customform select {
+  width: 100%;
+  border: 1.5px solid #ccc;
+  background: none;
+  color: #222;
+  padding: 8px;
+  margin: 0;
+  font-size: 0.9rem;
+  border-radius: 10px;
+  outline: none;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.customform input:focus,
+.customform select:focus {
+  border-color: #007bff;
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.15);
+}
+
+.customform button {
+  align-self: flex-end;
+  background: #007bff;
+  color: white;
+  border: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  padding: 12px;
+  margin: 0;
+  margin-top: 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.25s ease, transform 0.1s ease;
+}
+
+.customform button:hover {
+  background: #0069d9;
+  transform: translateY(-2px);
+}
+
+.customform button:active {
+  transform: translateY(0);
+}

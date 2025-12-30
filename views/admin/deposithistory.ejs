@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deposit History</title>
+    <link rel="stylesheet" href="/stylesheets/table.css">
+    <style>
+        .activedeposithistorylink {
+            color: var(--activenavLinksColor) !important;
+        }
+    </style>
+</head>
+<body>
+    <%- partial('../partials/adminnavbar')%>
+
+    <div class="contentbox">
+      <div id="pageintrobox">
+            <div id="innerpageintrobox">
+                <h5>Deposit History</h5>
+                <p>View all payments history here.</p>
+                
+            </div>
+        </div>
+
+    <div class="flashbox">
+      <% if(success && success.length) { %>
+             <div class="flashboxsuccess-alert">
+                 <%= success %> 
+                 <span class="flashboxsuccess-closebtn" onclick="this.parentElement.style.display='none';">&times;</span>
+                 
+             </div>
+         <% } %> 
+     
+         <% if(error && error.length) { %>
+                 <div class="flashboxerror-alert">
+                     <%= error %> 
+                     <span class="flashboxerror-closebtn" onclick="this.parentElement.style.display='none';">&times;</span>
+                     
+                 </div>
+         <% } %> 
+         
+  </div>
+
+  <div class="tablebox">
+  <div class="txn-container">
+    <!-- Header -->
+    <div class="txn-header">
+      <b>Deposit History</b>
+      <div class="txn-filters">
+        <label for="tableFilter">Filter:</label>
+        <select id="tableFilter">
+          <option value="all">All</option>
+          <option value="successful">Successful</option>
+          <option value="unsuccessful">Unsuccessful</option>
+          <option value="pending">Pending</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Table -->
+    <div class="txn-table-wrapper">
+      <table class="txn-table">
+        <thead>
+          <tr>
+            <th>S/N</th>
+            <th>Date</th>
+            <th>Client Name</th>
+            <th>Email</th>
+            <th>Amount</th>
+            <th>Deposit Method</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <% 
+            let depositCount = 0;
+            let allDeposits = [];
+
+            // Gather all deposits from all clients
+            for (let user of clients) {
+              for (let deposit of user.transaction) {
+                if (
+                  deposit.status !== 'Pending' &&
+                  (deposit.transactionType === 'Deposit' || deposit.transactionType === 'Bill Payment')
+                ) {
+                  allDeposits.push({ user, deposit });
+                }
+              }
+            }
+
+            if (allDeposits.length === 0) { 
+          %>
+            <tr class="no-data-row">
+              <td colspan="7" class="no-data-message">
+                <i class="fa-solid fa-sack-xmark"></i>
+                <span>No deposit records found</span>
+              </td>
+            </tr>
+          <% } else { %>
+            <% allDeposits.forEach(({ user, deposit }, index) => {
+              const dateObj = new Date(deposit.transactiondate);
+              const formattedTime = dateObj.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+              const formattedDay = dateObj.toLocaleDateString('en-US', { weekday: 'short' });
+              const formattedDate = dateObj.toISOString().split('T')[0];
+
+              let statusClass = '';
+              let statusIcon = '';
+              switch (deposit.status) {
+                case 'Successful':
+                  statusClass = 'successful';
+                  statusIcon = 'fa-solid fa-circle-check';
+                  break;
+                case 'Unsuccessful':
+                  statusClass = 'unsuccessful';
+                  statusIcon = 'fa-solid fa-circle-xmark';
+                  break;
+                default:
+                  statusClass = 'pending';
+                  statusIcon = 'fa-solid fa-clock';
+              }
+            %>
+
+            <tr data-status="<%= deposit.status.toLowerCase() %>">
+              <td data-label="S/N"><%= index + 1 %></td>
+
+              <td data-label="Date">
+                <%= formattedTime %>, <%= formattedDay %>, <%= formattedDate %>
+              </td>
+
+              <td data-label="Client Name">
+                <div class="txn-transaction">
+                  <span class="txn-icon">
+                    <i class="fa-solid fa-user txn-icon-grey"></i>
+                  </span>
+                  <div class="txn-details">
+                    <span><%= user.firstname %> <%= user.lastname %></span>
+                    <span class="txn-id">Client ID: <%= user._id.toString().slice(-6).toUpperCase() %></span>
+                  </div>
+                </div>
+              </td>
+
+              <td data-label="Email"><%= user.email %></td>
+
+              <td data-label="Amount">$<%= deposit.amount.toLocaleString() %></td>
+
+              <td data-label="Deposit Method"><%= deposit.transactionmethod %></td>
+
+              <td data-label="Status">
+                <span class="txn-status <%= statusClass %>">
+                  <i class="<%= statusIcon %>"></i> <%= deposit.status %>
+                </span>
+              </td>
+            </tr>
+
+            <% }) %>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+
+
+        
+    
+    </div>
+    
+
+    <script src="/script/table.js"></script>
+    <script src="/script/app.js"></script>
+</body>
+</html>

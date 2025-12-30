@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-F3w7mX95PdgyTmZZMECAngseQB83DfGTowi0iMjiWaeVhAn4FJkqJByhZMI3AhiU" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta2/css/all.min.css" integrity="sha512-YWzhKL2whUzgiheMoBFwW8CKV4qpHQAEuvilg9FAn5VJUDwKZZxkJNuGM4XkWuk94WCrrwslk8yWNGmY1EduTA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="/stylesheets/admin/quote.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Bakbak+One&display=swap');
+    </style>
+    <title><%= quote.id %></title>
+</head>
+<body>
+    <%- include('../partials/adminnavbar')%>
+
+    <div class="contentbox">
+
+      <div class="flashbox">
+        <% if(success && success.length) { %>
+               <div class="flashboxsuccess-alert">
+                   <%= success %> 
+                   <span class="flashboxsuccess-closebtn" onclick="this.parentElement.style.display='none';">&times;</span>
+                   
+               </div>
+           <% } %> 
+       
+           <% if(error && error.length) { %>
+                   <div class="flashboxerror-alert">
+                       <%= error %> 
+                       <span class="flashboxerror-closebtn" onclick="this.parentElement.style.display='none';">&times;</span>
+                       
+                   </div>
+           <% } %> 
+           
+    </div>
+
+    <div id="pageintrobox">
+            <div id="innerpageintrobox">
+                <h5>Quote</h5>
+                <p>#<%= quote._id %></p>
+            </div>
+        </div>
+      <div id="div1">
+        <div id="div1box">
+            <!-- <div class="div1infoboxes">
+                <h6>CONTACT INFORMATION</h6>
+                <p><Span>Full Name:</Span><%= quote.contactname %></p>
+                <p><Span>Email:</Span><%= quote.contactemail %></p>
+                <p>This is a price quote requested by <%= quote.contactname %>.
+                  <br>Review the quotes and reply with the amount to <%= quote.contactemail %>.
+              </p>
+            </div> -->
+            <div id="senderinfo" class="div1infoboxes">
+                <h6>SENDER'S INFORMATION</h6>
+                <p><Span>Name:</Span><%= quote.sendername %></p>
+                <p><Span>Email:</Span><%= quote.senderemail %></p>
+                <p><Span>Phone Number:</Span><%= quote.senderphonenumber %></p>
+                <p><Span>Country:</Span><%= quote.sendercountry %></p>
+                <p><Span>State:</Span><%= quote.senderstate %></p>
+                <p><Span>City:</Span><%= quote.sendercity %></p>
+                <p><Span>Address:</Span><%= quote.senderaddress %></p>
+                <p><Span>Postal/Zipcode:</Span><%= quote.senderzipcode %></p>
+            </div>
+            <div id="receiverinfo" class="div1infoboxes">
+              <h6>RECEIVER'S INFORMATION</h6>
+              <p><Span>Name:</Span><%= quote.receivername %></p>
+              <p><Span>Email:</Span><%= quote.receiveremail %></p>
+              <p><Span>Phone Number:</Span><%= quote.receiverphonenumber %></p>
+              <p><Span>Country:</Span><%= quote.receivercountry %></p>
+              <p><Span>State:</Span><%= quote.receiverstate %></p>
+              <p><Span>City:</Span><%= quote.receivercity %></p>
+              <p><Span>Address:</Span><%= quote.receiveraddress %></p>
+              <p><Span>Postal/Zipcode:</Span><%= quote.receiverzipcode %></p>
+          </div>
+          <div id="pickupinfo" class="div1infoboxes">
+            <h6>PICK UP INFORMATION</h6>
+            <p><Span>Name:</Span><%= quote.pickupname %></p>
+            <p><Span>Email:</Span><%= quote.pickupemail %></p>
+            <p><Span>Phone Number:</Span><%= quote.pickupphonenumber %></p>
+            <p><Span>Country:</Span><%= quote.pickupcountry %></p>
+            <p><Span>State:</Span><%= quote.pickupstate %></p>
+            <p><Span>City:</Span><%= quote.pickupcity %></p>
+            <p><Span>Address:</Span><%= quote.pickupaddress %></p>
+            <p><Span>Postal/Zipcode:</Span><%= quote.pickupzipcode %></p>
+        </div>
+          <div id="packageinfo" class="div1infoboxes">
+            <h6>PACKAGE INFORMATION</h6>
+            <p><Span>Package Type:</Span><%= quote.packagetype %></p>
+            <p><Span>Weight (lbs):</Span><%= quote.packageweight %></p>
+            <p><Span>Length (inches):</Span><%= quote.packagelength %></p>
+            <p><Span>Width (inches):</Span><%= quote.packagewidth %></p>
+            <p><Span>Height (inches):</Span><%= quote.packageheight %></p>
+            <p><Span>Shipping Type:</Span><%= quote.shippingtype %></p>
+          </div>
+
+          <div id="actionbox" class="actionbox">
+
+            <button type="button" class="btn btn-primary actionboxbtn" data-bs-toggle="modal" data-bs-target="#responseModal">
+              Bill
+            </button>
+
+            <!-- Modal -->
+            <div class="modal fade" id="responseModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+              <div class="modal-dialog">
+                <div class="modal-content">
+                  <div class="modal-header">Bill Quote</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                  </div>
+                  <div class="modal-body">
+                    <form action="/admin/admin.bill-quote/<%= quote.id %>?_method=PUT" method="post" id="billform">
+  
+                      <span class="formgroup">
+                          <label for="reason">Reason:</label>
+                          <input type="text" name="reason" id="reason" class="form-control" value="Shipping Fee" required readonly>
+                      </span>
+                      <span class="formgroup">
+                        <label for="description">Descrition:</label>
+                        <textarea name="description" class="form-control" id="description" readonly required>Shipping fee for the transportation of goods as per the details provided in the quotation. This includes handling, packaging, and logistics services from the specified origin to the destination. Please review the details and confirm the amount to proceed.</textarea>
+                      </span>
+                      <span class="formgroup">
+                        <label for="amount">Enter Amount ($):</label>
+                        <input type="number" class="form-control" name="amount" id="amount" value="" required>
+                    </span>
+                    
+                    <button class="btn btn-primary w-100 mt-2">Send</button>
+                  </form>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+
+            <button type="button" class="btn btn-danger actionboxbtn" data-bs-toggle="modal" data-bs-target="#deleteModal">
+              Delete Quote
+            </button>
+
+            <!-- Modal -->
+            <div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+              <div class="modal-dialog">
+                <div class="modal-content">
+                  <div class="modal-body">
+                    <form action="/admin/admin.delete-quote/<%= quote.id %>?_method=DELETE" method="post" id="">
+                      <button type="submit" class="btn btn-danger w-100">Proceed to delete</button>
+                    </form>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+
+          
+          
+        </div>
+    </div>
+    </div>
+    
+
+    <script src="/script/app.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.1/dist/js/bootstrap.bundle.min.js" integrity="sha384-/bQdsTh/da6pkI1MST/rWKFNjaCP5gBSY4sEBT38Q/9RBh9Ah60zEOg7Hlq2THRZ" crossorigin="anonymous"></script>
+
+</body>
+</html>

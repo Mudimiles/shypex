@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+   <link rel="stylesheet" href="/stylesheets/admin/dashboard.css">
+    <link rel="stylesheet" href="/stylesheets/table.css">
+    <style>
+        .activedashboardlink {
+            color: var(--activenavLinksColor) !important;
+        }
+
+        .flashbox {
+            padding: 0 20px !important;
+        }
+    </style>
+</head>
+<body>
+    <%- include('../partials/adminnavbar')%>
+   <div class="contentbox">
+    <div id="pageintrobox">
+            <div id="innerpageintrobox">
+                <h5>Admin Dashboard</h5>
+            </div>
+        </div>
+
+
+    <div class="flashbox">
+        <% if(success && success.length) { %>
+               <div class="flashboxsuccess-alert">
+                   <%= success %> 
+                   <span class="flashboxsuccess-closebtn" onclick="this.parentElement.style.display='none';">&times;</span>
+                   
+               </div>
+           <% } %> 
+       
+           <% if(error && error.length) { %>
+                   <div class="flashboxerror-alert">
+                       <%= error %> 
+                       <span class="flashboxerror-closebtn" onclick="this.parentElement.style.display='none';">&times;</span>
+                       
+                   </div>
+           <% } %> 
+           
+    </div>
+
+    <div class="notificationcontainer">
+            <div class="innernotificationcontainer">
+                <% if (verificationrequests.length > 0) { %> 
+                    <span class="notification">
+                        <a href="/admin/admin.verificationrequests">
+                            You have <%= verificationrequests.length %> new verification request<%= verificationrequests.length > 1 ? 's' : '' %>.
+                        </a>
+                    </span>
+                <% } %>
+
+                <% if (pendingdeposit.length > 0) { %> 
+                    <span class="notification">
+                        <a href="/admin/admin.deposit-req">
+                            You have <%= pendingdeposit.length %> new payment request<%= pendingdeposit.length > 1 ? 's' : '' %>.
+                        </a>
+                    </span>
+                <% } %>
+
+                <% if (pendingquotes.length > 0) { %> 
+                    <span class="notification">
+                        <a href="/admin/admin.quotes">
+                            You have <%= pendingquotes.length %> new shipping quote request<%= pendingquotes.length > 1 ? 's' : '' %>.
+                        </a>
+                    </span>
+                <% } %>
+            </div>
+    </div>
+
+    <div id="div1">
+        <div id="div1box">
+            <h5>Welcome Admin!</h5>
+
+            <div id="div1innerbox">
+                <span>
+                    <small>Active Admin:</small>
+                    <p><%= admins.length %></p>
+                </span>
+                <span>
+                    <small>Shipments in Transit:</small>
+                    <p><%= inTransitShipment.length %></p>
+                </span>
+                <span>
+                    <small>Shipments Delivered:</small>
+                    <p><%= deliveredShipment.length %></p>
+                </span>
+                <span>
+                    <small>All Shipments:</small>
+                    <p><%= shipments.length %></p>
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <div id="trackdiv">
+        <div id="trackdivinner">
+            <h6>Track a Shipment</h6>
+
+            <form action="/admin/admin.trackshipment" method="post" id="trackform">
+                <div id="trackformwrap">
+                    <input type="text" class="form-control" name="trackingnumber" placeholder="Enter Tracking Number" required>
+                    <button> <i class="fa fa-search"></i> Track</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="dashboardinfobox">
+        <h6>Overview</h6>
+        <div class="innerdashboardinfobox">
+            <div class="dashboardinfo">
+                <span class="dashboardinfospan1">
+                    <i class="fas fa-user bgGreen"></i>
+                </span>
+
+                <span class="dashboardinfospan2">
+                   <p><%= users.length %></p>
+                    <small>User Accounts</small>
+                </span>
+            </div>
+
+            <div class="dashboardinfo">
+                <span class="dashboardinfospan1">
+                    <i class="fas fa-boxes bgOrangeRed"></i>
+                </span>
+
+                <span class="dashboardinfospan2">
+                   <p><%= shipments.length %></p>
+                    <small>Total Shipments</small>
+                </span>
+            </div>
+
+            <a href="/admin/admin.shipments_in_transit" class="dashboardinfo">
+                <span class="dashboardinfospan1">
+                    <i class="fas fa-truck bgBlue"></i>
+                </span>
+
+                <span class="dashboardinfospan2">
+                   <p><%= inTransitShipment.length %></p>
+                    <small>Shipments In Transit</small>
+                </span>
+            </a>
+
+            <a href="/admin/admin.delivered_shipments" class="dashboardinfo">
+                <span class="dashboardinfospan1">
+                    <i class="fas fa-check-circle bgPurple"></i>
+                </span>
+
+                <span class="dashboardinfospan2">
+                   <p><%= deliveredShipment.length %></p>
+                    <small>Shipments Delivered</small>
+                </span>
+            </a>
+
+            <a href="/admin/admin.pending_shipments" class="dashboardinfo">
+                <span class="dashboardinfospan1">
+                    <i class="fas fa-hourglass-half bgDogeBlue"></i>
+                </span>
+
+                <span class="dashboardinfospan2">
+                   <p><%= pendingShipment.length %></p>
+                    <small>Pending Shipments</small>
+                </span>
+            </a>
+
+            <a href="/admin/admin.shipments_on_hold" class="dashboardinfo">
+                <span class="dashboardinfospan1">
+                    <i class="fas fa-pause-circle bgOrange"></i>
+                </span>
+
+                <span class="dashboardinfospan2">
+                   <p><%= onHoldShipment.length %></p>
+                    <small>Shipments on Hold</small>
+                </span>
+            </a>
+
+            <a href="/admin/admin.cancelled_shipments" class="dashboardinfo">
+                <span class="dashboardinfospan1">
+                    <i class="fas fa-times bgRed"></i>
+                </span>
+
+                <span class="dashboardinfospan2">
+                   <p><%= cancelledShipment.length %></p>
+                    <small>Shipments Cancelled</small>
+                </span>
+            </a>
+
+            <a href="/admin/admin.billings" class="dashboardinfo">
+                <span class="dashboardinfospan1">
+                    <i class="fas fa-usd bgDogeBlue"></i>
+                </span>
+
+                <span class="dashboardinfospan2">
+                   <p><%= billings.length %></p>
+                    <small>Billings</small>
+                </span>
+            </a>
+
+        </div>
+    </div>
+
+    <div class="tablebox">
+          <div class="txn-container">
+            <!-- Header -->
+            <div class="txn-header">
+              <b>Recent Shipments</b>
+              
+              <a href="/admin/admin.shipments" class="tablelinks">View all...</a>
+            </div>
+
+            <!-- Table -->
+            <div class="txn-table-wrapper">
+              <table class="txn-table">
+                <thead>
+                  <tr>
+                    <th>Tracking Code</th>
+                    <th>Date</th>
+                    <th>Client's Name</th>
+                    <th>Email</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <% if (recentshipments.length === 0) { %>
+                    <tr class="no-data-row">
+                      <td colspan="4" class="no-data-message">
+                        <i class="fa-solid fa-box-open"></i>
+                        <span>No shipments found</span>
+                      </td>
+                    </tr>
+                  <% } else { %>
+                    <% recentshipments.forEach(shipment => { 
+                        const dateObj = new Date(shipment.date);
+                        const formattedTime = dateObj.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+                        const formattedDay = dateObj.toLocaleDateString('en-US', { weekday: 'short' });
+                        const formattedDate = dateObj.toISOString().split('T')[0];
+
+                        let statusClass = '';
+                        let statusIcon = '';
+                        switch (shipment.shippingstatus) {
+                          case 'Delivered':
+                            statusClass = 'successful';
+                            statusIcon = 'fa-solid fa-circle-check';
+                            break;
+                          case 'Pending':
+                            statusClass = 'pending';
+                            statusIcon = 'fa-solid fa-clock';
+                            break;
+                          case 'Cancelled':
+                            statusClass = 'unsuccessful';
+                            statusIcon = 'fa-solid fa-circle-xmark';
+                            break;
+                          case 'In Transit':
+                            statusClass = 'intransit';
+                            statusIcon = 'fa-solid fa-truck-fast';
+                            break;
+                          case 'On Hold':
+                            statusClass = 'unconfirmed';
+                            statusIcon = 'fa-solid fa-pause-circle';
+                            break;
+                          default:
+                            statusClass = 'pending';
+                            statusIcon = 'fa-solid fa-info-circle';
+                        }
+                    %>
+                      <tr data-status="<%= shipment.shippingstatus.toLowerCase() %>">
+                        <td data-label="Tracking Code">
+                          <div class="txn-transaction">
+                            <span class="txn-icon">
+                              <i class="fa-solid fa-box txn-icon-grey"></i>
+                            </span>
+                            <div class="txn-details">
+                              <span>#<%= shipment.trackingnumber %></span>
+                              <span class="txn-id">Shipment ID: <%= shipment._id.toString().slice(-6).toUpperCase() %></span>
+                            </div>
+                          </div>
+                        </td>
+
+                        <td data-label="Date">
+                          <%= formattedTime %>, <%= formattedDay %>, <%= formattedDate %>
+                        </td>
+
+                        <td data-label="Name">
+                          <%= shipment.sendername %>
+                        </td>
+
+                        <td data-label="Email">
+                          <%= shipment.senderemail %>
+                        </td>
+
+                        <td data-label="Status">
+                          <span class="txn-status <%= statusClass %>">
+                            <i class="<%= statusIcon %>"></i> <%= shipment.shippingstatus %>
+                          </span>
+                        </td>
+
+                        <td data-label="Actions">
+                          <a href="/admin/admin.shipment/<%= shipment.trackingnumber %>" class="txn-action-link">
+                            <i class="fa-solid fa-up-right-from-square"></i>
+                          </a>
+                        </td>
+                      </tr>
+                    <% }) %>
+                  <% } %>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+
+        </div>
+
+    <div class="tablebox">
+          <div class="txn-container">
+            <!-- Header -->
+            <div class="txn-header">
+              <b>Recent Shipment Quotes</b>
+              
+              <a href="/admin/admin.quotes" class="tablelinks">View all...</a>
+            </div>
+
+            <!-- Table -->
+            <div class="txn-table-wrapper">
+              <table class="txn-table">
+                <thead>
+                  <tr>
+                    <th>Quote ID</th>
+                    <th>Date</th>
+                    <th>Client's Name</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <% if (recentquotes.length === 0) { %>
+                    <tr class="no-data-row">
+                      <td colspan="4" class="no-data-message">
+                        <i class="fa-solid fa-box-open"></i>
+                        <span>No quote found</span>
+                      </td>
+                    </tr>
+                  <% } else { %>
+                    <% recentquotes.forEach(quote => { 
+                        const dateObj = new Date(quote.date);
+                        const formattedTime = dateObj.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+                        const formattedDay = dateObj.toLocaleDateString('en-US', { weekday: 'short' });
+                        const formattedDate = dateObj.toISOString().split('T')[0];
+
+                        let statusClass = '';
+                        let statusIcon = '';
+                        switch (quote.status) {
+                          case 'Attended To':
+                            statusClass = 'successful';
+                            statusIcon = 'fa-solid fa-circle-check';
+                            break;
+                          case 'Unattended To':
+                            statusClass = 'pending';
+                            statusIcon = 'fa-solid fa-clock';
+                            break;
+                        }
+                    %>
+                      <tr data-status="<%= quote.status.toLowerCase() %>">
+                        <td data-label="Quote ID">
+                          <div class="txn-transaction">
+                            <span class="txn-icon">
+                              <i class="fa-solid fa-comment txn-icon-grey"></i>
+                            </span>
+                            <div class="txn-details">
+                              <span>#<%= quote.id %></span>
+                              <span class="txn-id"><%= quote._id.toString().toUpperCase() %></span>
+                            </div>
+                          </div>
+                        </td>
+
+                        <td data-label="Quote Date">
+                          <%= formattedTime %>, <%= formattedDay %>, <%= formattedDate %>
+                        </td>
+
+                        <td data-label="Quote Name">
+                          <%= quote.username %>
+                        </td>
+
+
+                        <td data-label="Quote Status">
+                          <span class="txn-status <%= statusClass %>">
+                            <i class="<%= statusIcon %>"></i> <%= quote.status %>
+                          </span>
+                        </td>
+
+                        <td data-label="Actions">
+                          <a href="/admin/admin.view-quote/<%= quote.id %>" class="txn-action-link">
+                            <i class="fa-solid fa-up-right-from-square"></i>
+                          </a>
+                        </td>
+                      </tr>
+                    <% }) %>
+                  <% } %>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+
+        </div>
+
+
+   </div>
+
+
+    <script src="/script/app.js"></script>
+
+</body>
+</html>

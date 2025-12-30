@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shipments</title>
+    <link rel="stylesheet" href="/stylesheets/table.css">
+    <style>
+        .activeshipmentlink {
+            color: var(--activenavLinksColor) !important;
+        }
+    </style>
+</head>
+<body>
+    <%- include('../partials/usernav')%>
+
+    <div class="contentbox">
+
+        <div id="pageintrobox">
+            <div id="innerpageintrobox">
+                <h5>Shipments</h5>
+                <p>Monitor shipment progress and stay updated in real time.</p>
+                
+            </div>
+        </div>
+
+        <div class="flashbox">
+            <% if(success && success.length) { %>
+                   <div class="flashboxsuccess-alert">
+                       <%= success %> 
+                       <span class="flashboxsuccess-closebtn" onclick="this.parentElement.style.display='none';">&times;</span>
+                       
+                   </div>
+               <% } %> 
+           
+               <% if(error && error.length) { %>
+                       <div class="flashboxerror-alert">
+                           <%= error %> 
+                           <span class="flashboxerror-closebtn" onclick="this.parentElement.style.display='none';">&times;</span>
+                           
+                       </div>
+               <% } %> 
+               
+        </div>
+
+        <div class="tablebox">
+          <div class="txn-container">
+            <!-- Header -->
+            <div class="txn-header">
+              <b>All Shipments</b>
+              <div class="txn-filters">
+                <label for="tableFilter">Filter:</label>
+                <select id="tableFilter">
+                  <option value="all">All</option>
+                  <option value="pending">Pending</option>
+                  <option value="in transit">In Transit</option>
+                  <option value="delivered">Delivered</option>
+                  <option value="cancelled">Cancelled</option>
+                  <option value="on hold">On Hold</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Table -->
+            <div class="txn-table-wrapper">
+              <table class="txn-table">
+                <thead>
+                  <tr>
+                    <th>Tracking Code</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <% if (allshipments.length === 0) { %>
+                    <tr class="no-data-row">
+                      <td colspan="4" class="no-data-message">
+                        <i class="fa-solid fa-box-open"></i>
+                        <span>No shipments found</span>
+                      </td>
+                    </tr>
+                  <% } else { %>
+                    <% allshipments.forEach(shipment => { 
+                        const dateObj = new Date(shipment.date);
+                        const formattedTime = dateObj.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+                        const formattedDay = dateObj.toLocaleDateString('en-US', { weekday: 'short' });
+                        const formattedDate = dateObj.toISOString().split('T')[0];
+
+                        let statusClass = '';
+                        let statusIcon = '';
+                        switch (shipment.shippingstatus) {
+                          case 'Delivered':
+                            statusClass = 'successful';
+                            statusIcon = 'fa-solid fa-circle-check';
+                            break;
+                          case 'Pending':
+                            statusClass = 'pending';
+                            statusIcon = 'fa-solid fa-clock';
+                            break;
+                          case 'Cancelled':
+                            statusClass = 'unsuccessful';
+                            statusIcon = 'fa-solid fa-circle-xmark';
+                            break;
+                          case 'In Transit':
+                            statusClass = 'intransit';
+                            statusIcon = 'fa-solid fa-truck-fast';
+                            break;
+                          case 'On Hold':
+                            statusClass = 'unconfirmed';
+                            statusIcon = 'fa-solid fa-pause-circle';
+                            break;
+                          default:
+                            statusClass = 'pending';
+                            statusIcon = 'fa-solid fa-info-circle';
+                        }
+                    %>
+                      <tr data-status="<%= shipment.shippingstatus.toLowerCase() %>">
+                        <td data-label="Tracking Code">
+                          <div class="txn-transaction">
+                            <span class="txn-icon">
+                              <i class="fa-solid fa-box txn-icon-grey"></i>
+                            </span>
+                            <div class="txn-details">
+                              <span>#<%= shipment.trackingnumber %></span>
+                              <span class="txn-id">Shipment ID: <%= shipment._id.toString().slice(-6).toUpperCase() %></span>
+                            </div>
+                          </div>
+                        </td>
+
+                        <td data-label="Date">
+                          <%= formattedTime %>, <%= formattedDay %>, <%= formattedDate %>
+                        </td>
+
+                        <td data-label="Status">
+                          <span class="txn-status <%= statusClass %>">
+                            <i class="<%= statusIcon %>"></i> <%= shipment.shippingstatus %>
+                          </span>
+                        </td>
+
+                        <td data-label="Actions">
+                          <a href="/dashboard/view-shipment/<%= shipment.trackingnumber %>" class="txn-action-link">
+                            <i class="fa-solid fa-up-right-from-square"></i>
+                          </a>
+                        </td>
+                      </tr>
+                    <% }) %>
+                  <% } %>
+                </tbody>
+              </table>
+
+              <!-- Pagination -->
+              <% if (totalPages > 1) { %>
+                <div class="tablepagination">
+                  <% if (currentPage > 1) { %>
+                    <a href="?page=<%= currentPage - 1 %>">&laquo; Prev</a>
+                  <% } %>
+
+                  <% for (let i = 1; i <= totalPages; i++) { %>
+                    <a href="?page=<%= i %>" class="<%= i === currentPage ? 'active' : '' %>"><%= i %></a>
+                  <% } %>
+
+                  <% if (currentPage < totalPages) { %>
+                    <a href="?page=<%= currentPage + 1 %>">Next &raquo;</a>
+                  <% } %>
+                </div>
+              <% } %>
+            </div>
+          </div>
+
+
+        </div>
+
+
+      
+    
+    </div>
+    
+
+
+
+
+
+
+
+
+    <script src="/script/table.js"></script>
+    <script src="/script/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html>
+    
+<head>
+    <title><%= websiteName.toUpperCase() %> - Contact Us</title>
+    <%- partial('./partials/meta')%>
+
+        <!-- Stylesheets -->
+        <link rel="stylesheet" href="/css/bootstrap.css"/><!-- bootstrap grid -->
+        <link rel="stylesheet" href="/css/animate.css"/><!-- animations -->
+        <link rel='stylesheet' href='/owl-carousel/owl.carousel.css'/><!-- Client carousel -->
+        <link rel="stylesheet" href="/css/style.css"/><!-- template styles -->
+        <link rel="stylesheet" href="/css/color-default.css"/><!-- template main color -->
+        <link rel="stylesheet" href="/css/retina.css"/><!-- retina ready styles -->
+        <link rel="stylesheet" href="/css/responsive.css"/><!-- responsive styles -->
+
+        <!-- Google Web fonts -->
+        <link href='http://fonts.googleapis.com/css?family=Raleway:400,500,600,700,800' rel='stylesheet' type='text/css'>
+        <link href='http://fonts.googleapis.com/css?family=Open+Sans:400italic,600italic,700italic,400,800,700,600' rel='stylesheet' type='text/css'>
+
+        <!-- Font icons -->
+        <link rel="stylesheet" href="/icon-fonts/font-awesome-4.3.0/css/font-awesome.min.css"/><!-- Fontawesome icons css -->
+        
+        <link rel="stylesheet" href="/style-switcher/styleSwitcher.css"/><!-- styleswitcher -->
+        <link rel="stylesheet" href="/stylesheets/shipment.css">
+    </head>
+    
+    <body>
+		<%- partial('./partials/header')%>
+        <%- partial('./partials/flash')%>
+        <!-- .page-title start -->
+    
+        <!-- .page-title start -->
+        <div class="page-title-style01 page-title-negative-top pt-bkg08">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-12">
+                        <h1>Contact us</h1>
+
+                        <div class="breadcrumb-container">
+                            <ul class="breadcrumb clearfix">
+                                <li>You are here:</li>
+                                <li>
+                                    <a href="#">Contact</a>
+                                </li>
+                            </ul><!-- .breadcrumb end -->
+                        </div><!-- .breadcrumb-container end -->
+                    </div><!-- .col-md-12 end -->
+                </div><!-- .row end -->
+            </div><!-- .container end -->
+        </div><!-- .page-title-style01.page-title-negative-top end -->
+
+        <div class="page-content">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="custom-heading">
+                            <h3>your inquiry</h3>
+                        </div><!-- .custom-heading.left end -->
+
+                        <p>
+                            Have questions or ready to get started? We're here to help! Contact our friendly team today to discuss your logistics needs, request a quote, or learn more about our services. Whether you prefer to give us a call, send an email, or fill out our convenient online form, we're committed to providing prompt and personalized assistance. Reach out to us now and experience the difference of working with a logistics partner who puts your needs first
+                        </p>
+
+                        <br />
+
+                        <!-- .contact form start -->
+                        <form class="wpcf7 clearfix" action="/contact" method="post">
+                            <fieldset>
+                                <label>
+                                    <span class="required">*</span> Your request:
+                                </label>
+
+                                <select class="wpcf7-form-control-wrap wpcf7-select" name="category" id="contact-inquiry" required>
+                                    <option value="I need an offer for contract logistics">I need an offer for contract logistics</option>
+                                    <option value="I need an offer for air freight">I need an offer for air freight</option>
+                                    <option value="I want to become your partner">I want to become your partner</option>
+                                    <option value="I have some other request">I have some other request</option>
+                                </select>
+                            </fieldset>
+
+                            <fieldset>
+                                <label>
+                                    <span class="required">*</span> First Name:
+                                </label>
+
+                                <input type="text" class="wpcf7-text" id="contact-name" name="firstname" required>
+                            </fieldset>
+
+                            <fieldset>
+                                <label>
+                                    <span class="required">*</span> Last Name:
+                                </label>
+
+                                <input type="text" class="wpcf7-text" id="contact-last-name" name="lastname" required>
+                            </fieldset>
+
+                            <fieldset>
+                                <label>
+                                    <span class="required">*</span> Email:
+                                </label>
+
+                                <input type="email" class="wpcf7-text" id="contact-email" name="email" required>
+                            </fieldset>
+
+                            <fieldset>
+                                <label>
+                                    <span class="required">*</span> Subject:
+                                </label>
+
+                                <input type="text" class="wpcf7-text" id="contact-name" name="subject" required>
+                            </fieldset>
+
+                            <fieldset>
+                                <label>
+                                    <span class="required">*</span> Message:
+                                </label>
+
+                                <textarea rows="8" class="wpcf7-textarea" id="contact-message" name="message" required></textarea>
+                            </fieldset>
+
+                            <input type="submit" class="wpcf7-submit" value="send" />
+                        </form><!-- .wpcf7 end -->
+                    </div><!-- .col-md-6 end -->
+
+                    <div class="col-md-6">
+                        <div class="custom-heading">
+                            <h3>Trucking headquarters</h3>
+                        </div><!-- .custom-heading end -->
+
+                        <div id="map"></div>
+
+                        <div class="custom-heading">
+                            <h4>company information</h4>
+                        </div><!-- .custom-heading end -->
+
+                        <address>
+                            123 Second Street Fifth Avenue, <br />
+                            Manhattan, New York
+                        </address>
+
+                        <span class="text-big colored">
+                            +00 41 258 489 6587
+                        </span>
+                        <br />
+
+                        <a href="mailto:">info@trucking.com</a>
+                    </div><!-- .col-md-6 end -->
+                </div><!-- .row end -->
+            </div><!-- .container end -->
+        </div><!-- .page-content end -->
+   
+
+		<%- partial('./partials/footer')%>
+
+
+        <script src="/scripts/app.js"></script>
+        <script src="/js/jquery-2.1.4.min.js"></script><!-- jQuery library -->
+        <script src="/js/bootstrap.min.js"></script><!-- .bootstrap script -->
+        <script src="/js/jquery.srcipts.min.js"></script><!-- modernizr, retina, stellar for parallax -->  
+        <script src="/owl-carousel/owl.carousel.min.js"></script><!-- Carousels script -->
+        <script src="/js/jquery.matchHeight-min.js"></script><!-- for columns with background image -->
+        <script src="/js/jquery.dlmenu.min.js"></script><!-- for responsive menu -->
+        <script src="/style-switcher/styleSwitcher.js"></script><!-- styleswitcher script -->
+        <script src="/js/include.js"></script><!-- custom js functions -->
+
+        <script src="https://maps.googleapis.com/maps/api/js?v=3.exp&amp;sensor=false"></script> <!-- google maps -->
+        <script src="/js/jquery.ui.map.full.min.js"></script><!-- google maps -->
+        
+
+        <script>
+            /* <![CDATA[ */
+            jQuery(document).ready(function ($) {
+                'use strict';
+
+                function equalHeight() {
+                    $('.page-content.column-img-bkg *[class*="custom-col-padding"]').each(function () {
+                        var maxHeight = $(this).outerHeight();
+                        $('.page-content.column-img-bkg *[class*="img-bkg"]').height(maxHeight);
+                    });
+                };
+                
+                $(document).ready(equalHeight);
+                $(window).resize(equalHeight);
+
+                $('#client-carousel').owlCarousel({
+                    items: 6,
+                    loop: true,
+                    margin: 30,
+                    responsiveClass: true,
+                    mouseDrag: true,
+                    dots: false,
+                    responsive: {
+                        0: {
+                            items: 2,
+                            nav: true,
+                            loop: true,
+                            autoplay: true,
+                            autoplayTimeout: 3000,
+                            autoplayHoverPause: true,
+                            responsiveClass: true
+                        },
+                        600: {
+                            items: 3,
+                            nav: true,
+                            loop: true,
+                            autoplay: true,
+                            autoplayTimeout: 3000,
+                            autoplayHoverPause: true,
+                            responsiveClass: true
+                        },
+                        1000: {
+                            items: 6,
+                            nav: true,
+                            loop: true,
+                            autoplay: true,
+                            autoplayTimeout: 3000,
+                            autoplayHoverPause: true,
+                            responsiveClass: true,
+                            mouseDrag: true
+                        }
+                    }
+                });
+            });
+            /* ]]> */
+        </script>
+    </body>
+
+</html>

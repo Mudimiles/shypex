@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deposit Requests</title>
+    <link rel="stylesheet" href="/stylesheets/table.css">
+    <style>
+        .activedepositreqlink {
+            color: var(--activenavLinksColor) !important;
+        }
+    </style>
+</head>
+<body>
+    <%- partial('../partials/adminnavbar')%>
+
+    <div class="contentbox">
+      <div id="pageintrobox">
+            <div id="innerpageintrobox">
+                <h5>Deposit Requests</h5>
+                <p>Manage user bill payments here.</p>
+                
+            </div>
+        </div>
+
+        <div class="flashbox">
+          <% if(success && success.length) { %>
+                 <div class="flashboxsuccess-alert">
+                     <%= success %> 
+                     <span class="flashboxsuccess-closebtn" onclick="this.parentElement.style.display='none';">&times;</span>
+                     
+                 </div>
+             <% } %> 
+         
+             <% if(error && error.length) { %>
+                     <div class="flashboxerror-alert">
+                         <%= error %> 
+                         <span class="flashboxerror-closebtn" onclick="this.parentElement.style.display='none';">&times;</span>
+                         
+                     </div>
+             <% } %> 
+             
+      </div>
+
+      
+
+        <div class="tablebox">
+  <div class="txn-container">
+    <!-- Header -->
+    <div class="txn-header">
+      <b>Deposit Requests</b>
+    </div>
+
+    <!-- Table -->
+    <div class="txn-table-wrapper">
+      <table class="txn-table">
+        <thead>
+          <tr>
+            <th>S/N</th>
+            <th>Date</th>
+            <th>Client Name</th>
+            <th>Email</th>
+            <th>Amount</th>
+            <th>Transaction Type</th>
+            <th>Deposit Method</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <% 
+            if (deposits.length === 0) { 
+          %>
+            <tr class="no-data-row">
+              <td colspan="8" class="no-data-message">
+                <i class="fa-solid fa-sack-xmark"></i>
+                <span>No pending deposit requests found</span>
+              </td>
+            </tr>
+          <% } else { %>
+            <% deposits.forEach((deposit, index) => {
+              const dateObj = new Date(deposit.transactiondate);
+              const formattedTime = dateObj.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+              const formattedDay = dateObj.toLocaleDateString('en-US', { weekday: 'short' });
+              const formattedDate = dateObj.toISOString().split('T')[0];
+
+              // Find the user linked to this deposit
+              const user = clients.find(u => 
+                u.transaction.some(t => t._id.toString() === deposit._id.toString())
+              );
+            %>
+
+            <tr data-status="pending">
+              <td data-label="S/N"><%= index + 1 %></td>
+
+              <td data-label="Date">
+                <%= formattedTime %>, <%= formattedDay %>, <%= formattedDate %>
+              </td>
+
+              <td data-label="Client Name">
+                <% if (user) { %>
+                  <div class="txn-transaction">
+                    <span class="txn-icon">
+                      <i class="fa-solid fa-user txn-icon-grey"></i>
+                    </span>
+                    <div class="txn-details">
+                      <span><%= user.firstname %> <%= user.lastname %></span>
+                      <span class="txn-id">Client ID: <%= user._id.toString().slice(-6).toUpperCase() %></span>
+                    </div>
+                  </div>
+                <% } else { %>
+                  <span>Unknown Client</span>
+                <% } %>
+              </td>
+
+              <td data-label="Email"><%= user ? user.email : 'N/A' %></td>
+
+              <td data-label="Amount">$<%= deposit.amount.toLocaleString() %></td>
+
+              <td data-label="Transaction Type"><%= deposit.transactionType %></td>
+
+              <td data-label="Deposit Method"><%= deposit.transactionmethod %></td>
+
+              <td data-label="Action">
+                <a href="/admin/admin.view-deposit/<%= deposit._id %>" class="txn-action-link">
+                  <i class="fa-solid fa-eye"></i>
+                </a>
+              </td>
+            </tr>
+
+            <% }) %>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+    </div>
+    
+
+    <script src="/script/table.js"></script>
+    <script src="/script/app.js"></script>
+</body>
+</html>

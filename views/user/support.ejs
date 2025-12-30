@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Help & Support</title>
+    <link rel="stylesheet" href="/stylesheets/user/support.css">
+    <style>
+        .activesupportlink {
+            color: var(--activenavLinksColor) !important;
+        }
+    </style>
+</head>
+<body>
+    <%- include('../partials/usernav')%>
+
+    <div class="contentbox">
+
+        <div id="pageintrobox">
+            <div id="innerpageintrobox">
+                <h5>Help & Support</h5>
+                 <p>Need assistance? We’re here to help with your shipments, account, or any questions you may have.</p>
+            </div>
+            </div>
+        </div>
+
+        <div class="flashbox">
+            <% if(success && success.length) { %>
+                   <div class="flashboxsuccess-alert">
+                       <%= success %> 
+                       <span class="flashboxsuccess-closebtn" onclick="this.parentElement.style.display='none';">&times;</span>
+                       
+                   </div>
+               <% } %> 
+           
+               <% if(error && error.length) { %>
+                       <div class="flashboxerror-alert">
+                           <%= error %> 
+                           <span class="flashboxerror-closebtn" onclick="this.parentElement.style.display='none';">&times;</span>
+                           
+                       </div>
+               <% } %> 
+               
+        </div>
+
+        <div class="faq-container">
+            <h3 class="faq-title">Frequently Asked Questions</h3>
+            <p class="faq-subtitle">Find answers to the most common questions below or reach out to our support team for further assistance.</p>
+
+            <div class="faq-accordion">
+                <!-- FAQ 1 -->
+                <div class="faq-item">
+                <button class="faq-question">How do I track my shipment?</button>
+                <div class="faq-answer">
+                    <p>You can track your shipment using your tracking number on the <strong>Track Shipment</strong> page to view real-time updates on your package status.</p>
+                </div>
+                </div>
+
+                <!-- FAQ 2 -->
+                <div class="faq-item">
+                <button class="faq-question">What should I do if my parcel is delayed?</button>
+                <div class="faq-answer">
+                    <p>Delays can occur due to weather or customs clearance. Check your tracking updates, and if your parcel hasn’t moved for over 48 hours, contact our support team.</p>
+                </div>
+                </div>
+
+                <!-- FAQ 3 -->
+                <div class="faq-item">
+                <button class="faq-question">Can I change my delivery address after creating a shipment?</button>
+                <div class="faq-answer">
+                    <p>Yes, you can edit your delivery address before your shipment is dispatched. Visit your dashboard and update the shipment details.</p>
+                </div>
+                </div>
+
+                <!-- FAQ 4 -->
+                <div class="faq-item">
+                <button class="faq-question">How can I cancel my shipment?</button>
+                <div class="faq-answer">
+                    <p>Shipments can be canceled before dispatch. Please contact our support team immediately if you wish to cancel.</p>
+                </div>
+                </div>
+
+                <!-- FAQ 5 -->
+                <div class="faq-item">
+                <button class="faq-question">What payment methods do you accept?</button>
+                <div class="faq-answer">
+                    <p>We accept debit/credit cards, PayPal, bank transfers, and selected cryptocurrencies depending on your region.</p>
+                </div>
+                </div>
+
+                <!-- FAQ 6 -->
+                <div class="faq-item">
+                <button class="faq-question">How long will my delivery take?</button>
+                <div class="faq-answer">
+                    <p>Domestic deliveries typically take 1–3 business days, while international shipments can take between 5–10 business days.</p>
+                </div>
+                </div>
+
+                <!-- FAQ 7 -->
+                <div class="faq-item">
+                <button class="faq-question">Is my shipment insured?</button>
+                <div class="faq-answer">
+                    <p>All shipments include basic insurance coverage. You can add extended coverage for high-value items when creating your shipment.</p>
+                </div>
+                </div>
+
+                <!-- FAQ 8 -->
+                <div class="faq-item">
+                <button class="faq-question">How can I contact support?</button>
+                <div class="faq-answer">
+                    <p>Our support team is available 24/7 via live chat or email at <strong>support@yourcompany.com</strong>.</p>
+                </div>
+                </div>
+
+                <!-- FAQ 9 -->
+                <div class="faq-item">
+                <button class="faq-question">What items are prohibited for shipping?</button>
+                <div class="faq-answer">
+                    <p>We follow international shipping laws — restricted items include explosives, flammable materials, and illegal substances.</p>
+                </div>
+                </div>
+
+                <!-- FAQ 10 -->
+                <div class="faq-item">
+                <button class="faq-question">How do I create a shipment?</button>
+                <div class="faq-answer">
+                    <p>Log in, select a user account and address (or add a new one), fill in shipment details, and submit. Our courier team will review and update you shortly.</p>
+                </div>
+                </div>
+            </div>
+        </div>
+
+
+
+      
+    
+    </div>
+    
+
+
+
+
+<script>
+// Simple accordion toggle logic
+document.querySelectorAll('.faq-question').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const parent = btn.parentElement;
+    parent.classList.toggle('active');
+  });
+});
+</script>
+    <script src="/script/app.js"></script>
+</body>
+</html>

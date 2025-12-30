@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Sign Up</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Oswald&display=swap');
+        </style>
+    <link rel="stylesheet" href="/stylesheets/admin/signup.css">
+</head>
+<body>
+    <%- include('../partials/flash')%>
+    <div id="formbox">
+        <div id="formboxinner">
+            <!-- <img src="/images/logo.png" alt="" id="logo"> -->
+
+            <form action="/secureadmin.signup" method="post" id="form">
+
+                <img src="/img/logo.png" class="logo" alt="">
+                <p>Sign Up</p>
+
+                <div class="flashbox">
+                    <% if(success && success.length) { %>
+                           <div class="flashboxsuccess-alert">
+                               <%= success %> 
+                               <span class="flashboxsuccess-closebtn" onclick="this.parentElement.style.display='none';">&times;</span>
+                               
+                           </div>
+                       <% } %> 
+                   
+                       <% if(error && error.length) { %>
+                               <div class="flashboxerror-alert">
+                                   <%= error %> 
+                                   <span class="flashboxerror-closebtn" onclick="this.parentElement.style.display='none';">&times;</span>
+                                   
+                               </div>
+                       <% } %> 
+                       
+                </div>
+
+                <span class="formspangroup">
+                    <label for="email">Email</label>
+                    <input type="email" placeholder="" name="email" class="forminput glowing-border" required>
+                </span>
+                <span  class="formspangroup">
+                    <label for="password">Password</label>
+                    <input type="password" placeholder="" name="password" class="forminput glowing-border" required>
+                </span>
+                <span  class="formspangroup">
+                    <label for="password">Confirm Password</label>
+                    <input type="password" placeholder="" name="confirmpassword" class="forminput glowing-border" required>
+                </span>
+                <button class="formbtn"> <span class="formbtninner">Sign Up</span></button>
+            </form>
+        </div>
+    </div>
+    
+</body>
+</html>

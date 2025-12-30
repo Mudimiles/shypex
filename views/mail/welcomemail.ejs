@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Welcome to <%= websiteName %></title>
+  <style>
+    body {
+      background-color: #000000;
+      color: #ffffff;
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 20px auto;
+      padding: 20px;
+      background-color: #000000;
+      border-radius: 10px;
+      box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    h1 {
+      color: #f5a300;
+      font-size: 24px;
+      margin-top: 0;
+    }
+
+    p {
+      margin: 10px 0;
+      color: white !important;
+    }
+
+    .logo {
+      margin: 20px 0;
+    }
+
+    .logo img {
+      width: 50px;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 10px 20px;
+      background-color: #f5a300;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 5px;
+    }
+
+    .contact-info {
+      margin-top: 40px;
+      text-align: center;
+    }
+
+    .contact-info p {
+      margin: 5px 0;
+    }
+
+    .contact-info a {
+      color: aqua;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="logo">
+      <img src="https://<%= websiteLink %>/img/maillogo.png" alt="Logo">
+    </div>
+    <p>Hello <%= username %>,</p>
+    <p>Thank you for signing up with <%= websiteName %>.</p>
+    <p>
+      Welcome to our platform, where we are dedicated to providing seamless and reliable courier and logistics services. 
+      Whether you need to ship parcels locally or internationally, our user-friendly interface, real-time tracking, and dedicated support ensure that your packages are always in safe hands and delivered on time.      
+    </p>
+    <p>
+      Let us be your trusted partner in all your shipping and logistics needs.
+    </p>
+    <p>
+      For any inquiries or assistance, feel free to reach out to us via email.
+    </p>
+
+    <div class="contact-info">
+      <p>Website: <a href="<%= websiteLink %>"><%= websiteLink %></a></p>
+      <p>Email: <a href="mailto:<%= websiteSupportMail %>"><%= websiteSupportMail %></a></p>
+    </div>
+  </div>
+</body>
+</html>

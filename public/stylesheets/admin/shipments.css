@@ -1,0 +1,291 @@
+body {
+    padding: 0;
+    margin: 0;
+    /* background-color: #26394d !important; */
+    font-family: 'Bakbak One', cursive !important; 
+}
+
+.modal, .modal-header {
+    color: black;
+}
+
+
+#tablebox {
+    margin-top: 40px;
+    margin-bottom: 30px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    align-items: center;
+    font-size: 0.8em;
+}
+
+#innertablebox {
+    width: 94%;
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    background-color: var( --clr-borderBoxColor);
+    -webkit-box-shadow: 0 0 5px 0 rgb(0 0 0 / 20%), 0 11px 6px -7px rgb(0 0 0 / 20%);
+    box-shadow: 0 0 5px 0 rgb(0 0 0 / 20%), 0 11px 6px -7px rgb(0 0 0 / 20%);
+    border-radius: 6px;
+    /* font-family: 'Oswald', sans-serif; */
+    padding: 30px 20px;
+}
+
+#tablebox p {
+    color: white;
+}
+
+#tablecontainer {
+    width: 100%;
+    overflow-x: auto;
+    
+}
+
+#historytable {
+    border-collapse: collapse;
+    border: none;
+    width: 100%;
+    font-size:1em;
+}
+
+
+#historytable thead th {
+    position: sticky;
+    background-color: transparent;
+    top: 0;
+    border-bottom: 1px solid var( --clr-tableBorderColor);
+    padding: 10px 20px;
+    font-weight: lighter;
+    /* border-right: 1px solid black; */
+}
+
+#historytable td {
+    border-bottom: 1px solid var( --clr-tableBorderColor);
+    padding: 10px 20px;
+    font-weight: lighter;
+}
+
+/*
+#historytable tr:nth-child(even) {
+    color: black;
+}
+
+#historytable tr:nth-child(odd) {
+    color: black;
+} */
+
+/* #historytable tr:hover td {
+    color: rgb(35, 113, 190);
+    cursor: pointer;
+    background-color: floralwhite;
+} */
+
+
+
+.uploadproofbtn {
+    background-color: rgb(211, 21, 21);
+    color: white !important;
+    border: none;
+    text-decoration: none;
+    padding: 8px 16px;
+    border-radius: 5px;
+    white-space: nowrap;   
+}
+
+.uploadproofbtn:hover {
+    background-color: rgb(141, 10, 10);
+}
+
+/* @media (max-width:330px) {
+    #historytable {
+        width: 300px;
+    } 
+    #box {
+        width: 300px;
+    }
+    #historytable-div {
+        width: 80%;
+    }
+}  */
+
+#infodiv {
+    margin-top: 20px;
+    width: 100%;
+    padding: 15px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+}
+
+#infodivinner {
+    width: 90%;
+}
+
+#tablecontainer::-webkit-scrollbar{
+    width: 10px;
+}
+
+#tablecontainer::-webkit-scrollbar-track {
+    -webkit-box-shadow:inset 0 0 10px rgba(0, 0, 0, 0.459)
+}
+
+#tablecontainer::-webkit-scrollbar-thumb {
+    -webkit-box-shadow:inset 0 0 10px rgba(0, 0, 0, 0.534)
+}
+
+
+#walletbox {
+    width: 100%;
+    margin: 20px 0;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+}
+
+.walletboxinner {
+    width: 94%;
+    display: flex;
+    flex-direction: column;
+    background-color: rgba(41, 177, 86, 0.774);
+    border: 2px solid rgb(42, 121, 68);
+    padding: 5px 10px;
+    border-radius: 6px;
+}
+
+.amountspan {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-end;
+    color: white;
+}
+
+.walletamountspan {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    color: white;
+}
+
+.amountspan small, .walletamountspan small{
+    color: white;
+    font-size: 0.9em;
+    
+}
+
+.amountspan p, .walletamountspan p {
+    
+    margin: 0;
+    margin-left: 10px;
+    color: rgb(255, 234, 43);
+}
+
+.walletamount {
+    font-size: 1.5em;
+}
+
+#view {
+    background-color: dodgerblue;
+    padding: 5px 10px;
+    border-radius: 4px;
+    color: white;
+    text-decoration: none;
+    transition: 0.5s;
+}
+
+#view:hover {
+    background-color: rgb(11, 91, 220);
+    color: white;
+}
+
+
+/* class correspondence */
+
+.tablebox {
+    margin-top: 40px;
+    margin-bottom: 30px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    align-items: center;
+    font-size: 0.8em;
+}
+
+.innertablebox {
+    width: 94%;
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    background-color: var( --clr-borderBoxColor);
+    -webkit-box-shadow: 0 0 5px 0 rgb(0 0 0 / 20%), 0 11px 6px -7px rgb(0 0 0 / 20%);
+    box-shadow: 0 0 5px 0 rgb(0 0 0 / 20%), 0 11px 6px -7px rgb(0 0 0 / 20%);
+    border-radius: 6px;
+    /* font-family: 'Oswald', sans-serif; */
+    padding: 30px 20px;
+}
+
+.tablebox p {
+    color: white;
+}
+
+.tablecontainer {
+    width: 100%;
+    overflow-x: auto;
+    
+}
+
+.historytable {
+    border-collapse: collapse;
+    border: none;
+    width: 100%;
+    font-size:1em;
+}
+
+.historytable thead th {
+    position: sticky;
+    background-color: transparent;
+    top: 0;
+    border-bottom: 1px solid var( --clr-tableBorderColor);
+    padding: 10px 20px;
+    font-weight: lighter;
+}
+
+.historytable td {
+    border-bottom: 1px solid var( --clr-tableBorderColor);
+    padding: 10px 20px;
+    font-weight: lighter;
+}
+
+.tablecontainer::-webkit-scrollbar{
+    width: 10px;
+}
+
+.tablecontainer::-webkit-scrollbar-track {
+    -webkit-box-shadow:inset 0 0 10px rgba(0, 0, 0, 0.459)
+}
+
+.tablecontainer::-webkit-scrollbar-thumb {
+    -webkit-box-shadow:inset 0 0 10px rgba(0, 0, 0, 0.534)
+}
+
+.view {
+    background-color: dodgerblue;
+    padding: 5px 10px;
+    border-radius: 4px;
+    color: white;
+    text-decoration: none;
+    transition: 0.5s;
+}
+
+.view:hover {
+    background-color: rgb(11, 91, 220);
+    color: white;
+}

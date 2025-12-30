@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Get Device Location</title>
+</head>
+<body>
+  <h1>Device Coordinates</h1>
+  <p id="coords">Loading...</p>
+
+  <script>
+    // Check if geolocation is supported
+    if ("geolocation" in navigator) {
+      // Get coordinates when the page loads
+      window.addEventListener("load", () => {
+        navigator.geolocation.getCurrentPosition(
+          (position) => {
+            const latitude = position.coords.latitude;
+            const longitude = position.coords.longitude;
+            document.getElementById("coords").textContent = 
+              `Latitude: ${latitude}, Longitude: ${longitude}`;
+          },
+          (error) => {
+            document.getElementById("coords").textContent = 
+              `Error: ${error.message}`;
+          }
+        );
+      });
+    } else {
+      document.getElementById("coords").textContent = 
+        "Geolocation is not supported by your browser.";
+    }
+  </script>
+</body>
+</html>
